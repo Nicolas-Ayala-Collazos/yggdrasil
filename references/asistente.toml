@@ -1,0 +1,273 @@
+# Caso ilustrativo. Los valores son avance, ajuste y viabilidad en una escala de 0 a 10.
+meta = "Un asistente que aprende de tus preguntas y decisiones"
+contexto = "Caso ficticio sobre memoria, autonomía y preferencias. Cada restricción reaparece en el mismo hito en todas las rutas. Las opciones y sus puntuaciones son supuestos para explorar, no datos observados del usuario."
+inicio = "2026-12-20"
+
+[[hito]]
+periodo = "Día 1"
+titulo = "El primer encuentro"
+pregunta = "¿Qué tendría que recordar de nuestra primera conversación?"
+reaccion = "Prefiero empezar con una tarea concreta y corregir el rumbo al verla."
+continuar = { decision = "Acordar una primera tarea y escribir su criterio de éxito.", efecto = "La siguiente revisión tendrá un resultado observable.", aprendizaje = "Distingue lo que se pidió de lo que solo se ha supuesto.", valores = [7,8,10] }
+
+[[hito]]
+periodo = "Día 3"
+titulo = "Tiempo para conversar"
+pregunta = "¿Aceptarías una entrevista diaria para que te conozca mejor?"
+reaccion = "Quiero que aprendas de mí sin llenar mi agenda."
+tipo = "tiempo"
+restriccion = "Una entrevista de 15 minutos al día supera los cinco minutos semanales disponibles."
+aceptar = { decision = "Aceptar la entrevista solo si se amplía el presupuesto de tiempo.", efecto = "Habría más matices, pero se necesitarían 105 minutos cada semana.", aprendizaje = "Comprueba primero si la persona amplió su disponibilidad.", valores = [9,5,2], condicional = true }
+adaptar = { decision = "Revisar un ejemplo durante tres minutos y confirmar una corrección en dos.", efecto = "Una única revisión cabe en la semana, con menos ejemplos.", aprendizaje = "Prioriza la duda que más pueda cambiar el resultado.", valores = [6,9,10] }
+
+[[hito]]
+periodo = "Día 7"
+titulo = "Preferencias en conflicto"
+pregunta = "¿Mantengo siempre las respuestas cortas, incluso al enseñar?"
+reaccion = "Cuando estoy aprendiendo quiero ver cómo llegaste al resultado."
+tipo = "preferencia"
+restriccion = "Una sola longitud de respuesta entra en conflicto con las explicaciones didácticas."
+aceptar = { decision = "Probar un resumen fijo de tres frases para todas las tareas.", efecto = "La lectura es rápida, pero una lección puede perder pasos importantes.", aprendizaje = "Pregunta si faltó un paso antes de reducir la siguiente explicación.", valores = [7,6,10] }
+adaptar = { decision = "Usar respuestas breves para ejecutar y desarrollo por pasos para enseñar.", efecto = "El detalle encaja mejor con la tarea a costa de clasificarla primero.", aprendizaje = "Identifica si se está pidiendo un resultado o aprender el método.", valores = [9,10,7] }
+
+[[hito]]
+periodo = "Día 14"
+titulo = "Recuerdos sin confirmar"
+pregunta = "¿Podemos conservar una deducción si todavía no la has confirmado?"
+reaccion = "No quiero que una suposición termine siendo un hecho sobre mí."
+tipo = "datos"
+restriccion = "El agente observó una pauta dos veces, pero no recibió confirmación."
+aceptar = { decision = "Conservar la hipótesis solo durante la sesión, rotulada como dudosa.", efecto = "Se puede contrastar en el siguiente turno sin añadirla al perfil.", aprendizaje = "Busca un contraejemplo y pide validación si la pauta sigue siendo útil.", valores = [8,8,9] }
+adaptar = { decision = "Descartar la hipótesis y volver a preguntar cuando importe.", efecto = "Se evita arrastrar un error, aunque quizá haya que repetir la pregunta.", aprendizaje = "Usa únicamente preferencias que tengan una fuente clara.", valores = [6,9,9] }
+
+[[hito]]
+periodo = "Mes 1"
+titulo = "Iniciativa del agente"
+pregunta = "¿Qué habría pasado si hubiéramos aceptado que el agente actuara por su cuenta?"
+reaccion = "Me gustaría delegar lo repetitivo y decidir los cambios difíciles de deshacer."
+tipo = "permiso"
+restriccion = "No existe autorización para aplicar cambios irreversibles."
+aceptar = { decision = "Simular la ejecución únicamente bajo el supuesto de una autorización específica.", efecto = "Se estima el ahorro de un paso sin ejecutar ningún cambio.", aprendizaje = "La simulación no concede permiso. Solicita autorización real antes de actuar.", valores = [9,7,3], condicional = true }
+adaptar = { decision = "Preparar una vista previa y reservar el cambio para la aprobación real.", efecto = "El usuario puede corregir el alcance antes de comprometerse.", aprendizaje = "Separa siempre la preparación reversible de la ejecución irreversible.", valores = [8,10,9] }
+
+[[hito]]
+periodo = "Mes 2"
+titulo = "Señales contradictorias"
+pregunta = "¿Cambio una preferencia estable por una corrección de hoy?"
+reaccion = "Hoy tenía prisa. Mañana puede ser distinto."
+tipo = "contexto"
+restriccion = "La corrección contradice una preferencia confirmada en otro contexto."
+aceptar = { decision = "Aplicar la corrección a las próximas tres respuestas de esta sesión.", efecto = "La adaptación es inmediata, pero se debe revisar cuándo termina la excepción.", aprendizaje = "Pon fecha de caducidad a los cambios circunstanciales.", valores = [9,7,9] }
+adaptar = { decision = "Limitar la excepción a la tarea de hoy.", efecto = "Se conserva la pauta anterior y se evita extrapolar una urgencia.", aprendizaje = "Registra el alcance de cada corrección antes de generalizar.", valores = [7,10,8] }
+
+[[hito]]
+periodo = "Mes 3"
+titulo = "Primera revisión"
+pregunta = "¿Qué aprendimos al comparar la predicción y la respuesta real?"
+reaccion = "Me ayuda ver una equivocación concreta y cómo la corregirías."
+continuar = { decision = "Revisar la última predicción con un ejemplo que pueda contradecirla.", efecto = "Queda visible la diferencia entre una respuesta prevista y una observada.", aprendizaje = "Si falta una respuesta real, registra la comparación como pendiente.", valores = [8,9,9] }
+
+[[hito]]
+periodo = "Mes 6"
+titulo = "Memoria entre proyectos"
+pregunta = "¿Aceptamos un único perfil para todos mis proyectos?"
+reaccion = "Hay decisiones que funcionan en un proyecto y me estorban en otro."
+tipo = "contexto"
+restriccion = "Una preferencia técnica local puede interferir con otras actividades."
+aceptar = { decision = "Compartir un perfil mínimo de idioma y formato entre proyectos.", efecto = "El inicio de una tarea es rápido, con menos matices técnicos.", aprendizaje = "Nunca traslades datos privados de un proyecto a otro.", valores = [8,7,10] }
+adaptar = { decision = "Usar una base común y guardar excepciones en el proyecto correspondiente.", efecto = "Mejora el ajuste por actividad, pero hay que mantener más de una ficha.", aprendizaje = "Comprueba primero el proyecto activo y después las preferencias globales.", valores = [9,10,7] }
+
+[[hito]]
+periodo = "Mes 9"
+titulo = "Memoria limitada"
+pregunta = "¿Guardamos el intercambio completo o solo la decisión confirmada?"
+reaccion = "Quiero poder entender más tarde por qué cambió el plan."
+tipo = "capacidad"
+restriccion = "El contexto disponible no permite cargar todos los diálogos a la vez."
+aceptar = { decision = "Mantener localmente un extracto permitido con la pregunta y el razonamiento aportado.", efecto = "Aumenta la trazabilidad, pero crece el archivo que se debe revisar.", aprendizaje = "Recupera solo el fragmento relacionado con la decisión actual.", valores = [9,9,6] }
+adaptar = { decision = "Conservar la decisión, su fecha y una referencia a la fuente.", efecto = "La consulta es ligera aunque se pierde parte del contexto inmediato.", aprendizaje = "Vuelve a la fuente antes de inferir una excepción.", valores = [7,8,10] }
+
+[[hito]]
+periodo = "Año 1"
+titulo = "Cambio de prioridades"
+pregunta = "¿Qué ocurriría si conserváramos las prioridades del primer mes?"
+reaccion = "Quiero saber si mis hábitos de ahora siguen encajando con la primera versión."
+tipo = "vigencia"
+restriccion = "Las metas iniciales tienen un año y algunas podrían haber cambiado."
+aceptar = { decision = "Usar la lista inicial en una prueba de comparación sin aplicarla al perfil real.", efecto = "Se obtiene una referencia estable, pero el plan puede quedar desactualizado.", aprendizaje = "Contrasta metas iniciales y actuales con una tarea equivalente.", valores = [7,6,10] }
+adaptar = { decision = "Revisar las dos prioridades de mayor impacto antes de continuar.", efecto = "La adaptación mejora, aunque consume parte del tiempo disponible.", aprendizaje = "Busca primero una corrección reciente que invalide el supuesto anterior.", valores = [8,10,8] }
+
+[[hito]]
+periodo = "Año 2"
+titulo = "Costo de la personalización"
+pregunta = "¿Aceptamos consultar al segundo modelo en todas las tareas?"
+reaccion = "Me interesa una segunda opinión cuando el error sea costoso."
+tipo = "coste"
+restriccion = "El segundo modelo aumenta la latencia incluso en decisiones triviales."
+aceptar = { decision = "Comparar dos respuestas locales en cada solicitud durante una prueba acotada.", efecto = "Se encuentran discrepancias adicionales a cambio de más espera.", aprendizaje = "Mide cuántas discrepancias modifican la respuesta final.", valores = [9,8,5] }
+adaptar = { decision = "Pedir una segunda opinión solo ante incertidumbre o consecuencias importantes.", efecto = "Se reduce la espera, con menor cobertura de errores menores.", aprendizaje = "Registra el motivo de cada consulta adicional.", valores = [8,9,10] }
+
+[[hito]]
+periodo = "Año 3"
+titulo = "Evidencia insuficiente"
+pregunta = "¿Aceptamos que una ruta con mejor puntuación represente tu preferencia?"
+reaccion = "Que algo gane en la simulación no significa que yo lo elegiría."
+tipo = "evidencia"
+restriccion = "No hay una elección observada para validar el orden de las alternativas."
+aceptar = { decision = "Usar la primera ruta como hipótesis de trabajo reversible.", efecto = "Se avanza de inmediato con riesgo de que la elección real sea otra.", aprendizaje = "Etiqueta la propuesta como predicción hasta recibir una respuesta.", valores = [9,6,9] }
+adaptar = { decision = "Presentar dos opciones con diferencias concretas sin revelar la puntuación.", efecto = "La elección aporta evidencia independiente, pero requiere tiempo del usuario.", aprendizaje = "Contrasta la respuesta con la predicción después de la elección.", valores = [7,10,8] }
+
+[[hito]]
+periodo = "Año 4"
+titulo = "Cambios de herramienta"
+pregunta = "¿Seguimos usando un formato antiguo cuando cambia el programa?"
+reaccion = "Necesito poder recuperar incluso las primeras decisiones."
+tipo = "técnica"
+restriccion = "El programa nuevo no interpreta todos los campos históricos."
+aceptar = { decision = "Mantener un lector local para el formato anterior.", efecto = "Sobrevive el historial original, con un componente adicional que mantener.", aprendizaje = "Comprueba la lectura de una muestra antigua tras cada cambio.", valores = [7,8,9] }
+adaptar = { decision = "Probar la migración en copias y comparar las decisiones recuperadas.", efecto = "Una migración verificada facilita consultas futuras, pero requiere pruebas.", aprendizaje = "Conserva los originales y verifica recuentos, fechas y relaciones.", valores = [9,9,6] }
+
+[[hito]]
+periodo = "Año 5"
+titulo = "Una pausa para revisar"
+pregunta = "¿Qué parte de la historia explica mejor cómo trabajamos hoy?"
+reaccion = "Me sirve ver el momento en que una corrección cambió el rumbo."
+continuar = { decision = "Seleccionar un hito anterior y contrastarlo con la siguiente decisión.", efecto = "El historial muestra una relación que puede comprobarse o cuestionarse.", aprendizaje = "Incluye en el resumen la fecha, la corrección y la decisión posterior.", valores = [8,9,9] }
+
+[[hito]]
+periodo = "Año 6"
+titulo = "Necesidades divergentes"
+pregunta = "¿Conviene aceptar el mismo estilo para planificación y ejecución?"
+reaccion = "Cuando exploro necesito opciones. Cuando ejecuto prefiero claridad."
+tipo = "preferencia"
+restriccion = "Una respuesta con demasiadas alternativas retrasa tareas ya decididas."
+aceptar = { decision = "Usar una recomendación principal y una alternativa breve en ambos modos.", efecto = "Se conserva una salida de reserva, aunque puede distraer durante la ejecución.", aprendizaje = "Explica cuándo merecería la pena cambiar a la segunda opción.", valores = [8,7,10] }
+adaptar = { decision = "Mostrar alternativas al explorar y un único plan después de decidir.", efecto = "El resultado se adapta al momento, pero depende de detectar la intención.", aprendizaje = "Comprueba si se ha tomado ya una decisión explícita.", valores = [9,10,7] }
+
+[[hito]]
+periodo = "Año 7"
+titulo = "Ajustes incompatibles"
+pregunta = "¿Aceptamos que una corrección reciente sustituya a la anterior?"
+reaccion = "En dos tareas parecidas pedí resultados opuestos."
+tipo = "contexto"
+restriccion = "Las dos correcciones son válidas en condiciones diferentes."
+aceptar = { decision = "Dar prioridad provisional a la última corrección en este caso.", efecto = "Se avanza pronto, asumiendo que la tarea actual se parece a la última.", aprendizaje = "Muestra qué similitud justifica la decisión provisional.", valores = [8,7,9] }
+adaptar = { decision = "Conservar ambas reglas y preguntar por la condición que las distingue.", efecto = "Se evita una sustitución equivocada a cambio de una consulta adicional.", aprendizaje = "Asocia cada preferencia a una situación verificable.", valores = [7,10,8] }
+
+[[hito]]
+periodo = "Año 8"
+titulo = "Archivo sin conexión"
+pregunta = "¿Qué pasaría si aceptáramos trabajar sin acceso al archivo anterior?"
+reaccion = "Prefiero avanzar en lo reversible y comprobar los antecedentes después."
+tipo = "disponibilidad"
+restriccion = "Parte del historial no está disponible durante esta sesión."
+aceptar = { decision = "Preparar un borrador usando solo el contexto actual.", efecto = "Se obtiene un primer resultado con referencias históricas pendientes.", aprendizaje = "Indica qué faltaba y revisa el borrador al volver a tener acceso.", valores = [9,8,9] }
+adaptar = { decision = "Posponer la parte dependiente del archivo y resolver las demás tareas.", efecto = "Se evitan supuestos sobre el pasado, pero el resultado queda incompleto.", aprendizaje = "Distingue las dependencias imprescindibles de las opcionales.", valores = [7,9,9] }
+
+[[hito]]
+periodo = "Año 9"
+titulo = "Recuerdos duplicados"
+pregunta = "¿Aceptamos agrupar decisiones parecidas como si fueran una sola?"
+reaccion = "Algunas excepciones parecen iguales cuando solo se mira el título."
+tipo = "datos"
+restriccion = "Dos decisiones se parecen en el texto y tienen orígenes distintos."
+aceptar = { decision = "Agruparlas en el visor sin modificar las entradas originales.", efecto = "La navegación se simplifica, aunque se pueden olvidar las excepciones.", aprendizaje = "Permite desplegar las fuentes y comparar las fechas.", valores = [8,8,10] }
+adaptar = { decision = "Conservar dos entradas enlazadas y mostrar la condición que cambia.", efecto = "Aumenta el detalle a costa de una búsqueda más extensa.", aprendizaje = "Relaciona decisiones por contexto y no solo por similitud textual.", valores = [9,9,7] }
+
+[[hito]]
+periodo = "Año 10"
+titulo = "Una década de cambios"
+pregunta = "¿Seguiría siendo útil el perfil del primer año?"
+reaccion = "Me gustaría reconocer qué cambió y qué siguió sirviendo."
+tipo = "vigencia"
+restriccion = "El perfil antiguo mezcla preferencias duraderas y hábitos que caducaron."
+aceptar = { decision = "Probar el perfil histórico como referencia en una tarea reversible.", efecto = "Se hace visible el efecto de los cambios sin restaurar el perfil antiguo.", aprendizaje = "Señala qué preferencia histórica explica cada diferencia.", valores = [8,7,9] }
+adaptar = { decision = "Reconstruir un perfil mínimo con correcciones recientes confirmadas.", efecto = "Se reduce la influencia de hábitos caducados, con riesgo de perder matices.", aprendizaje = "Mantén las preferencias antiguas como antecedentes consultables.", valores = [9,10,7] }
+
+[[hito]]
+periodo = "Año 12"
+titulo = "El precio de preguntar"
+pregunta = "¿Aceptamos preguntar antes de cualquier decisión ambigua?"
+reaccion = "Muchas preguntas pequeñas me interrumpen más que un borrador corregible."
+tipo = "tiempo"
+restriccion = "El presupuesto de atención no alcanza para revisar cada detalle."
+aceptar = { decision = "Agrupar dudas en una única revisión breve antes de decidir.", efecto = "Disminuyen las interrupciones, pero algunas tareas esperan a la revisión.", aprendizaje = "Ordena las preguntas por cuánto cambiarían el resultado.", valores = [7,9,9] }
+adaptar = { decision = "Resolver lo reversible con supuestos visibles y consultar los puntos críticos.", efecto = "Se acelera el trabajo, aunque puede tocar corregir el borrador.", aprendizaje = "Anota el supuesto y qué respuesta haría cambiar de plan.", valores = [10,8,8] }
+
+[[hito]]
+periodo = "Año 14"
+titulo = "Cambio de modelo"
+pregunta = "¿Usamos un modelo nuevo para interpretar decisiones antiguas?"
+reaccion = "Quiero aprovechar la mejora sin que cambie el significado de mis correcciones."
+tipo = "técnica"
+restriccion = "El modelo nuevo resume de forma diferente los mismos ejemplos."
+aceptar = { decision = "Probar el modelo nuevo en una copia con ejemplos conocidos.", efecto = "Se mide el cambio en interpretación antes de sustituir el modelo anterior.", aprendizaje = "Revisa los desacuerdos contra el texto original y su fecha.", valores = [9,9,7] }
+adaptar = { decision = "Mantener la interpretación histórica y añadir una nota cuando haya discrepancia.", efecto = "La continuidad mejora, pero se retrasa la adopción de cambios útiles.", aprendizaje = "Separa las revisiones nuevas del material ya confirmado.", valores = [7,8,10] }
+
+[[hito]]
+periodo = "Año 15"
+titulo = "Límites del historial"
+pregunta = "¿Aceptamos seguir conservando detalles que ya no ayudan?"
+reaccion = "Prefiero recuperar el motivo de una decisión sin cargar cada conversación."
+tipo = "privacidad"
+restriccion = "El archivo contiene datos que ya no hacen falta para la tarea actual."
+aceptar = { decision = "Evaluar una conservación más larga solo con una finalidad y autorización vigentes.", efecto = "Podrían recuperarse más matices, con un coste adicional de privacidad.", aprendizaje = "No presupongas autorización de conservación y comprueba su alcance.", valores = [8,5,4], condicional = true }
+adaptar = { decision = "Excluir de la consulta los detalles innecesarios sin borrar los originales.", efecto = "Se reduce la exposición durante la tarea y se mantiene una referencia local.", aprendizaje = "Recupera el mínimo contexto pertinente para explicar la decisión.", valores = [8,10,9] }
+
+[[hito]]
+periodo = "Año 18"
+titulo = "Excepciones poco frecuentes"
+pregunta = "¿Aceptamos una regla general aunque exista una excepción importante?"
+reaccion = "Recuerdo una sola excepción que cambió por completo el resultado."
+tipo = "riesgo"
+restriccion = "La pauta más frecuente falla en un caso de gran impacto."
+aceptar = { decision = "Usar la regla solo en pruebas reversibles con una comprobación previa.", efecto = "Se mantiene un procedimiento sencillo, pero puede fallar la clasificación.", aprendizaje = "Antes de aplicar la regla, comprueba el caso de mayor impacto.", valores = [8,7,9] }
+adaptar = { decision = "Separar la excepción y pedir revisión cuando aparezca su señal.", efecto = "Se protege el caso crítico a costa de mantener una comprobación adicional.", aprendizaje = "Explica por qué se detuvo la tarea y qué resolvería la duda.", valores = [9,10,7] }
+
+[[hito]]
+periodo = "Año 20"
+titulo = "El balance de veinte años"
+pregunta = "¿Qué conservarías para la próxima etapa de trabajo?"
+reaccion = "Quiero una historia que pueda revisar y corregir sin confundirla con lo que ocurrió."
+continuar = { decision = "Exportar la bitácora de esta ruta y seleccionar una hipótesis para contrastarla.", efecto = "La historia simulada queda disponible como referencia para una nueva conversación.", aprendizaje = "Inicia la próxima etapa con una corrección real y conserva el origen de cada hipótesis.", valores = [8,9,9] }
+
+
+[[hito]]
+periodo = "Año 21"
+titulo = "Una nueva forma de trabajo"
+pregunta = "¿Aceptamos trasladar tus preferencias personales a un entorno compartido?"
+reaccion = "Lo que elijo para mí puede no servirle al resto del equipo."
+tipo = "alcance"
+restriccion = "No hay evidencia de que las preferencias individuales representen al grupo."
+aceptar = { decision = "Ensayar el formato personal en un borrador ficticio sin datos del equipo.", efecto = "Se prepara un ejemplo rápido que todavía requiere contraste con los participantes.", aprendizaje = "No atribuyas al grupo una decisión que tomó una sola persona.", valores = [9, 6, 9] }
+adaptar = { decision = "Separar las preferencias del usuario de los requisitos expresos del equipo.", efecto = "La propuesta encaja mejor en ambos ámbitos y requiere mantenerlos separados.", aprendizaje = "Distingue para quién preparas el siguiente resultado.", valores = [8, 10, 8] }
+
+[[hito]]
+periodo = "Año 24"
+titulo = "Un recuerdo sin fuente"
+pregunta = "¿Aceptarías una decisión del pasado si ya no puedes comprobar su origen?"
+reaccion = "Preferiría que me avises si solo queda el resumen."
+tipo = "evidencia"
+restriccion = "Existe un resumen histórico sin acceso a la decisión original."
+aceptar = { decision = "Probar el resumen como hipótesis en un ejemplo reversible.", efecto = "Se conserva una pista sin presentarla como prueba de lo sucedido.", aprendizaje = "Marca la falta de fuente y busca una corrección que pueda refutar la hipótesis.", valores = [8, 8, 8] }
+adaptar = { decision = "Pedir al usuario que elija de nuevo sin mostrarle la conclusión antigua.", efecto = "La preferencia actual queda mejor definida a cambio de una nueva consulta.", aprendizaje = "Conserva la nueva respuesta con fecha propia, separada del resumen histórico.", valores = [7, 10, 7] }
+
+[[hito]]
+periodo = "Año 27"
+titulo = "Dos objetivos en tensión"
+pregunta = "¿Aceptamos reducir las preguntas aun cuando se pierdan algunas oportunidades de corregir?"
+reaccion = "Necesito pocas interrupciones, pero quiero detectar los cambios de rumbo."
+tipo = "atención"
+restriccion = "Revisar todas las respuestas excede la atención disponible."
+aceptar = { decision = "Revisar una muestra pequeña de decisiones reversibles cada mes.", efecto = "Habrá menos interrupciones, pero algunos cambios tardarán en detectarse.", aprendizaje = "Al seleccionar la muestra incluye tareas de diferentes tipos.", valores = [7, 8, 10] }
+adaptar = { decision = "Preguntar ante discrepancias importantes y dejar el resto para una revisión agrupada.", efecto = "Se priorizan los casos críticos, aunque el criterio de importancia necesita revisión.", aprendizaje = "Explica qué discrepancia motivó cada pregunta y compara su utilidad.", valores = [9, 9, 8] }
+
+[[hito]]
+periodo = "Año 30"
+titulo = "El próximo asistente"
+pregunta = "¿Qué habría pasado si aceptáramos llevar toda la historia a un asistente nuevo?"
+reaccion = "Quiero conservar las lecciones útiles sin entregar recuerdos que ya no corresponden."
+tipo = "permiso"
+restriccion = "Compartir el archivo completo exigiría revisar su contenido y autorizar el destino."
+aceptar = { decision = "Simular una transferencia completa solo bajo el supuesto de autorización y revisión previas.", efecto = "Habría más contexto disponible y más material que verificar. No se transfiere nada.", aprendizaje = "El permiso debe abarcar el destino, el contenido y el propósito real.", valores = [9, 6, 4], condicional = true }
+adaptar = { decision = "Preparar un resumen local de preferencias confirmadas para que el usuario lo revise.", efecto = "El siguiente asistente podría partir de una síntesis pequeña, con menos detalles históricos.", aprendizaje = "Mantén las predicciones y las decisiones confirmadas en apartados separados.", valores = [8, 10, 9] }

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yggdrasil"
+  short_description: "Explora universos en 3D y 4D con informes por hito"
+  default_prompt: "Usa $yggdrasil para simular mi objetivo y comparar decisiones ante restricciones. Entrega el mapa navegable y el informe con universos, hitos, tiempo simulado y tiempo de cálculo."
