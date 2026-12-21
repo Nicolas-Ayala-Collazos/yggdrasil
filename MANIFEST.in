@@ -1,0 +1,11 @@
+include README.md README.en.md CHANGELOG.md CONTRIBUTING.md SECURITY.md LICENSE
+include requirements.txt SKILL.md agents/openai.yaml
+include Abrir*cmd
+include examples/san-andres.toml examples/sin-buceo.toml
+recursive-include assets *.html *.css *.js
+recursive-include references *.md asistente.toml
+recursive-include tests *.py
+recursive-include docs *.png *.md
+recursive-include tools *.py
+recursive-include site *.html *.svg *.js *.css
+include native/Cargo.toml native/Cargo.lock native/src/main.rs

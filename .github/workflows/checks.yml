@@ -1,0 +1,56 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} · ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: '3.11'
+          - os: windows-latest
+            python: '3.13'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Rust
+        working-directory: native
+        run: |
+          cargo fmt --check
+          cargo test --locked --offline
+          cargo clippy --locked --offline --all-targets -- -D warnings
+          cargo build --locked --offline --release
+      - name: Build and install the wheel
+        shell: bash
+        run: |
+          python -m pip install build
+          python -m build
+          python -m pip install dist/*.whl
+      - name: Tests
+        run: python -m unittest discover -s tests -v
+      - name: Python and Rust must produce identical Parquet tables
+        run: python tools/comparar_motores.py --repeticiones 1
+      - name: Run the installed CLI outside the source tree
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          yggdrasil demo --motor python --salida demo
+          yggdrasil datos demo/* --universo 49485
+          python -m pip check

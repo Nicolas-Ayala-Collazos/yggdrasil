@@ -1,72 +1,106 @@
 # Yggdrasil
 
-Skill de Codex para ensayar decisiones a lo largo de días, meses o años. Cuando aparece una restricción, el agente compara qué pasaría al **aceptar** la propuesta bajo ciertas condiciones o **adaptarla**. El árbol 3D permite recorrer las alternativas. En 4D, el tiempo simulado determina qué ramas han nacido.
+**Simula decisiones, compara presupuestos y guarda qué harías si cambia una respuesta.** Yggdrasil es una skill de Codex y un paquete de Python que funciona en local. Guarda las tablas en Parquet y ofrece un motor opcional en Rust.
 
-![Árbol de la demostración de veinte años con un millón de rutas agrupadas](docs/mapa.png)
+[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
 
-## Probar en Windows
+[![El árbol de Yggdrasil resalta la pregunta sobre disponibilidad de buceo en San Andrés.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
 
-Requiere Git, Python 3.11 o posterior y acceso a este repositorio. La demostración funciona sin Ollama. Estos comandos de PowerShell instalan la skill en una carpeta nueva de Codex. Si ya tienes una instalación, conserva tu copia y compara sus cambios antes de actualizarla.
+## ¿Y si la escuela de buceo se queda sin cupos?
 
-```powershell
-$destino = Join-Path $HOME ".codex\skills\yggdrasil"
-git clone https://github.com/Nicolas-Ayala-Collazos/yggdrasil.git $destino
-Set-Location -LiteralPath $destino
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\Abrir Yggdrasil.cmd
+Dos personas planean cuatro días en San Andrés. Sus vuelos ya están cubiertos y quieren comparar qué pasa si bucean juntas, por separado o si cambian de actividad. **El viaje dura cuatro días. El reloj simula lo que podrían seguir preguntando durante dos milenios.** Los precios del ejemplo son ilustrativos.
+
+[Abre la pregunta 20](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20), cambia **Sí** por **No** y observa qué recomienda el perfil de equilibrio. En ambos escenarios la segunda escuela está descartada. Solo cambia la disponibilidad de la principal.
+
+| Respuesta | Planes compatibles | Actividad elegida | Total para dos, COP |
+| --- | ---: | --- | ---: |
+| [Hay cupo · U49485](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20&p=8090) | 1.404 | Bautismo juntos · P8090 | $2.965.600 |
+| [Sin cupo · U49997](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49997&h=20&p=8000) | 432 | Mañana libre · P8000 | $2.657.600 |
+
+La diferencia es **$308.000 COP** con el 10 % de margen incluido. Si hay cupo y solo bucea una persona, [el plan P8030](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=43&p=8030) cuesta $2.811.600. El hotel, las comidas, el transporte y las demás actividades se mantienen iguales.
+
+[![El visor compara las recomendaciones de la rama Sí y la rama No.](docs/ramas.png)](docs/san-andres.md)
+
+El [ejercicio completo](docs/san-andres.md) parte de **50 preguntas escritas** y produce **68.364 consultas calculadas**. Las 17 incógnitas binarias permiten 131.072 combinaciones de respuestas. El catálogo reúne 11.664 planes distintos. Un mismo plan puede encajar en muchos escenarios y 8.192 escenarios quedan sin plan. Todos los resultados son condicionales a los datos del [caso TOML](examples/san-andres.toml).
+
+## Instalación
+
+### Quiero explorar sin instalar nada
+
+La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin cuentas. Para usarla sin conexión, descarga [el ZIP de la demo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-demo-0.1.0.zip), extrae todos los archivos juntos y abre `index.html`.
+
+### Quiero ejecutar el ejemplo con Python
+
+Usa Python 3.11 o posterior en un entorno virtual activo. El paquete instala NumPy y PyArrow. La demo funciona sin claves de API, Ollama ni compilador de Rust.
+
+```bash
+python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil_codex-0.1.0-py3-none-any.whl
+yggdrasil demo --salida resultados --abrir
 ```
 
-También puedes iniciar el servidor desde un entorno de Python con las dependencias instaladas mediante `python scripts/plataforma.py`. Escucha en 127.0.0.1 y se cierra tras 30 minutos sin solicitudes o con Ctrl+C. Si no encuentra simulaciones previas, crea un ejemplo ficticio de 20 años.
+Se imprime la ruta de la carpeta nueva y se abre el cuaderno. También puedes usar `python -m yggdrasil_codex demo`. Si trabajas desde un clon del repositorio, instala con `python -m pip install .`.
 
-1. Elige **4D**, pulsa **Ir al inicio** y reproduce la línea de tiempo.
-2. Arrastra para girar y usa la rueda para acercarte. Selecciona un hito y pulsa **¿Y si aceptamos?** para contrastar decisiones.
-3. Abre **Reporte** para ver el calendario, los bloqueos, las rutas condicionales y el tiempo de cálculo. Puedes guardar el informe en PDF desde el navegador.
-4. Usa **Dar feedback** para continuar una rama con una corrección real. Desde un HTML autónomo se descarga una nota TOML.
+### Quiero usar la skill en Codex
 
-En una sesión nueva de Codex puedes pedirle lo siguiente.
+Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-skill-0.1.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
 
-> Usa $yggdrasil para comparar planes de contenido a un año. Detecta restricciones concretas, distingue los datos observados de los supuestos y entrega el mapa con su informe.
-
-## Elegir un motor
-
-| Modo | Para qué sirve | Requisitos |
-| --- | --- | --- |
-| Lote | Puntuar combinaciones de decisiones predefinidas en un calendario compartido | NumPy y PyArrow |
-| Diálogo | Simular respuestas y evaluaciones que dependen del historial de cada rama | También Ollama local, Qwen 2.5 7B y Nomic Embed Text |
-
-Los comandos siguientes suponen que tienes activo el entorno con las dependencias. En PowerShell puedes sustituir `python` por `.\.venv\Scripts\python.exe`.
-
-### Lote de ejemplo
-
-```powershell
-python scripts/escala.py references/asistente.toml --hasta "Año 3"
+```bash
+python -m pip install -r ~/.codex/skills/yggdrasil/requirements.txt
 ```
 
-El ejemplo corto produce 1.024 rutas. El caso completo alcanza 16.777.216 combinaciones con 24 restricciones binarias. Las rutas comparten las preguntas y los supuestos del caso. El visor agrupa familias para evitar dibujar millones de puntos. Consulta [el ejemplo TOML](references/asistente.toml) para crear tu propio caso.
+En PowerShell usa `python -m pip install -r "$HOME\.codex\skills\yggdrasil\requirements.txt"`. Abre una sesión nueva y prueba una petición como esta.
 
-### Diálogo con modelos locales
+> Usa $yggdrasil para comparar una jornada de lectura de dos horas. Simula que sigo haciendo preguntas durante diez años. Mantén fija la duración de la jornada. Si no puedes comprobar el cupo de la sala, explora ambas respuestas y guarda los planes y las recomendaciones.
 
-Con Ollama en ejecución, prepara los modelos y lanza una entrevista breve.
+Las instrucciones están en [SKILL.md](SKILL.md). En Windows, `Abrir Yggdrasil.cmd` inicia la plataforma local del repositorio o de la skill.
 
-```powershell
-ollama pull qwen2.5:7b
-ollama pull nomic-embed-text
-python scripts/simular.py "Mejorar la claridad del asistente" "Entrevista diaria de 15 minutos" --minutos 5 --periodos "Día 1" "Mes 1" "Año 1"
+## Mis propios datos
+
+Desde la raíz del repositorio, estos comandos crean dos carpetas independientes. El segundo incorpora una respuesta de ejemplo y reduce a 16 las incógnitas pendientes.
+
+```bash
+yggdrasil consultas examples/san-andres.toml --salida resultados
+yggdrasil consultas examples/san-andres.toml --respuestas examples/sin-buceo.toml --salida resultados
 ```
 
-Aquí el límite de cinco minutos semanales es un supuesto explícito del ejemplo. Qwen interpreta los dos papeles en llamadas separadas. Sus respuestas y puntuaciones son hipótesis. Revisa fuentes, restricciones y permisos antes de usar los resultados. Una rama simulada nunca autoriza acciones reales.
+Usa la carpeta concreta que imprime el primer comando en lugar de `RUTA`. También puedes extraer [las siete tablas de ejemplo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-parquet-0.1.0.zip) y apuntar a esa carpeta.
 
-## Archivos y privacidad
+```bash
+yggdrasil datos RUTA
+yggdrasil datos RUTA --universo 49485
+yggdrasil datos RUTA --tabla recomendaciones --donde hito=20 --columnas supuesto recomendacion
+yggdrasil datos RUTA --tabla planes --donde plan=8090 --exportar plan-8090.parquet
+```
 
-Las simulaciones se guardan en `~/Documents/Yggdrasil/<corrida>/`. Abre `arbol.html` para explorar una corrida sin servidor. El directorio incluye informes HTML y Markdown, estado TOML y tablas Parquet con compresión Zstandard. El tiempo de cálculo excluye la generación del visor y del informe.
+El lector filtra por columna y guarda selecciones con compresión Zstandard. Por defecto devuelve cinco filas. Puedes pedir hasta 10.000 por selección con `--limite`. [Guía de Parquet y Rust](docs/motor.md) · [Cómo definir y ampliar un caso](references/consultas.md).
 
-El modo de diálogo puede leer `~/Documents/Yggdrasil/perfil.md`. Los mapas y los informes pueden incluir texto de las conversaciones. Revisa su contenido antes de compartirlos. Mantén perfiles y resultados fuera del repositorio.
+## Qué hace cada modo
+
+| Comando | Uso |
+| --- | --- |
+| `yggdrasil consultas` | Formula y compara alternativas de un caso TOML, con recomendaciones para ambas respuestas y evidencia posterior. |
+| `yggdrasil datos` | Lee tablas, filtra filas y exporta selecciones nuevas en Parquet. |
+| `yggdrasil lote` | Evalúa decisiones binarias con un calendario común y puntuaciones definidas de antemano. |
+| `yggdrasil dialogo` | Genera intercambios según la historia de cada rama con Ollama, Qwen 2.5 7B y Nomic Embed Text en local. |
+| `yggdrasil visor` | Inicia la plataforma en `127.0.0.1` y carga las simulaciones de `~/Documents/Yggdrasil/`. |
+
+El visor ofrece un mapa 2D, una órbita 3D y una reproducción 4D donde la cuarta dimensión es el tiempo simulado. El [ejemplo por lotes](references/asistente.toml) y la [guía de operación](references/operacion.md) cubren los modos adicionales.
+
+## Alcance y privacidad
+
+Cada caso representa un conjunto finito de preguntas, opciones y supuestos. Una bifurcación indica información que falta o una acción pendiente. Las ramas no verifican disponibilidad, reservan plazas ni conceden permisos. El diálogo con un modelo es opcional y tiene su propio modo.
+
+Por defecto las corridas se guardan en `~/Documents/Yggdrasil/`. El visor local se cierra con Ctrl+C o tras 30 minutos de inactividad. Los informes pueden contener texto del caso. Revisa lo que compartes y mantén los datos privados fuera del repositorio. Consulta [seguridad](SECURITY.md).
 
 ## Desarrollo
 
-```powershell
-python -m unittest discover -s tests
+```bash
+python -m unittest discover -s tests -v
+cargo test --manifest-path native/Cargo.toml --locked --offline
+cargo build --manifest-path native/Cargo.toml --release --locked --offline
+python tools/comparar_motores.py --repeticiones 3
 ```
 
-Las pruebas unitarias usan datos temporales y funcionan sin red ni modelos. Las pruebas opcionales de navegador requieren Playwright y el navegador correspondiente. La [guía de operación](references/operacion.md) explica cómo verificar el visor, reanudar una rama y entender las ponderaciones. [SKILL.md](SKILL.md) contiene las instrucciones del agente.
+Las pruebas de Python se pueden ejecutar sin Rust. La [guía de contribución](CONTRIBUTING.md) explica cómo probar el navegador, reproducir las capturas y crear los paquetes. Si tienes otro caso de uso, [propón un ejemplo con datos ficticios](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/issues/new/choose).
+
+[Licencia MIT](LICENSE) · [Cambios](CHANGELOG.md) · [Pruebas en GitHub](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/actions/workflows/checks.yml)

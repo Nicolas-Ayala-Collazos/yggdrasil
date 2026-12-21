@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050d12">
+<meta name="description" content="Simula decisiones en un árbol interactivo. Compara planes para cuatro días en San Andrés con Yggdrasil, una skill de Codex y un paquete Python con Parquet y Rust opcional.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yggdrasil · Cuatro días de viaje, dos milenios de preguntas">
+<meta property="og:description" content="¿Qué cambia si la escuela de buceo se queda sin cupos? Cambia una respuesta y explora 131.072 escenarios en el navegador.">
+<meta property="og:url" content="https://nicolas-ayala-collazos.github.io/yggdrasil/">
+<meta property="og:image" content="https://nicolas-ayala-collazos.github.io/yggdrasil/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El árbol de decisiones de Yggdrasil en la simulación de San Andrés.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nicolas-ayala-collazos.github.io/yggdrasil/">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>Yggdrasil · Simulador de decisiones</title>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="logo.svg" alt="" width="38" height="38">Yggdrasil</a>
+  <nav><button id="lang" type="button" lang="en">English</button><a class="repo" href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="wrap hero">
+    <div class="intro">
+      <p class="kicker" data-en="Decision simulator · San Andrés">Simulador de decisiones · San Andrés</p>
+      <h1><span data-en="Four days away.">Cuatro días de viaje.</span> <em data-en="Two millennia of questions.">Dos milenios de preguntas.</em></h1>
+      <p class="lead" data-en="The trip stays the same. Each time a fact is missing, Yggdrasil explores both answers and records how the plan changes.">El viaje sigue siendo el mismo. Cuando falta un dato, Yggdrasil explora las dos respuestas y guarda cómo cambia el plan.</p>
+      <div class="buttons">
+        <a class="solid" id="map" href="arbol.html#u=49485&amp;h=20&amp;vista=arbol&amp;modo=3d" data-en="Explore the tree ↗">Explorar el árbol ↗</a>
+        <a class="link" href="#caso" data-en="Try a decision ↓">Probar una decisión ↓</a>
+      </div>
+    </div>
+    <a class="figure" id="tree" href="arbol.html#u=49485&amp;h=20&amp;vista=arbol&amp;modo=3d" aria-label="Abrir el árbol 3D de San Andrés">
+      <img src="arbol-3d.png" width="902" height="476" alt="El camino elegido se ilumina en dorado. Las ramas laterales agrupan respuestas alternativas.">
+    </a>
+  </section>
+  <section class="wrap experiment" id="caso" aria-labelledby="question">
+    <div class="ask">
+      <p class="kicker" data-en="Question 20 of 50 · Try both answers">Pregunta 20 de 50 · Prueba ambas respuestas</p>
+      <h2 id="question" data-en="Are there two spots in the diving class?">¿Hay cupo para bucear juntos?</h2>
+      <div class="pick" role="group" aria-labelledby="question">
+        <button type="button" data-key="yes" aria-pressed="true" data-en="Yes, two spots">Sí, hay dos cupos</button>
+        <button type="button" data-key="no" aria-pressed="false" data-en="No spots left">No hay cupos</button>
+      </div>
+    </div>
+    <div class="outcome" aria-live="polite" aria-atomic="true">
+      <p id="plan"></p><div class="total"><strong id="value"></strong> COP</div>
+      <p id="count"></p>
+    </div>
+    <a id="detail" class="dark" href="consultas.html#u=49485&amp;h=20&amp;p=8090" data-en="See breakdown ↗">Ver desglose ↗</a>
+    <p class="footnote" data-en="Illustrative totals for two adults, including 10% extra and excluding flights. The other diving school is unavailable in both scenarios.">Totales ilustrativos para dos adultos, con 10 % de margen y sin vuelos. En ambas ramas se supone que la segunda escuela no está disponible.</p>
+  </section>
+  <section class="wrap story">
+    <div><p class="kicker" data-en="Inside the example">Dentro del ejemplo</p>
+      <h2 data-en="Where do the 131,072 scenarios come from?">¿De dónde salen los 131.072 escenarios?</h2>
+      <p data-en="There are 17 questions with a yes or no answer. Each combination is one possible world. The catalog contains 11,664 distinct plans. A plan can work in many worlds.">Hay 17 preguntas con respuesta sí o no. Cada combinación describe un escenario. El catálogo contiene 11.664 planes distintos y un mismo plan puede funcionar en muchos escenarios.</p>
+      <p data-en="The simulation combines 50 written questions with 68,364 calculated follow-ups. Two thousand virtual years order the conversation. Prices stay fixed.">La simulación combina 50 preguntas escritas con 68.364 consultas calculadas. Los dos mil años virtuales ordenan la conversación y los precios se mantienen fijos.</p>
+      <a class="link" href="reporte.html" data-en="Read the full report in Spanish ↗">Leer el informe completo ↗</a>
+    </div>
+    <div><p class="kicker" data-en="One variable at a time">Una variable a la vez</p>
+      <h2 data-en="What if only one person dives?">¿Y si solo bucea una persona?</h2>
+      <p data-en="Keep the hotel, food, transport and excursions fixed. Each diver adds COP 154,000 including the contingency. Open a plan to check its assumptions.">Mantén el hotel, las comidas, los traslados y las excursiones. Cada plaza suma $154.000 COP con el margen. Abre un plan para revisar sus condiciones.</p>
+      <div class="plans">
+        <a href="consultas.html#u=49485&amp;h=43&amp;p=8000"><span data-en="Neither">Ninguno</span> <b>$2.657.600 ↗</b></a>
+        <a href="consultas.html#u=49485&amp;h=43&amp;p=8030"><span data-en="One diver">Una persona</span> <b>$2.811.600 ↗</b></a>
+        <a href="consultas.html#u=49485&amp;h=43&amp;p=8090"><span data-en="Both">Los dos</span> <b>$2.965.600 ↗</b></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap more">
+    <div><p class="kicker" data-en="Open source · MIT">Código abierto · MIT</p>
+    <h2 data-en="Use your own questions">Prueba tus propias preguntas</h2>
+    <p data-en="Run locally with Python, save Parquet tables, and optionally speed up the calculations with Rust. The interactive interface is in Spanish.">Ejecútalo en local con Python. Guarda los resultados en Parquet y, si quieres, acelera el cálculo con Rust. La interfaz del simulador está en español.</p></div>
+    <div class="buttons">
+      <a class="solid" href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest" data-en="Download ↗">Descargar ↗</a>
+      <a class="link" id="guide" href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil#instalación" data-en="Install guide ↗">Cómo instalar ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>Yggdrasil · Nicolás Ayala Collazos</span><a href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil/issues/new/choose" data-en="Send feedback ↗">Dejar una sugerencia ↗</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fnicolas-ayala-collazos.github.io%2Fyggdrasil%2F" data-en="Share on LinkedIn ↗">Compartir en LinkedIn ↗</a></footer>
+<script src="demo.js"></script>
+</body></html>

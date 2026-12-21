@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yggdrasil-codex"
+version = "0.1.0"
+description = "Offline scenario explorer and Codex skill for comparing plans under uncertainty"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nicolás Ayala Collazos" }]
+keywords = ["decision-making", "scenario-analysis", "codex-skill", "parquet", "simulation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = ["numpy>=1.26", "pyarrow>=15"]
+
+[project.urls]
+Homepage = "https://nicolas-ayala-collazos.github.io/yggdrasil/"
+Repository = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil"
+Issues = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/issues"
+Changelog = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/blob/main/CHANGELOG.md"
+
+[project.scripts]
+yggdrasil = "yggdrasil_codex.__main__:main"
+
+[project.optional-dependencies]
+browser = ["playwright>=1.48"]
+
+[tool.setuptools]
+packages = ["yggdrasil_codex", "yggdrasil_codex.scripts"]
+package-dir = {yggdrasil_codex = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+yggdrasil_codex = [
+    "SKILL.md", "agents/openai.yaml", "assets/*.js", "assets/*.css", "assets/*.html",
+    "references/*.md", "references/asistente.toml", "examples/san-andres.toml", "examples/sin-buceo.toml",
+]
