@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "De una conversación a un plan",
+      "description": "Compara opciones por precio, experiencia y afinidad con tus preferencias. En San Andrés puedes fijar el domingo y cambiar el sábado. También puedes preparar un taller, revisar una compra o presupuestar un piloto.",
+      "skills": [
+        "yggdrasil"
+      ]
+    }
+  ]
+}

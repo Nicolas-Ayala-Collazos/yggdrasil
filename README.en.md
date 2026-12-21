@@ -37,7 +37,7 @@ Two thousand virtual years order 50 written questions and 68,364 computed compar
 Use Python 3.11 or newer in an active virtual environment. The wheel brings in NumPy and PyArrow. The demo includes precomputed embeddings and works offline after installation. For custom trip texts, use `yggdrasil itinerario RUN` with a local Ollama server and Nomic Embed Text.
 
 ```bash
-python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl
+python -m pip install "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl#sha256=e02159b6a661c26182635eff74cc91cb47ae58879026bfbc51b656aa42c8fbf0"
 yggdrasil demo --salida results --abrir
 ```
 
@@ -48,6 +48,8 @@ yggdrasil datos RUN --universo 49485
 yggdrasil datos RUN --tabla recomendaciones --donde hito=20 --columnas supuesto recomendacion
 yggdrasil datos RUN --tabla planes --donde plan=8090 --exportar plan.parquet
 ```
+
+[View the Skills.sh listing](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil) or [check the release files](SECURITY.md#verificar-una-descarga). The wheel command above includes the release file’s SHA-256 digest.
 
 To install the skill in one project, run these commands from the project root with Node.js and a Python 3.11+ environment. Review the source before confirming the installation, then start a new Codex session in that project and invoke `$yggdrasil`.
 

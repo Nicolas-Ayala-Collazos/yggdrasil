@@ -56,13 +56,15 @@ La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin 
 Usa Python 3.11 o posterior en un entorno virtual activo. El paquete instala NumPy y PyArrow. La demo funciona sin claves de API, Ollama ni compilador de Rust.
 
 ```bash
-python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl
+python -m pip install "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl#sha256=e02159b6a661c26182635eff74cc91cb47ae58879026bfbc51b656aa42c8fbf0"
 yggdrasil demo --salida resultados --abrir
 ```
 
 Se imprime la ruta de la carpeta nueva y se abre el itinerario. Los embeddings del ejemplo vienen incluidos y funcionan sin conexión. Para procesar textos nuevos consulta [la guía de la línea de tiempo](references/itinerario.md). También puedes usar `python -m yggdrasil_codex demo`. Si trabajas desde un clon del repositorio, instala con `python -m pip install .`.
 
 ### Quiero usar la skill en Codex
+
+Puedes [ver la ficha en Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil) y [comprobar los archivos antes de instalarlos](SECURITY.md#verificar-una-descarga).
 
 Para añadirla a **un proyecto**, abre su carpeta con Node.js y un entorno de Python 3.11 o posterior activos. Revisa el origen que muestra el instalador de [Skills](https://skills.sh/docs) antes de aceptar.
 
