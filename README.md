@@ -2,7 +2,7 @@
 
 **Simula decisiones, compara presupuestos y guarda qué harías si cambia una respuesta.** Yggdrasil es una skill de Codex y un paquete de Python que funciona en local. Guarda las tablas en Parquet y ofrece un motor opcional en Rust.
 
-[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
+[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Video con voz en español · 18 s](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
 
 [![El árbol de Yggdrasil resalta la pregunta sobre disponibilidad de buceo en San Andrés.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
 
@@ -41,6 +41,21 @@ yggdrasil demo --salida resultados --abrir
 Se imprime la ruta de la carpeta nueva y se abre el cuaderno. También puedes usar `python -m yggdrasil_codex demo`. Si trabajas desde un clon del repositorio, instala con `python -m pip install .`.
 
 ### Quiero usar la skill en Codex
+
+Para añadirla a **un proyecto**, abre su carpeta con Node.js y un entorno de Python 3.11 o posterior activos. Revisa el origen que muestra el instalador de [Skills](https://skills.sh/docs) antes de aceptar.
+
+```bash
+npx skills add Nicolas-Ayala-Collazos/yggdrasil --skill yggdrasil -a codex --copy
+python -m pip install -r .agents/skills/yggdrasil/requirements.txt
+```
+
+Abre una sesión de Codex en el proyecto y escribe `$yggdrasil`. Para comprobar la instalación sin iniciar Codex puedes ejecutar `python .agents/skills/yggdrasil/scripts/consultas.py .agents/skills/yggdrasil/examples/san-andres.toml --salida resultados`.
+
+### Plugin de escritorio
+
+[Descarga el plugin experimental](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-plugin-0.1.0.zip). Contiene la misma skill en formato Agent Plugin para probar en un entorno de escritorio compatible. Requiere Python 3.11 o posterior, NumPy y PyArrow. Para construir el ZIP desde el código fuente, instala las dependencias del proyecto y ejecuta `python tools/empacar_plugin.py`. El archivo local se distribuye desde GitHub y aún no figura en el directorio oficial.
+
+### Instalación personal con ZIP
 
 Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-skill-0.1.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
 
