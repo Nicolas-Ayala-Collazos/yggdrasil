@@ -114,7 +114,7 @@ def check(browser, folder, cpu=False):
     if state["universos"]>1:
         loc(".target.alt").first.click()
         assert loc(".comparison").count()==2
-        loc(".comparison:not(.current) button").click()
+        loc(".comparison:not(.current) button").first.click()
         assert page.evaluate("uid")!=base[0]
     loc("#dim4").click()
     loc("#replayStart").click()
@@ -135,7 +135,12 @@ def check(browser, folder, cpu=False):
     assert loc(".rep-event").count()==state["eventos"]
     assert loc(".rep-continuation").count()==state["eventos"]-state["restricciones"]
     assert loc(".rep-maplink").count()==state["eventos"]
-    loc(".rep-rank .rep-jump").last.click()
+    if state.get("consultas"):
+        assert loc(".rep-notebook").count()==1
+        loc("#close").click()
+        page.evaluate("openUniverse(state.referencia,state.periodos.length-1)")
+    else:
+        loc(".rep-rank .rep-jump").last.click()
     assert page.evaluate("[uid,at]")==[state["ganadores"][-1],len(levels)-1]
     assert not loc("#modal").is_visible()
     loc("#report").click()

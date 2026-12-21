@@ -1,8 +1,10 @@
 # Operación y auditoría
 
+Para explorar preguntas durante meses, décadas o milenios sobre un caso de duración fija, sigue [Consultas](consultas.md). Ese modo guarda los perfiles de plan en lugar de puntuaciones de verdad y conserva su propio archivo de entrada.
+
 ## Mapa interactivo
 
-Desde `Abrir Yggdrasil.cmd` se inicia la plataforma en un puerto temporal de 127.0.0.1. Ctrl+C en la consola detiene el servidor. Se cierra tras 30 minutos sin solicitudes. El botón **Simulaciones** abre el catálogo local, permite crear diálogos con Qwen y diseñar lotes sin escribir código. **Calcular hasta** determina el último hito incluido. El editor trabaja sobre un borrador. Los datos se guardan en una carpeta nueva.
+Desde `Documentos\Yggdrasil\Abrir Yggdrasil.cmd` se inicia la plataforma en un puerto temporal de 127.0.0.1. Ctrl+C en la consola detiene el servidor. Se cierra tras 30 minutos sin solicitudes. El botón **Simulaciones** abre el catálogo local, permite crear diálogos con Qwen y diseñar lotes sin escribir código. **Calcular hasta** determina el último hito incluido. El editor trabaja sobre un borrador. Los datos se guardan en una carpeta nueva.
 
 En cada corrida abre `arbol.html`. La línea se lee de izquierda a derecha y el árbol desde las raíces. El hilo dorado es el recorrido seleccionado. Las puntas de color representan familias alternativas. Los números de las puntas cuentan finales agrupados. El contador inferior muestra cuántos universos existen en la fecha seleccionada. El recorrido total aparece arriba. Un mapa pequeño puede resumir puntos próximos. Todas las fechas siguen disponibles mediante el control de tiempo, las flechas y la bitácora.
 
@@ -32,7 +34,7 @@ El tiempo registrado parte del inicio del cálculo y llega hasta la escritura de
 Cada nota contiene el nombre de la carpeta de origen, un universo empezando por 1, el número de hito en esa ruta empezando por 1 y texto de hasta 1000 caracteres. Sustituye el ejemplo por el identificador y la corrección reales.
 
 ```toml
-corrida = "20260101-120000-000001"
+corrida = "20261220-142441-197352"
 universo = 14023104
 hito = 10
 nota = "Quiero que separemos las preferencias temporales de las duraderas."

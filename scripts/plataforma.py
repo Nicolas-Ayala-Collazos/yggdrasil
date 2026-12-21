@@ -10,16 +10,23 @@ import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-import simular
-import escala
-from tiempo import ROOT, read_graph
-from vista import page_html
+if __package__:
+    from . import simular
+    from . import escala
+    from .tiempo import ROOT, read_graph
+    from .vista import page_html
+else:
+    import simular
+    import escala
+    from tiempo import ROOT, read_graph
+    from vista import page_html
 
 DATES = [
     ["Día 1"],
     ["Día 1", "Mes 1", "Año 1"],
     ["Día 1", "Día 7", "Mes 1", "Año 1", "Año 5"],
     ["Día 1", "Mes 1", "Mes 6", "Año 1", "Año 5", "Año 10", "Año 20"],
+    ["Mes 1", "Mes 6", "Año 1", "Década 1", "Siglo 1", "Milenio 1", "Milenio 2"],
 ]
 
 
@@ -93,6 +100,16 @@ class View(BaseHTTPRequestHandler):
             return self.send_payload(204, {})
         runs = catalog(srv.root)
         name = name or next(iter(runs), None)
+        if name and "/" in name:
+            run, _, page = name.partition("/")
+            if (run not in runs or not runs[run].get("consultas")
+                    or page not in {"consultas.html","reporte.html"}):
+                return self.send_payload(404, {"error":"Página no encontrada."})
+            path = srv.root / run / page
+            if not path.is_file() or path.resolve().parent != (srv.root/run).resolve():
+                return self.send_payload(404, {"error":"Falta el archivo."})
+            srv.activity = time.monotonic()
+            return self.send_payload(200, path.read_text("utf8"), html=True)
         if name not in runs:
             return self.send_payload(404, {"error": "Simulación no encontrada."})
         srv.activity = time.monotonic()
@@ -142,15 +159,14 @@ def build_server(root=ROOT):
     return server
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="yggdrasil visor" if __package__ else None, description=__doc__)
     parser.add_argument("--sin-abrir", action="store_true")
     parser.add_argument("--corrida", help="Nombre de carpeta de la simulación inicial")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     runs = catalog(ROOT)
     if not runs:
-        from escala import run, DEMO
-        run(DEMO, until="Año 20")
+        escala.run(escala.DEMO, until="Año 20")
         runs = catalog(ROOT)
     if args.corrida and args.corrida not in runs:
         parser.error("La corrida no está disponible.")

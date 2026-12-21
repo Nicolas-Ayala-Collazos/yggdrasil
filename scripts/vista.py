@@ -4,8 +4,12 @@ import json
 import tomllib
 from pathlib import Path
 
-from tiempo import read_graph
-from informe import build_report, report_parts
+if __package__:
+    from .tiempo import read_graph
+    from .informe import build_report, report_parts
+else:
+    from tiempo import read_graph
+    from informe import build_report, report_parts
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 
@@ -42,4 +46,4 @@ def refresh(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Actualiza el visor de una corrida v2 conservando sus cálculos.")
     parser.add_argument("carpeta", type=Path)
-    refresh(parser.parse_args().carpeta)
+    refresh(parser.parse_args(argv).carpeta)

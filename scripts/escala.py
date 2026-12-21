@@ -13,9 +13,14 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from tiempo import (CRITERIA, WEIGHTS, calendar_rows, new_folder, report, store_graph, write_state)
-from vista import render
-from informe import clock_text, num
+if __package__:
+    from .tiempo import (CRITERIA, WEIGHTS, calendar_rows, new_folder, report, store_graph, write_state)
+    from .vista import render
+    from .informe import clock_text, num
+else:
+    from tiempo import (CRITERIA, WEIGHTS, calendar_rows, new_folder, report, store_graph, write_state)
+    from vista import render
+    from informe import clock_text, num
 
 METHOD = ("Combinaciones de decisiones predefinidas. Cada restricción admite dos respuestas. "
           "Las puntuaciones son supuestos del caso. Las rutas comparten hitos y no equivalen a "
@@ -194,14 +199,18 @@ def run(case_path, start=None, batch=65536, root=None, until=None):
     return folder
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="yggdrasil lote" if __package__ else None, description=__doc__)
     parser.add_argument("caso", type=Path, nargs="?", default=DEMO, help="Caso TOML. Sin ruta usa la demostración.")
     parser.add_argument("--inicio", help="Fecha de origen AAAA-MM-DD")
     parser.add_argument("--hasta", help="Último hito que se incluirá, por ejemplo Año 20")
     parser.add_argument("--lote", type=int, default=65536, help="Filas por bloque de memoria")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         run(args.caso, args.inicio, args.lote, until=args.hasta)
     except (KeyError, ValueError, OSError, OverflowError, TypeError) as exc:
         parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

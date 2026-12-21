@@ -1,0 +1,802 @@
+# Cantidades en pesos colombianos. Todos los operadores y precios son ilustrativos.
+meta = "San Andrés · ¿Bucear juntos, por separado o en otra ocasión?"
+caso_fijo = "Ejemplo de San Andrés · 4 días y 3 noches · 2 adultos · vuelos excluidos · importes ilustrativos en COP."
+inicio = "2000-01-01"
+moneda = "COP"
+personas = 2
+margen = 10
+unidad = 10000
+descartar = ["posada_ok", "apto_ok", "alterno", "cayos_2", "cayos_3", "ponton_ok"]
+contexto = "Caso didáctico. Cada día virtual avanza la conversación sobre el mismo viaje. Los precios son supuestos editables para dos personas. El margen del 10 % se suma una sola vez. Comprueba disponibilidad, condiciones del operador y requisitos profesionales antes de decidir. Este ejercicio no hace reservas ni evalúa la salud de nadie."
+criterio = "Ahorro minimiza el coste total. Equilibrio pondera comidas, actividades y descanso. Comodidad da más peso a servicios y traslados. Los puntos son supuestos editables."
+
+[[base]]
+nombre = "Dos tarjetas de turismo"
+importe = 340000
+detalle = "Provisión hipotética de $170.000 por persona. Ponla en cero si ya está cubierta."
+
+[[grupo]]
+id = "alojamiento"
+nombre = "Tres noches"
+
+[[grupo.opcion]]
+id = "posada"
+nombre = "Posada A"
+importe = 585000
+equilibrio = 10
+comodidad = 8
+requiere = ["posada_ok"]
+detalle = "Una habitación doble a $195.000 por noche. Tres noches para dos."
+
+[[grupo.opcion]]
+id = "apto"
+nombre = "Apartamento B"
+importe = 840000
+equilibrio = 18
+comodidad = 48
+requiere = ["apto_ok"]
+detalle = "Balcón y cocina por $280.000 la noche. Considera el ahorro posible al cocinar."
+
+[[grupo.opcion]]
+id = "hotel"
+nombre = "Hotel C con desayuno"
+importe = 936000
+equilibrio = 20
+comodidad = 55
+requiere = ["hotel_ok"]
+detalle = "Tres noches a $312.000. Desayunos incluidos. Presupuestar traslados desde las afueras."
+excluye = ["ahorrador", "normal", "amplio", "pie", "taxi"]
+
+[[grupo.opcion]]
+id = "pension"
+nombre = "Pensión D con comidas"
+importe = 2247000
+equilibrio = 23
+comodidad = 80
+requiere = ["pension_ok"]
+detalle = "Tres comidas y alojamiento por $374.500 por persona y noche. Evitar duplicar las comidas ya cubiertas."
+excluye = ["ahorrador", "normal", "amplio", "pie", "taxi", "sin_desayuno", "sin_desayuno_plus"]
+
+[[grupo]]
+id = "comer"
+nombre = "Comidas y agua"
+
+[[grupo.opcion]]
+id = "ahorrador"
+nombre = "Mercado y menú sencillo"
+importe = 500000
+equilibrio = 1
+comodidad = 2
+detalle = "Bolsa de alimentos para todo el viaje. Comprobar acceso a una cocina."
+
+[[grupo.opcion]]
+id = "normal"
+nombre = "Comidas regulares"
+importe = 720000
+equilibrio = 27
+comodidad = 30
+detalle = "Presupuesto diario de $180.000 entre los dos, incluida el agua."
+
+[[grupo.opcion]]
+id = "amplio"
+nombre = "Restaurantes"
+importe = 990000
+equilibrio = 34
+comodidad = 62
+detalle = "Más margen para comer fuera. La cena especial se modela como un suplemento."
+
+[[grupo.opcion]]
+id = "sin_desayuno"
+nombre = "Almuerzos y cenas"
+importe = 600000
+equilibrio = 27
+comodidad = 30
+junto = ["hotel"]
+detalle = "Con el desayuno del hotel se descuentan $120.000 de la bolsa regular."
+
+[[grupo.opcion]]
+id = "sin_desayuno_plus"
+nombre = "Restaurantes sin desayunos"
+importe = 870000
+equilibrio = 34
+comodidad = 62
+junto = ["hotel"]
+detalle = "Se descuentan los mismos seis desayunos de la bolsa de restaurantes."
+
+[[grupo.opcion]]
+id = "incluida"
+nombre = "Consumos fuera de la pensión"
+importe = 220000
+equilibrio = 27
+comodidad = 48
+junto = ["pension"]
+detalle = "Provisión para bebidas y almuerzos durante las salidas."
+
+[[grupo]]
+id = "movilidad"
+nombre = "Transporte interno"
+
+[[grupo.opcion]]
+id = "pie"
+nombre = "A pie y traslados puntuales"
+importe = 140000
+equilibrio = 10
+comodidad = 4
+detalle = "Incluye un presupuesto para el aeropuerto desde la zona central."
+
+[[grupo.opcion]]
+id = "taxi"
+nombre = "Taxis frecuentes"
+importe = 260000
+equilibrio = 12
+comodidad = 23
+detalle = "Previsión para trayectos urbanos durante cuatro días."
+
+[[grupo.opcion]]
+id = "lejano"
+nombre = "Desde las afueras"
+importe = 320000
+equilibrio = 10
+comodidad = 15
+excluye = ["posada", "apto"]
+detalle = "Previsión de viajes más largos entre alojamiento y muelles."
+
+[[grupo.opcion]]
+id = "lejano_plus"
+nombre = "Más traslados desde las afueras"
+importe = 460000
+equilibrio = 12
+comodidad = 32
+excluye = ["posada", "apto"]
+detalle = "Incluye retornos nocturnos adicionales."
+
+[[grupo]]
+id = "dia_1"
+nombre = "Día 1 · Llegada"
+
+[[grupo.opcion]]
+id = "descanso"
+nombre = "Instalarse y descansar"
+importe = 0
+detalle = "Una llegada tardía deja libre el resto de la jornada."
+
+[[grupo.opcion]]
+id = "malecon"
+nombre = "Paseo por el malecón"
+importe = 0
+equilibrio = 3
+comodidad = 2
+requiere = ["llegada"]
+detalle = "Paseo gratuito si sobra tiempo después de dejar las maletas."
+
+[[grupo.opcion]]
+id = "primera"
+nombre = "Atardecer con postre"
+importe = 50000
+equilibrio = 5
+comodidad = 10
+requiere = ["llegada"]
+detalle = "Dos postres o bebidas con vista al mar."
+
+[[grupo]]
+id = "dia_2"
+nombre = "Día 2 · Actividad"
+
+[[grupo.opcion]]
+id = "libre_s"
+nombre = "Mañana libre en tierra"
+importe = 0
+comodidad = 8
+detalle = "Sin compras adicionales. Se conserva la tarde para descansar."
+
+[[grupo.opcion]]
+id = "uno"
+nombre = "Bucea la persona A"
+importe = 140000
+equilibrio = 14
+comodidad = 5
+requiere = ["buceo", "apto_a"]
+detalle = "Una plaza de iniciación. La persona B tiene una mañana libre."
+
+[[grupo.opcion]]
+id = "otra"
+nombre = "Bucea la persona B"
+importe = 140000
+equilibrio = 14
+comodidad = 5
+requiere = ["buceo", "apto_b"]
+detalle = "Una plaza de iniciación. La persona A tiene una mañana libre."
+
+[[grupo.opcion]]
+id = "dos"
+nombre = "Bautismo juntos"
+importe = 280000
+equilibrio = 35
+comodidad = 34
+requiere = ["buceo", "apto_a", "apto_b"]
+detalle = "Dos plazas de iniciación a $140.000 cada una. Ambas personas deben poder participar."
+
+[[grupo.opcion]]
+id = "dos_alt"
+nombre = "Bautismo juntos · alternativa"
+importe = 240000
+equilibrio = 30
+comodidad = 24
+requiere = ["alterno", "apto_a", "apto_b"]
+detalle = "Dos plazas de iniciación a $120.000 por persona con una segunda escuela."
+
+[[grupo.opcion]]
+id = "dos_foto"
+nombre = "Bautismo con fotos"
+importe = 370000
+equilibrio = 40
+comodidad = 55
+requiere = ["alterno", "apto_a", "apto_b", "fotos"]
+detalle = "La segunda escuela cobra $240.000 por la actividad y $130.000 por las fotos del grupo."
+
+[[grupo.opcion]]
+id = "tren_s"
+nombre = "Vuelta a la isla en tren"
+importe = 220000
+equilibrio = 27
+comodidad = 25
+requiere = ["tren_2"]
+detalle = "Incluye dos billetes, entradas y bebidas. Evita repetir el recorrido al día siguiente."
+excluye = ["tren_d", "tren_plus"]
+
+[[grupo.opcion]]
+id = "cayos_s"
+nombre = "Excursión a los cayos"
+importe = 200000
+equilibrio = 28
+comodidad = 27
+requiere = ["cayos_2"]
+detalle = "Dos plazas de excursión. No se repite la misma zona en el día 3."
+excluye = ["cayos_d", "ponton"]
+
+[[grupo]]
+id = "cena"
+nombre = "Día 2 · Cena"
+
+[[grupo.opcion]]
+id = "habitual"
+nombre = "Cena habitual"
+importe = 0
+detalle = "Ya cubierta por la partida de comida."
+
+[[grupo.opcion]]
+id = "especial"
+nombre = "Cena especial para dos"
+importe = 140000
+equilibrio = 10
+comodidad = 18
+detalle = "Suplemento sobre lo ya previsto para una cena habitual."
+excluye = ["pension"]
+
+[[grupo.opcion]]
+id = "especial_pension"
+nombre = "Cena fuera de la pensión"
+importe = 230000
+equilibrio = 10
+comodidad = 18
+junto = ["pension"]
+detalle = "Se paga el precio completo porque se renuncia a la cena incluida."
+
+[[grupo]]
+id = "dia_3"
+nombre = "Día 3 · Salida"
+
+[[grupo.opcion]]
+id = "libre_d"
+nombre = "Descanso o paseo local"
+importe = 0
+comodidad = 8
+detalle = "Reserva la jornada para disfrutar la isla sin un horario fijo."
+
+[[grupo.opcion]]
+id = "tren_d"
+nombre = "Tren sin entradas"
+importe = 130000
+equilibrio = 17
+comodidad = 21
+requiere = ["tren_3"]
+detalle = "Recorrido por tierra para dos. No incluye visitas de pago."
+
+[[grupo.opcion]]
+id = "tren_plus"
+nombre = "Tren con paradas"
+importe = 220000
+equilibrio = 28
+comodidad = 35
+requiere = ["tren_3"]
+detalle = "Billetes por $130.000, entradas por $60.000 y bebidas por $30.000."
+
+[[grupo.opcion]]
+id = "cayos_d"
+nombre = "Excursión a dos cayos"
+importe = 200000
+equilibrio = 31
+comodidad = 31
+requiere = ["navegar", "cayos_3"]
+detalle = "Dos plazas. El almuerzo se toma de la partida de comida."
+
+[[grupo.opcion]]
+id = "ponton"
+nombre = "Paseo en pontón"
+importe = 200000
+equilibrio = 27
+comodidad = 34
+requiere = ["navegar", "ponton_ok"]
+detalle = "Provisión de $100.000 por persona en una embarcación compartida."
+
+[[grupo]]
+id = "dia_4"
+nombre = "Día 4 · Regreso"
+
+[[grupo.opcion]]
+id = "directo"
+nombre = "Desayuno y aeropuerto"
+importe = 0
+detalle = "Reservar tiempo para el traslado y la antelación requerida por la aerolínea."
+
+[[grupo.opcion]]
+id = "ultima"
+nombre = "Paseo corto"
+importe = 0
+equilibrio = 2
+comodidad = 1
+requiere = ["salida"]
+detalle = "Hace falta poder dejar el equipaje y volver a tiempo."
+
+[[grupo.opcion]]
+id = "recuerdo"
+nombre = "Recuerdos"
+importe = 90000
+equilibrio = 4
+comodidad = 7
+requiere = ["salida"]
+detalle = "Presupuesto para pequeños regalos. Revisar el espacio de equipaje."
+
+[[consulta]]
+periodo = "Inicio"
+titulo = "Dos relojes"
+pregunta = "¿Qué pasa si pregunto por el mismo viaje durante dos milenios?"
+respuesta = "Los cuatro días de viaje permanecen fijos. El calendario virtual solo ordena preguntas."
+recomendacion = "Cambia una decisión por vez y conserva las condiciones de las demás."
+
+[[consulta]]
+periodo = "Semana 1"
+titulo = "Punto de partida"
+pregunta = "¿Qué contamos si los vuelos ya están cubiertos?"
+respuesta = "El total incluye estancia, comida, movilidad, actividades y una provisión de entrada."
+recomendacion = "Empieza con los costes comunes y deja las actividades como opciones."
+
+[[consulta]]
+periodo = "Mes 1"
+titulo = "Evidencia"
+pregunta = "¿Cuáles de estos precios están confirmados?"
+respuesta = "Todos los importes de este ejemplo son ilustrativos."
+recomendacion = "Sustituye los supuestos por valores verificables antes de usar el presupuesto."
+
+[[consulta]]
+periodo = "Mes 2"
+titulo = "Hotel con desayuno"
+pregunta = "¿Hay habitación en el hotel C las tres noches?"
+respuesta = "Su precio de referencia es $936.000 con desayuno."
+limite = "El inventario del hotel es externo."
+comprobar = "Verificar tres noches con impuestos, desayuno y cancelación."
+si = "Contar con el hotel C y descontar los desayunos incluidos."
+no = "Comparar las otras tres opciones sin depender del hotel C."
+clave = "hotel_ok"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Mes 3"
+titulo = "Posada céntrica"
+pregunta = "¿Hay cupo en la posada A?"
+respuesta = "La posada parte de $585.000 por las tres noches."
+limite = "El chat no ve el inventario privado de la posada."
+comprobar = "Consultar el total para dos personas y las tres noches."
+si = "Incluir la posada en los planes con trayectos cortos."
+no = "Descartar la posada y comparar el siguiente alojamiento disponible."
+clave = "posada_ok"
+tipo = "ver"
+
+[[consulta]]
+periodo = "Mes 4"
+titulo = "Apartamento"
+pregunta = "¿Podemos conseguir el apartamento B?"
+respuesta = "El ejemplo asigna $840.000 por el apartamento."
+limite = "El calendario privado del apartamento no está disponible."
+comprobar = "Pedir disponibilidad por escrito y preguntar por la limpieza."
+si = "Comparar cocinar en el apartamento con salir a comer."
+no = "Evitar planes cuyo precio depende del apartamento."
+clave = "apto_ok"
+tipo = "ver"
+
+[[consulta]]
+periodo = "Mes 5"
+titulo = "Pensión con comidas"
+pregunta = "¿Y si queremos alojamiento con todas las comidas?"
+respuesta = "La pensión D cuesta $2.247.000 para los dos."
+limite = "No se puede verificar si hay habitación y pensión completa al mismo precio."
+comprobar = "Pedir el precio final del paquete, horarios y servicios incluidos."
+si = "Sumar solo los consumos fuera del plan."
+no = "Presupuestar la comida según la tarifa de otro alojamiento."
+clave = "pension_ok"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Mes 6"
+titulo = "Hora de llegada"
+pregunta = "¿Nos alcanza el tiempo para un paseo al llegar?"
+respuesta = "Una llegada temprana permite incluir el malecón o un postre."
+limite = "El chat no ve la hora real de llegada ni las demoras."
+comprobar = "Comprobar el vuelo y el tiempo del traslado."
+si = "Dejar abierta una caminata sin coste."
+no = "Ir directamente al alojamiento."
+clave = "llegada"
+tipo = "ver"
+
+[[consulta]]
+periodo = "Mes 7"
+titulo = "Retrasos"
+pregunta = "¿Y si la habitación todavía no está lista?"
+respuesta = "El paseo es opcional y no requiere una reserva."
+recomendacion = "Preguntar por custodia de equipaje antes de planear la tarde."
+
+[[consulta]]
+periodo = "Mes 8"
+titulo = "Entrada"
+pregunta = "¿Qué descuento si ya cubrimos las dos tarjetas?"
+respuesta = "La partida común es de $340.000 antes del margen."
+recomendacion = "Pon la partida en cero para recalcular todos los planes."
+
+[[consulta]]
+periodo = "Mes 9"
+titulo = "Medios de pago"
+pregunta = "¿El total es lo que debo llevar en efectivo?"
+respuesta = "El total combina desembolsos en momentos distintos."
+recomendacion = "Separa lo que ya pagaste de lo pendiente y comprueba los medios aceptados."
+
+[[consulta]]
+periodo = "Mes 10"
+titulo = "Preferencias"
+pregunta = "¿Tengo que fijar un máximo antes de comparar?"
+respuesta = "Puedes ordenar por ahorro, equilibrio o comodidad con el mismo catálogo."
+recomendacion = "Revisa qué gastos justifican la diferencia entre perfiles."
+
+[[consulta]]
+periodo = "Mes 11"
+titulo = "Condiciones de alojamiento"
+pregunta = "¿Qué conviene aclarar primero?"
+respuesta = "Un alojamiento cambia también la comida y el transporte."
+recomendacion = "Pregunta por precio final, horarios, recogida, impuestos y cancelación."
+
+[[consulta]]
+periodo = "Año 1"
+titulo = "Participación de A"
+pregunta = "¿La persona A quiere y puede participar en el bautismo?"
+respuesta = "Cada participante decide por separado y debe cumplir los requisitos correspondientes."
+limite = "El chat no puede dar consentimiento ni evaluar la aptitud de A."
+comprobar = "Verificar la decisión individual y las condiciones profesionales aplicables."
+si = "Mantener la opción individual de A y valorar el plan conjunto si B también participa."
+no = "Excluir a A del buceo y conservar la posibilidad de una actividad en tierra."
+clave = "apto_a"
+tipo = "hacer"
+
+[[consulta]]
+periodo = "Mes 18"
+titulo = "Tiempo juntos"
+pregunta = "¿Y si solo una persona quiere bucear?"
+respuesta = "Hay dos planes individuales al mismo coste con requisitos distintos."
+recomendacion = "Reservar otra parte del día para una actividad compartida."
+
+[[consulta]]
+periodo = "Año 2"
+titulo = "Participación de B"
+pregunta = "¿La persona B quiere y puede participar también?"
+respuesta = "La decisión de A no determina la de B."
+limite = "El chat no puede dar consentimiento ni evaluar la aptitud de B."
+comprobar = "Verificar la decisión individual y las condiciones profesionales aplicables."
+si = "Habilitar la opción de B si hay plaza. Revisar la decisión de A antes de elegir dos plazas."
+no = "Descartar el plan conjunto y la plaza de B."
+clave = "apto_b"
+tipo = "hacer"
+
+[[consulta]]
+periodo = "Mes 30"
+titulo = "Alcance del ejemplo"
+pregunta = "¿Qué incluye el bautismo de este ejercicio?"
+respuesta = "Solo se modela el precio de una actividad guiada de iniciación."
+recomendacion = "Preguntar al operador por supervisión, equipo y requisitos."
+
+[[consulta]]
+periodo = "Año 3"
+titulo = "Regreso en avión"
+pregunta = "¿Puedo cambiar la inmersión al último día?"
+respuesta = "El catálogo deja el regreso libre de inmersiones. No calcula intervalos médicos."
+recomendacion = "Consulta los requisitos de buceo y vuelo con profesionales antes de reservar."
+
+[[consulta]]
+periodo = "Mes 42"
+titulo = "Horarios"
+pregunta = "¿Podemos elegir la hora de la actividad?"
+respuesta = "El presupuesto compara actividades sin asignar turnos reales."
+recomendacion = "Confirmar horarios, trayectos de ida y regreso y condiciones de cambio."
+
+[[consulta]]
+periodo = "Año 4"
+titulo = "Bautismo para dos"
+pregunta = "¿Hay cupo para el bautismo a $140.000 por persona?"
+respuesta = "La escuela principal suma $280.000 por dos plazas antes del margen."
+limite = "El chat no puede verificar cupos ni el precio definitivo de la escuela."
+comprobar = "Confirmar plazas, equipo, traslado y precio final con el operador."
+si = "Comparar el curso individual con el curso para dos según quién pueda participar."
+no = "Revisar la otra escuela o mantener la mañana libre sin perder el resto del plan."
+clave = "buceo"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 5"
+titulo = "Segunda escuela"
+pregunta = "¿Y si hay una oferta de $120.000 por persona?"
+respuesta = "La alternativa reduce en $40.000 el precio de dos plazas antes del margen."
+limite = "No consta una oferta vigente para ambos participantes."
+comprobar = "Pedir el importe y comparar los servicios incluidos."
+si = "Incluir la segunda escuela si ambos pueden participar."
+no = "Mantener solo la escuela principal o las actividades en tierra."
+clave = "alterno"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 6"
+titulo = "Fotos submarinas"
+pregunta = "¿Nos entregan fotos de la experiencia?"
+respuesta = "El ejemplo suma $130.000 al precio de la segunda escuela."
+limite = "El chat no puede comprobar la entrega ni el coste del material."
+comprobar = "Pedir condiciones de entrega y autorización de imagen."
+si = "Comparar con el curso sin fotos y decidir si compensa el extra."
+no = "Evitar el suplemento de fotos."
+clave = "fotos"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 7"
+titulo = "Cayos el día 2"
+pregunta = "¿Podemos ir a los cayos en vez de bucear?"
+respuesta = "El paseo ocupa la franja de la actividad del segundo día."
+limite = "Se desconoce la disponibilidad de la excursión."
+comprobar = "Consultar operación, cupo y cargos de embarque."
+si = "Incluir el paseo y reservar otra zona para el día 3."
+no = "Elegir una actividad terrestre o una mañana libre."
+clave = "cayos_2"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 8"
+titulo = "Tren el día 2"
+pregunta = "¿Hay dos plazas en el tren de la isla?"
+respuesta = "El recorrido con paradas suma $220.000 antes del margen."
+limite = "El chat no puede confirmar los asientos."
+comprobar = "Consultar el servicio y las entradas de ambos visitantes."
+si = "Hacer el recorrido el día 2 y evitar repetirlo el día 3."
+no = "Mantener el tren del día 3 como opción independiente."
+clave = "tren_2"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 9"
+titulo = "Cambio de clima"
+pregunta = "¿Qué hacemos si se suspenden las excursiones?"
+respuesta = "El catálogo conserva un paseo local y una mañana libre."
+recomendacion = "Verifica la situación antes de salir y elige una alternativa disponible."
+
+[[consulta]]
+periodo = "Década 1"
+titulo = "Navegación el día 3"
+pregunta = "¿Puede salir una embarcación el tercer día?"
+respuesta = "Dos planes dependen de la misma autorización de navegación."
+limite = "El chat no ve los avisos operativos futuros del muelle."
+comprobar = "Verificar el estado del puerto con la autoridad correspondiente."
+si = "Comparar los cayos y el pontón si también tienen cupo."
+no = "Descartar ambos trayectos de una vez y comparar opciones terrestres."
+clave = "navegar"
+tipo = "ver"
+
+[[consulta]]
+periodo = "Año 15"
+titulo = "Orden de las salidas"
+pregunta = "¿Puedo invertir el orden sin cambiar el coste?"
+respuesta = "El catálogo distingue las actividades de cada día y evita duplicarlas."
+recomendacion = "Añadir explícitamente los horarios nuevos si quieres modelar otro orden."
+
+[[consulta]]
+periodo = "Década 2"
+titulo = "Cayos el día 3"
+pregunta = "¿Hay cupo para la excursión de dos cayos?"
+respuesta = "Se modelan dos plazas con un coste total de $200.000."
+limite = "El chat no puede confirmar la operación de la excursión."
+comprobar = "Preguntar por recorrido, cupos y tasas."
+si = "Considerarla si se puede navegar y no se hizo la misma visita el día 2."
+no = "Revisar el pontón, el tren o el paseo local."
+clave = "cayos_3"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 25"
+titulo = "Cierre parcial"
+pregunta = "¿Y si solo abre uno de los dos cayos?"
+respuesta = "El recorrido completo deja de ser comparable si cambia el servicio."
+recomendacion = "Crear una opción para el recorrido parcial con sus propios datos."
+
+[[consulta]]
+periodo = "Década 3"
+titulo = "Pontón"
+pregunta = "¿Podemos contratar un paseo compartido?"
+respuesta = "La oferta de ejemplo cuesta $200.000 antes del margen."
+limite = "Se desconoce si hay plazas en la embarcación compartida."
+comprobar = "Consultar cupos, horarios y tarifa total para dos."
+si = "Mantener el pontón si hay navegación y no se repite la zona."
+no = "Descartar el pontón y conservar los demás recorridos."
+clave = "ponton_ok"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 35"
+titulo = "Paradas opcionales"
+pregunta = "¿Qué diferencia hay entre las dos vueltas en tren?"
+respuesta = "Las entradas y las bebidas agregan $90.000 antes del margen."
+recomendacion = "Compara la diferencia completa de $99.000 con el margen."
+
+[[consulta]]
+periodo = "Década 4"
+titulo = "Tren el día 3"
+pregunta = "¿Queda una alternativa terrestre el tercer día?"
+respuesta = "El tren tiene una opción sencilla y otra con paradas."
+limite = "El chat no puede verificar si quedan dos plazas para el día 3."
+comprobar = "Verificar turnos de vuelta y entradas opcionales."
+si = "Considerar ambas tarifas si no se hizo el tren el día anterior."
+no = "Mantener el paseo local aunque todas las excursiones se suspendan."
+clave = "tren_3"
+tipo = "verificar"
+
+[[consulta]]
+periodo = "Año 45"
+titulo = "Cena especial"
+pregunta = "¿Qué ocurre si ya pagamos la comida?"
+respuesta = "Salir de la pensión implica pagar una cena adicional completa."
+recomendacion = "Compara el suplemento y la cena completa según el alojamiento."
+
+[[consulta]]
+periodo = "Década 5"
+titulo = "Equipaje"
+pregunta = "¿Podemos dar un último paseo sin cargar las maletas?"
+respuesta = "El paseo y las compras necesitan margen antes de salir al aeropuerto."
+limite = "El chat no puede asegurar la custodia de equipaje ni el traslado."
+comprobar = "Confirmar custodia, hora de salida y tiempo de traslado."
+si = "Conservar el paseo o las compras breves."
+no = "Ir directamente al aeropuerto sin añadir paradas."
+clave = "salida"
+tipo = "hacer"
+
+[[consulta]]
+periodo = "Década 6"
+titulo = "Desviaciones"
+pregunta = "¿Y si suben las tarifas de transporte?"
+respuesta = "Editar una partida actualiza el coste de todos los planes que la usan."
+recomendacion = "Guarda el plan inicial y compara el nuevo total."
+
+[[consulta]]
+periodo = "Año 70"
+titulo = "Partidas comunes"
+pregunta = "¿Qué pasa si reducimos la provisión de entrada en $20.000?"
+respuesta = "El total con el margen baja $22.000 para todos los planes."
+recomendacion = "Cambia el valor común una sola vez."
+
+[[consulta]]
+periodo = "Década 8"
+titulo = "Alcance de un sí"
+pregunta = "¿Marcar Sí reserva las plazas?"
+respuesta = "Cada respuesta de la simulación solo cambia las alternativas que vemos."
+recomendacion = "Gestionar las reservas por separado y conservar sus comprobantes en privado."
+
+[[consulta]]
+periodo = "Año 90"
+titulo = "Comparación justa"
+pregunta = "¿Cuánto separa al hotel de la posada?"
+respuesta = "Hay $351.000 de diferencia en alojamiento antes de considerar desayunos y movilidad."
+recomendacion = "Compara el total completo con comidas y transporte compatibles."
+
+[[consulta]]
+periodo = "Siglo 1"
+titulo = "Habitación"
+pregunta = "¿Qué cambia si conservo el resto del plan y cambio de habitación?"
+respuesta = "Una sustitución directa exige que la comida y el transporte sigan siendo compatibles."
+recomendacion = "Si cambia el régimen de comidas, compara dos planes completos."
+revisar = "alojamiento"
+
+[[consulta]]
+periodo = "Siglo 2"
+titulo = "Comidas"
+pregunta = "¿Cómo cambia el total si combinamos mercado y restaurantes?"
+respuesta = "El alojamiento determina qué parte de la comida ya se cubrió."
+recomendacion = "Evita volver a pagar los desayunos del hotel."
+revisar = "comer"
+
+[[consulta]]
+periodo = "Siglo 3"
+titulo = "Movilidad"
+pregunta = "¿Qué pasa si preferimos más taxis?"
+respuesta = "La distancia condiciona el presupuesto de traslado."
+recomendacion = "Compara los dos niveles de movilidad disponibles para la zona."
+revisar = "movilidad"
+
+[[consulta]]
+periodo = "Siglo 4"
+titulo = "Llegada"
+pregunta = "¿Qué aporta una llegada temprana?"
+respuesta = "Se habilitan un paseo gratuito y una salida con postre."
+recomendacion = "Conserva una opción flexible si hay retrasos."
+revisar = "dia_1"
+
+[[consulta]]
+periodo = "Siglo 5"
+titulo = "¿Quién bucea?"
+pregunta = "¿Cuánto ahorramos si bucea una persona o ninguna?"
+respuesta = "Cada plaza de la escuela principal añade $154.000 con el margen incluido."
+recomendacion = "Compara los tres importes manteniendo el mismo alojamiento, comida y transporte."
+revisar = "dia_2"
+
+[[consulta]]
+periodo = "Siglo 6"
+titulo = "Cena"
+pregunta = "¿Cómo cambia el total con una cena especial?"
+respuesta = "Un suplemento cubre la diferencia salvo cuando se renuncia a la cena de la pensión."
+recomendacion = "Comprueba primero el tipo de alojamiento."
+revisar = "cena"
+
+[[consulta]]
+periodo = "Siglo 7"
+titulo = "Tercer día"
+pregunta = "¿Cuánto cambia si nos quedamos en tierra?"
+respuesta = "El tren es opcional. También puedes elegir un paseo sin gasto adicional."
+recomendacion = "Compara los itinerarios que sigan disponibles."
+revisar = "dia_3"
+
+[[consulta]]
+periodo = "Siglo 8"
+titulo = "Salida"
+pregunta = "¿Vale la pena comprar recuerdos antes del regreso?"
+respuesta = "Las compras dependen del tiempo disponible y de la custodia de equipaje."
+recomendacion = "Quita las compras si el traslado se complica."
+revisar = "dia_4"
+
+[[consulta]]
+periodo = "Año 950"
+titulo = "Presupuesto"
+pregunta = "¿Cómo bajo de tres millones si el plan se pasa?"
+respuesta = "Tres millones son solo una referencia para esta pregunta."
+recomendacion = "Ordena por ahorro y cambia una partida por vez hasta encontrar una combinación aceptable."
+
+[[consulta]]
+periodo = "Milenio 1"
+titulo = "Desglose por plan"
+pregunta = "¿Puedes desglosar el coste de los dos para cada plan?"
+respuesta = "El coste total suma los componentes compatibles y después aplica el margen una vez."
+recomendacion = "Busca un número de plan y revisa sus requisitos junto con el desglose."
+revisar = "total"
+
+[[consulta]]
+periodo = "Año 1500"
+titulo = "Nuevos datos"
+pregunta = "¿Qué hago cuando llega una cotización real?"
+respuesta = "Una respuesta respaldada por una fuente puede cerrar una bifurcación."
+recomendacion = "Guarda la evidencia en un TOML privado y vuelve a ejecutar el caso para comparar."
+
+[[consulta]]
+periodo = "Milenio 2"
+titulo = "La próxima decisión"
+pregunta = "¿Qué confirmamos primero después de tantas preguntas?"
+respuesta = "Todos los planes necesitan un alojamiento. Las actividades pueden cambiar más tarde."
+recomendacion = "Confirmar primero un alojamiento viable y mantener una alternativa de actividad en tierra."

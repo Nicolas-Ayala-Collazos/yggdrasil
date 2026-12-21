@@ -19,24 +19,27 @@ CRITERIA = ("puntos", "afinidad", "factible")
 
 def calendar_step(start, label):
     """Cada hito parte de la fecha inicial para evitar desfases de fin de mes."""
-    label = label.strip().lower().replace("í", "i").replace("ñ", "n")
+    label = label.strip().lower().replace("í", "i").replace("ñ", "n").replace("é", "e")
     if label in {"inicio", "origen"}:
         return start
-    units = r"(dias?|semanas?|mes(?:es)?|anos?)"
+    units = r"(dias?|semanas?|mes(?:es)?|anos?|decadas?|siglos?|milenios?)"
     m = re.fullmatch(units + r"\s*(\d{1,5})", label)
     if m:
         unit, n = m.groups()
     else:
         m = re.fullmatch(r"(\d{1,5})\s*" + units, label)
         if not m:
-            raise ValueError(f"Periodo inválido «{label}». Ejemplos: Día 2, Semana 3, Mes 6, Año 10.")
+            raise ValueError(f"Periodo inválido «{label}». Ejemplos: Día 2, Mes 6, Año 10, Década 2, Siglo 3, Milenio 1.")
         n, unit = m.groups()
     n = int(n)
     if unit.startswith(("dia", "sem")):
         return start + timedelta(days=n * (7 if unit.startswith("sem") else 1))
-    months = n * (12 if unit.startswith("ano") else 1)
+    scale = {"mes": 1, "ano": 12, "dec": 120, "sig": 1200, "mil": 12000}
+    months = n * scale[unit[:3]]
     q, rem = divmod(start.month - 1 + months, 12)
     y, month = start.year + q, rem + 1
+    if y > 9999:
+        raise ValueError("El calendario ISO termina en 9999. Reduce el horizonte o adelanta el origen virtual.")
     return date(y, month, min(start.day, calendar.monthrange(y, month)[1]))
 
 
@@ -198,3 +201,18 @@ def report(folder, state, events, notes=""):
     lines += ["", "Las fechas, reacciones y efectos son simulados. Ninguna rama otorga permiso real.",
               "El visor permite explorar y descargar la bitácora de cualquier universo."]
     (folder / "memoria.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Tabla normalizada, una fila por alternativa. Cada rama conserva su alcance.
+    advice = []
+    log = ["# Recomendaciones · "+state["meta"], "", "Recomendaciones hipotéticas. Ninguna opción concede permisos reales.", ""]
+    for e in events:
+        log += [f"## E{e['id']} · {e['periodo']} · {e['titulo']}", "", e["pregunta"], ""]
+        for i,o in enumerate(e["opciones"]):
+            advice.append(dict(hito=e["nivel"]+1,evento=e["id"],fecha=e["fecha"],indice=i,
+                               pregunta=e["pregunta"],restriccion=e["restriccion"],supuesto=o["accion"],
+                               recomendacion=o["decision"],efecto=o["efecto"],aprendizaje=o["aprendizaje"],
+                               condicional=o["condicional"],primero=o.get("primero"),ultimo=o.get("ultimo")))
+            label=o["accion"]+(" · condicional" if o["condicional"] else "")
+            log.append(f"- **{label}** — {o['decision']} {o['efecto']} {o['aprendizaje']}")
+        log.append("")
+    pq.write_table(pa.Table.from_pylist(advice),folder/"recomendaciones.parquet",compression="zstd")
+    (folder/"recomendaciones.md").write_text("\n".join(log)+"\n",encoding="utf8")

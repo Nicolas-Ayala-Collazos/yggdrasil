@@ -11,7 +11,10 @@ from pathlib import Path
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from tiempo import WEIGHTS, path_choices
+if __package__:
+    from .tiempo import WEIGHTS, path_choices
+else:
+    from tiempo import WEIGHTS, path_choices
 
 ASSETS = Path(__file__).resolve().parents[1]/"assets"
 
@@ -76,6 +79,12 @@ def levels(events, state):
                            restricciones=len(forks), entradas=population, nuevas=new,
                            universos=population+new, sin_condiciones=viable,
                            condicionales=population+new-viable))
+        if state.get("consultas"):
+            if not state["restricciones"] and state["sin_plan"]:
+                viable=0
+                result[-1].update(sin_condiciones=0,condicionales=0,sin_plan=1)
+            result[-1].update(turno=e["turno"], preguntas=1+e["adicionales"],
+                              acumuladas=e["turno"]+e["adicionales"], caso_fijo=state["caso_fijo"])
         population += new
     if (population!=state["universos"] or viable!=state["viables"]
         or sum(r["restricciones"] for r in result)!=state["restricciones"]
@@ -106,6 +115,7 @@ def winner_score(events,state,criterion):
 
 def report_parts(state,events):
     data=levels(events,state)
+    inquiry = state.get("consultas")
     last=data[-1]
     bulk=state["modo"]=="lote"
     elapsed=duration(state["inicio"],last["fecha"])
@@ -124,7 +134,13 @@ def report_parts(state,events):
     notes=[f"Calendario del {state['inicio']} al {last['fecha']} ({days}). "
            f"La simulación parte de una línea y registra {split} en total.",
            f"Hay {viable} sin condiciones pendientes y {pending}."]
-    if bulk:
+    if inquiry:
+        notes = [state["caso_fijo"], f"La conversación abarca {elapsed} virtuales, con "
+            f"{num(state['preguntas'])} preguntas en {len(data)} hitos. Los periodos del mapa son hitos de consulta.",
+            f"Hay {split}, {num(state['planes'])} planes de catálogo y {num(state['sin_plan'])} universos "
+            f"sin plan compatible. Los sí pendientes de la referencia U{state['referencia']} son hipótesis.",
+            state["metodo"]]
+    elif bulk:
         notes.append("Cada restricción compartida divide todas las líneas que alcanzan esa fecha. "
                      "Los resultados combinan decisiones predefinidas con valores hipotéticos.")
     else:
@@ -139,7 +155,7 @@ def report_parts(state,events):
         notes.append("Hitos sin simular por el límite de intercambios: "+", ".join(state["pendientes"])+".")
     method=("El reloj de cálculo mide el procesamiento registrado hasta guardar el grafo. "
             "Excluye la elaboración del mapa y del informe. El tiempo simulado se cuenta una vez para todas las ramas.")
-    if not state["viables"]:
+    if not state["viables"] and not inquiry:
         method += " Todas las rutas son condicionales y requieren revisión."
     best="Las puntuaciones dependen de los supuestos de esta corrida. Ninguna predicción concede permisos ni confirma preferencias."
     # The Markdown and HTML versions are produced from the very same values.
@@ -194,10 +210,16 @@ def report_parts(state,events):
         html.append(f'<i style="height:{min(scale,100)}%" title="'+escape(r["periodo"]+" · "+num(r["universos"]))+'"></i>')
     html.append('</div><div class="rep-axis"><span>'+escape(data[0]["periodo"])+
                 '</span><span>Un hito por barra · escala logarítmica</span><span>'+escape(last["periodo"])+'</span></div>')
-    html.append("<h3>Mejor recorrido por criterio</h3>")
-    md.extend(["## Mejor recorrido por criterio",""])
-    table(["Criterio","Universo","Puntuación"],ranked,"rep-rank")
-    paragraph(best)
+    if inquiry:
+        paragraph("Consulta el cuaderno para filtrar por respuestas, comparar precios y guardar recomendaciones."
+                  if state["planes"] else "Consulta el cuaderno de preguntas y recomendaciones.")
+        html.append('<a class="rep-notebook" href="consultas.html">Abrir preguntas y recomendaciones</a>')
+        md.append("[Cuaderno de consultas](consultas.html) · [Recomendaciones](recomendaciones.md)\n")
+    else:
+        html.append("<h3>Mejor recorrido por criterio</h3>")
+        md.extend(["## Mejor recorrido por criterio",""])
+        table(["Criterio","Universo","Puntuación"],ranked,"rep-rank")
+        paragraph(best)
     html.append('<div class="rep-note">')
     paragraph(method)
     html.append("</div>")
@@ -206,6 +228,14 @@ def report_parts(state,events):
     md.extend(["## Calendario",""])
     for offset in range(0,len(data),28):
         section("02 / Evolución temporal","Hitos y nacimiento de líneas")
+        if inquiry:
+            paragraph("El calendario avanza con la conversación. El caso permanece fijo.")
+            table(["Hito","Tema","Preguntas","Acum.","Nuevas ramas","Universos"],
+                  [(r["periodo"],r["titulo"],num(r["preguntas"]),num(r["acumuladas"]),
+                    num(r["nuevas"]),num(r["universos"])) for r in data[offset:offset+28]],"rep-timeline",offset)
+            paragraph("Límites del chat · "+categories)
+            end()
+            continue
         html.append('<p>«+ días» indica el salto desde la fecha anterior y «Acum.» los días desde el inicio. «Nuevas» cuenta los universos que se abren en esa fecha. «Total» incluye los anteriores.</p>')
         table(["Hito","Tema","Fecha","+ días","Acum.","Nuevas","Total","Sin condición"],
               [(r["periodo"],r["titulo"],r["fecha"],num(r["salto_dias"]),num(r["dias"]),
@@ -240,14 +270,18 @@ def report_parts(state,events):
                 scope=num(r["universos"])+" líneas" if r["universos"]!=1 else "1 línea"
             else:
                 scope=f"U{num(first)}"+(f" a U{num(last_uid)}" if first!=last_uid else "")
-            heading_detail=e["tipo"] if branching else e["fecha"]
+            heading_detail=e["tipo"] if branching else ("Consulta" if inquiry else e["fecha"])
             head=f"{index+1:02} · {e['periodo']} · {e['titulo']} · {heading_detail} · {scope}"
             md.extend(["### "+head,"",e["pregunta"],""])
             cls="rep-case" if branching else "rep-continuation"
             html.append('<article class="rep-event '+cls+'"><div class="rep-tag">'+escape(head)+
                         jump("Ver en el mapa",r["hito"],first,last_uid," rep-maplink")+'</div>')
             html.append("<h4>"+escape(e["pregunta"])+"</h4>")
-            if branching:
+            if inquiry:
+                paragraph(e["reaccion"])
+                if branching:
+                    paragraph(e["restriccion"]+" "+e["origen"])
+            elif branching:
                 paragraph(e["restriccion"])
             else:
                 paragraph("Respuesta simulada · "+e["reaccion"])
@@ -257,9 +291,9 @@ def report_parts(state,events):
                 if decision and not decision.endswith((".","?","!","…")):
                     decision+="."
                 html.append("<p><b>"+escape(label)+"</b> · "+escape(decision)+
-                            ' <span class="rep-impact">'+escape(opt["efecto"])+"</span></p>")
-                md.extend(["**"+label+"** — "+decision+" "+opt["efecto"],""])
-                if not branching:
+                            ' <span class="rep-impact">'+escape("" if inquiry and not branching else opt["efecto"])+"</span></p>")
+                md.extend(["**"+label+"** — "+decision+" "+("" if inquiry and not branching else opt["efecto"]),""])
+                if not branching and not inquiry:
                     paragraph("Aprendizaje propuesto · "+opt["aprendizaje"])
             html.append("</article>")
             if index%4==3 or index==len(group)-1:end()
@@ -280,7 +314,9 @@ document.addEventListener("click",event=>{
   const action=event.target.closest(".rep-jump");
   if(!action)return;
   const {hito,dest}=action.dataset;
-  location.href="arbol.html#u="+dest+"&h="+hito+"&vista=arbol&modo=4d";
+  const live=location.protocol==="http:" && location.hostname==="127.0.0.1" && /^[/][0-9]{8}-[0-9]{6}-[0-9]{6}[/]reporte[.]html$/.test(location.pathname);
+  const target=live?location.pathname.split("/reporte.html")[0]:"arbol.html";
+  location.href=target+"#u="+dest+"&h="+hito+"&vista=arbol&modo=4d";
 });
 </script></body></html>''')
     (folder/"reporte.html").write_text(html,encoding="utf8")

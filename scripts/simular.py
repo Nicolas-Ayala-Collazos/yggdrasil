@@ -14,11 +14,18 @@ import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from tiempo import (CRITERIA, DEFAULT, ROOT, WEIGHTS, calendar_rows, get_feedback,
-                    memory_entry, new_folder, report, store_graph, write_state)
-from vista import render
-from informe import clock_text
-from dialogo import ask, ADVISOR
+if __package__:
+    from .tiempo import (CRITERIA, DEFAULT, ROOT, WEIGHTS, calendar_rows, get_feedback,
+                        memory_entry, new_folder, report, store_graph, write_state)
+    from .vista import render
+    from .informe import clock_text
+    from .dialogo import ask, ADVISOR
+else:
+    from tiempo import (CRITERIA, DEFAULT, ROOT, WEIGHTS, calendar_rows, get_feedback,
+                        memory_entry, new_folder, report, store_graph, write_state)
+    from vista import render
+    from informe import clock_text
+    from dialogo import ask, ADVISOR
 
 MODEL = "qwen2.5:7b"
 EMBED = "nomic-embed-text:latest"
@@ -310,8 +317,8 @@ def run(a, root=ROOT):
     return folder
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="yggdrasil dialogo" if __package__ else None, description=__doc__)
     p.add_argument("meta", nargs="?")
     p.add_argument("plan", nargs="?")
     p.add_argument("--contexto", default="")
@@ -324,7 +331,7 @@ def main():
     p.add_argument("--desde", type=Path, help="Nota TOML exportada desde un universo del visor")
     p.add_argument("--todo", action="store_true", help=argparse.SUPPRESS)
     try:
-        run(p.parse_args())
+        run(p.parse_args(argv))
     except (ValueError, OSError, OverflowError, KeyError) as exc:
         p.error(str(exc))
 

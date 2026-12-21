@@ -1,7 +1,7 @@
 /* A shared calendar is editable before enumerating its decision sequences.
    It is deliberately separate from the per-branch Qwen conversation. */
 function caseFromMap(){
-  if(!bulk)return structuredClone(session.demo);
+  if(!bulk||state.consultas)return structuredClone(session.demo);
   const hito=events.map(e=>{
     const {periodo,titulo,pregunta,reaccion,tipo,restriccion}=e;
     const h={periodo,titulo,pregunta,reaccion,tipo,restriccion};
@@ -34,7 +34,7 @@ function editBatch(){
   const option=()=>({decision:"",efecto:"",aprendizaje:"",valores:[5,5,5],condicional:false});
   const empty=(periodo="")=>({periodo,titulo:"",pregunta:"",reaccion:"",tipo:"ninguno",restriccion:"",continuar:option()});
   const clean=()=>({meta:"",inicio:state.inicio,hito:[empty("Día 1")]});
-  let draft=caseFromMap(),index=bulk?at:0,limit=draft.hito.length;
+  let draft=caseFromMap(),index=bulk&&!state.consultas?at:0,limit=draft.hito.length;
   add(body,"p","Los hitos y preguntas son comunes a todas las rutas. Solo una restricción abre dos opciones. El cálculo combina las decisiones sin consultar a Qwen.");
   const toolbar=add(body,"div",undefined,"menuline");
   function replace(next){
@@ -42,7 +42,7 @@ function editBatch(){
   }
   btn(toolbar,"Desde cero",()=>replace(clean()),"outlined");
   btn(toolbar,"Ejemplo de 30 años",()=>replace(structuredClone(session.demo)),"outlined");
-  if(bulk)btn(toolbar,"Cargar caso actual",()=>replace(caseFromMap()),"outlined");
+  if(bulk&&!state.consultas)btn(toolbar,"Cargar caso actual",()=>replace(caseFromMap()),"outlined");
   const form=add(body,"div",undefined,"casebox");
   const notice=add(body,"p","","error");
   const footer=add(body,"div",undefined,"casefooter");
@@ -79,15 +79,19 @@ function editBatch(){
     for(let j=0;j<c.hito.length;j++){
       const h=c.hito[j], label="Hito "+(j+1)+". ";
       if(!["periodo","titulo","pregunta","reaccion"].every(k=>h[k]?.trim()))throw Error(label+"Falta el periodo, título, pregunta o reacción.");
-      const match=h.periodo.toLowerCase().trim().replaceAll("í","i").replaceAll("ñ","n").match(/^(dia|semana|mes|ano)\s*(\d{1,5})$/);
-      if(!match&&!["inicio","origen"].includes(h.periodo.trim().toLowerCase()))throw Error(label+"Usa Día 1, Semana 2, Mes 6 o Año 5.");
+      const match=h.periodo.toLowerCase().trim().replaceAll("í","i").replaceAll("ñ","n").replaceAll("é","e");
+      const units="(dias?|semanas?|mes(?:es)?|anos?|decadas?|siglos?|milenios?)";
+      const reversed=match.match(new RegExp("^([0-9]{1,5}) *"+units+"$"));
+      const parts=reversed?["",reversed[2],reversed[1]]:match.match(new RegExp("^"+units+" *([0-9]{1,5})$"));
+      const unit=parts?.[1]?.slice(0,3);
+      if(!parts&&!["inicio","origen"].includes(h.periodo.trim().toLowerCase()))throw Error(label+"Usa Día 1, Mes 6, Año 5, Década 1, Siglo 2 o Milenio 1.");
       const d=new Date(c.inicio+"T00:00:00Z");
-      if(match){
-        const x=Number(match[2]);
-        if(match[1]==="dia"||match[1]==="semana")d.setUTCDate(d.getUTCDate()+x*(match[1]==="semana"?7:1));
+      if(parts){
+        const x=Number(parts[2]);
+        if(unit==="dia"||unit==="sem")d.setUTCDate(d.getUTCDate()+x*(unit==="sem"?7:1));
         else{
           const day=d.getUTCDate();d.setUTCDate(1);
-          d.setUTCMonth(d.getUTCMonth()+x*(match[1]==="ano"?12:1)+1);
+          d.setUTCMonth(d.getUTCMonth()+x*({mes:1,ano:12,dec:120,sig:1200,mil:12000}[unit])+1);
           d.setUTCDate(0);d.setUTCDate(Math.min(day,d.getUTCDate()));
         }
       }

@@ -16,7 +16,7 @@ from tiempo import ROOT, read_graph, path_choices
 
 
 def check():
-    source = max((s for s in plataforma.catalog(ROOT).values() if s["modo"]=="lote"), key=lambda s: s["universos"])
+    source = max((s for s in plataforma.catalog(ROOT).values() if s["modo"]=="lote" and not s.get("consultas")), key=lambda s: s["universos"])
     name = source["corrida"]
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         root = Path(tmp)

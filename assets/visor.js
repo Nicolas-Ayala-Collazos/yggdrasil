@@ -1,16 +1,20 @@
 "use strict";
 const $ = id=>document.getElementById(id);
 const [state, events, session, reportData] = JSON.parse($("dataset").textContent);
+const inquiry=!!state.consultas;
+function bookLink(u=uid,step=at){
+  return (session?"/"+state.corrida+"/":"")+"consultas.html#u="+u+"&h="+(step+1);
+}
 const bulk=state.modo==="lote", n=state.universos;
 const format=new Intl.NumberFormat("es-CO",{useGrouping:"always",maximumFractionDigits:1});
 const num=x=>format.format(x);
 const day=x=>num(x)+(x===1?" día":" días");
-const when=d=>new Intl.DateTimeFormat("es-CO",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"));
+const when=d=>inquiry?"Reloj virtual":new Intl.DateTimeFormat("es-CO",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(d+"T00:00:00Z"));
 const plural=(x,a,b)=>num(x)+" "+(x===1?a:b);
 const uName=x=>"U"+num(x);
 const weights=[[35,30,25,10],[20,55,15,10],[20,15,55,10]];
 const ranks=["Equilibrio","Afinidad","Viabilidad"];
-const tabs=["Cronología","Preguntas","Decisiones","Restricciones","Aprendizajes"];
+const tabs=["Cronología","Preguntas","Decisiones","Restricciones",inquiry?"Recomendaciones":"Aprendizajes"];
 function add(el,tag,txt,cls) {
   const child=document.createElement(tag);
   if(cls)child.className=cls;
@@ -52,7 +56,7 @@ const bound=(v,lo,hi,f)=>Number.isInteger(v)&&v>=lo&&v<=hi?v:f;
 let uid=bound(Number(params.get("u")),1,n,state.ganadores[0]);
 let route=resolve(uid);
 const firstFork=route.findIndex(p=>p.alt);
-const initial=bulk&&route.length>10?route.findIndex((r,i)=>i>=Math.floor(route.length/3)&&r.alt&&r.choice):firstFork;
+const initial=inquiry?0:bulk&&route.length>10?route.findIndex((r,i)=>i>=Math.floor(route.length/3)&&r.alt&&r.choice):firstFork;
 let at=bound(Number(params.get("h"))-1,0,route.length-1,Math.max(0,initial<0?firstFork:initial));
 let allRoutes=false;
 const initialView=params.get("vista");
@@ -88,15 +92,20 @@ function showStats(){
   const items=[[num(n),n===1?"Universo":"Universos"],[num(state.restricciones),state.restricciones===1?"Restricción":"Restricciones"],
                [age(state.inicio,last().e.fecha).replaceAll(" · "," "),"Horizonte simulado"]];
   items.forEach(([x,y])=>{const item=add(root,"div");add(item,"strong",x);add(item,"span",y);});
-  $("modeLabel").textContent=bulk?"Simulación por lotes":"Diálogo local · Qwen";
+  $("modeLabel").textContent=inquiry?"Conversación simulada":bulk?"Simulación por lotes":"Diálogo local · Qwen";
   $("goal").textContent=state.meta;
   $("method").textContent=state.metodo;
   const warnings=[];
   if(state.origen)warnings.push("Continuación de "+uName(state.universo_origen)+" · hito "+state.hito_origen+". Se heredan "+day(state.dias_previos)+".");
   if(state.pendientes?.length)warnings.push("Límite de intercambios alcanzado. Quedaron sin simular "+state.pendientes.join(", ")+".");
-  if(!state.viables)warnings.push("Todas las rutas dependen de alguna condición. Las puntuaciones solo sirven para comparar hipótesis.");
+  if(!state.viables&&!inquiry)warnings.push("Todas las rutas dependen de alguna condición. Las puntuaciones solo sirven para comparar hipótesis.");
+  if(inquiry){
+    document.querySelector(".headline h1").textContent="Tiempo de conversación";
+    warnings.push(state.caso_fijo+" "+num(state.preguntas)+" preguntas. La referencia aplica los supuestos iniciales y deja el resto en sí hipotético. ");
+  }
   $("warning").hidden=!warnings.length;
   $("warning").textContent=warnings.join(" ");
+  if(inquiry)btn($("warning"),"Consultas y recomendaciones ↗",()=>location.assign(bookLink()),"outlined");
 }
 function hash(){
   try {history.replaceState(null,"","#u="+uid+"&h="+(at+1)+"&vista="+(tree?"arbol":"linea")+"&modo="+dimension+"d");}
@@ -201,7 +210,7 @@ function renderFocus(){
   add(box,"h2",e.titulo);
   add(box,"p",e.pregunta,"question");
   const response=add(box,"details",undefined,"response");
-  add(response,"summary","Ver respuesta simulada");add(response,"p",e.reaccion);
+  add(response,"summary",inquiry?"Respuesta del asistente":"Ver respuesta simulada");add(response,"p",e.reaccion);
   const block=add(box,"div",undefined,"block"+(alt?"":" free"));
   add(block,"div",alt?"Restricción · "+e.tipo:"Sin restricción","eyebrow");
   add(block,"p",alt?e.restriccion:"El recorrido continúa sin abrir otra línea.");
@@ -220,13 +229,19 @@ function renderFocus(){
     });
   }
   add(box,"p",o.decision,"decision");
-  add(box,"p",o.efecto,"effect");
+  if(!inquiry||alt)add(box,"p",o.efecto,"effect");
+  if(inquiry&&alt)add(box,"p",e.origen,"effect");
   if(pending)add(box,"span",o.condicional?"Supuesto pendiente. No concede autorización.":"Esta ruta hereda una condición pendiente.","caution");
   const learn=add(box,"div",undefined,"learn");
-  add(learn,"div","Lo que aprende el agente","eyebrow");
-  add(learn,"p",o.aprendizaje);
+  if(inquiry){
+    add(learn,"div","Pregunta "+num(e.turno)+" · "+num(e.adicionales+1)+" en este hito","eyebrow");
+    btn(learn,"Abrir recomendaciones de esta ruta ↗",()=>location.assign(bookLink()),"outlined");
+  }else{
+    add(learn,"div","Lo que aprende el agente","eyebrow");
+    add(learn,"p",o.aprendizaje);
+  }
   $("compare").hidden=!alt;
-  $("compare").querySelector("span").textContent=choice?"¿Y si aceptamos?":"¿Y si adaptamos?";
+  $("compare").querySelector("span").textContent=inquiry?(choice?"¿Y si sí?":"¿Y si no?"):choice?"¿Y si aceptamos?":"¿Y si adaptamos?";
 }
 function render(rebuild){
   document.title="Yggdrasil · "+uName(uid)+" · "+route[at].e.periodo;
@@ -244,6 +259,12 @@ function render(rebuild){
   const scored=dimension===4?route[at]:last();
   $("scoreLabel").textContent=scored.pending?"Condicional":dimension===4?"Equilibrio actual":"Equilibrio final";
   $("score").textContent=num(scored.scores[0])+" / 100";
+  if(inquiry){
+    $("elapsedLabel").textContent="Conversación simulada";
+    $("dateText").textContent=day(elapsed(e))+" virtuales";
+    $("scoreLabel").textContent="Preguntas acumuladas";
+    $("score").textContent=num(e.turno+e.adicionales);
+  }
   $("slider").max=Math.max(1,route.length-1);$("slider").value=at;
   $("slider").setAttribute("aria-valuetext",fullDate(e));
   $("slider").style.setProperty("--progress",(100*at/Math.max(1,route.length-1))+"%");
@@ -282,7 +303,7 @@ function renderBook(){
     if(tab===3&&!alt)return;
     const columns=[
       [["Pregunta",e.pregunta,e.reaccion],["Decisión · "+o.accion,o.decision,o.efecto]],
-      [["Pregunta del agente",e.pregunta],["Reacción simulada",e.reaccion]],
+      [[inquiry?"Pregunta del usuario simulado":"Pregunta del agente",e.pregunta],[inquiry?"Respuesta del asistente":"Reacción simulada",e.reaccion]],
       [["Decisión · "+o.accion,o.decision],["Efecto estimado",o.efecto,o.condicional?"Condición pendiente":""]],
       [["Restricción · "+e.tipo,e.restriccion,e.origen],["¿Y si cambiamos?",alt?.opt.decision,alt?.opt.efecto]],
       [["Retroalimentación",o.aprendizaje],["Siguiente hito",route[i+1]?.e.pregunta||"Fin del horizonte simulado.",route[i+1]?.e.periodo]]
@@ -313,7 +334,7 @@ function renderAll(entries,clean,needle){
       (opts[0].primero===opts.at(-1).ultimo?uName(opts[0].primero):uName(opts[0].primero)+" – "+uName(opts.at(-1).ultimo));
     const columns=[
       ["Pregunta",e.pregunta,"Decisiones",optText("decision")],
-      ["Pregunta del agente",e.pregunta,"Reacción simulada",e.reaccion],
+      [inquiry?"Pregunta del usuario simulado":"Pregunta del agente",e.pregunta,inquiry?"Respuesta del asistente":"Reacción simulada",e.reaccion],
       ["Decisiones",optText("decision"),"Consecuencias",optText("efecto")],
       ["Restricción · "+e.tipo,e.restriccion,"Opciones",optText("decision")],
       ["Pregunta",e.pregunta,"Retroalimentación",optText("aprendizaje")]
@@ -403,7 +424,18 @@ function compare(){
   add(body,"div",e.periodo+" · "+when(e.fecha)+" · "+e.tipo,"eyebrow");
   add(body,"h3",e.pregunta);
   add(body,"p",e.restriccion);
-  add(body,"p","Reacción simulada — "+e.reaccion);
+  add(body,"p",(inquiry?"Respuesta — ":"Reacción simulada — ")+e.reaccion);
+  if(inquiry){
+    add(body,"p",e.origen);
+    const grid=add(body,"div",undefined,"comparegrid");
+    for(const [id,opt] of (curr.choice?[[alt.uid,alt.opt],[uid,curr.o]]:[[uid,curr.o],[alt.uid,alt.opt]])){
+      const card=add(grid,"div",undefined,"comparison"+(id===uid?" current":""));
+      add(card,"h3",opt.accion+" · "+uName(id));add(card,"p",opt.decision);add(card,"p",opt.efecto);
+      btn(card,"Ver rama",()=>{$("modal").close();openUniverse(id);},"outlined");
+      btn(card,"Ver planes ↗",()=>location.assign(bookLink(id)),"primary");
+    }
+    return;
+  }
   const optim=add(body,"details");
   add(optim,"summary","Mejor continuación de cada rama");
   add(optim,"p","Aquí se fija esta decisión y se permite cambiar las posteriores para maximizar el equilibrio. Se priorizan las rutas sin condiciones pendientes.");
@@ -453,11 +485,13 @@ function browse(){
   btn(row,"Ir a la ruta",navigate,"primary");
   field.onkeydown=event=>{if(event.key==="Enter"){event.preventDefault();navigate();}};
   btn(row,"Al azar",()=>{field.value=Math.floor(Math.random()*n)+1;navigate();},"outlined");
+  if(!inquiry){
   add(body,"h3",state.viables?"Rutas mejor puntuadas":"Escenarios para revisar");
   state.ganadores.forEach((id,k)=>{
     const b=btn(body,ranks[k],()=>{$("modal").close();openUniverse(id);},"rank");
     add(b,"span",uName(id)+" · "+num(resolve(id).at(-1).scores[k])+" / 100");
   });
+  }else btn(body,"Consultar planes de este universo",()=>location.assign(bookLink()),"outlined");
   add(body,"h3","Decisiones de "+uName(uid));
   add(body,"p","Cada bifurcación divide la familia actual. Pulsa una fila para comparar la opción elegida con la alternativa.");
   for (const [i,r] of route.entries())if(r.alt){
@@ -475,7 +509,7 @@ function download(filename,text,type){
 function exportRoute(){
   const out=["# "+state.meta,"",uName(uid)+" · "+state.corrida,"",state.metodo,"",
     "Las decisiones, respuestas y efectos de esta ruta son simulados. No cambian el perfil real.",
-    "",ranks.map((name,i)=>name+" "+num(last().scores[i])).join(" · "),"",
+    "",inquiry?state.caso_fijo:ranks.map((name,i)=>name+" "+num(last().scores[i])).join(" · "),"",
     last().pending?"Contiene supuestos pendientes.":"Sin condiciones pendientes detectadas."];
   for(const {e,o,alt} of route){
     out.push("","## "+e.periodo+" · "+e.titulo,"",fullDate(e)+" · +"+day(e.salto),"",
@@ -536,7 +570,7 @@ function library(){
   add(body,"h3","Guardadas en este equipo");
   for(const s of session.runs){
     const r=btn(body,s.meta,()=>location.assign("/"+s.corrida),"rank");
-    add(r,"span",(s.modo==="lote"?"Lote":"Qwen")+" · "+plural(s.universos,"ruta","rutas")+" · "+s.periodos.at(-1));
+    add(r,"span",(s.consultas?"Consultas":s.modo==="lote"?"Lote":"Qwen")+" · "+plural(s.universos,"ruta","rutas")+" · "+s.periodos.at(-1));
     r.title=s.corrida;
   }
 }
@@ -568,7 +602,7 @@ function feedback(){
   const note=add(body,"textarea");
   note.maxLength=1000;note.placeholder="Por ejemplo, prefiero una revisión semanal y quiero decidir qué se guarda.";
   note.setAttribute("aria-label","Mi corrección para este hito");
-  if(session){
+  if(session&&!inquiry){
     submission(body,"Continuar desde este hito con Qwen",()=>{
       if(!note.value.trim())throw Error("Escribe qué debe cambiar el agente.");
       return {accion:"continuar",corrida:state.corrida,hito:at+1,universo:uid,nota:note.value.trim()};
@@ -585,6 +619,10 @@ function feedback(){
     download(filename,text,"application/toml");
     error.textContent="Nota preparada. Continúa desde la descarga en Codex.";
   },session?"outlined":"primary");
+  if(inquiry){
+    add(body,"p","Entrega la nota a Codex para revisar el caso fijo y abrir una nueva corrida de consultas.");
+    return;
+  }
   if(session)return;
   add(body,"h3","Cómo continuar");
   add(body,"p","Entrega la nota descargada a Codex con esta indicación. El archivo conserva el punto exacto del que parte tu corrección.");
@@ -595,12 +633,17 @@ function feedback(){
 }
 function guide(){
   const body=dialog("Cómo leer el mapa");
-  if(bulk)btn(body,"Descargar hitos editables (.toml)",()=>download("Yggdrasil-"+state.corrida+".toml",caseToml(caseFromMap()),"application/toml"),"outlined");
+  if(bulk&&!inquiry)btn(body,"Descargar hitos editables (.toml)",()=>download("Yggdrasil-"+state.corrida+".toml",caseToml(caseFromMap()),"application/toml"),"outlined");
   const section=(title,txt)=>{add(body,"h3",title);add(body,"p",txt);};
   section("Navegar en 3D y 4D","En 3D se muestra toda la historia. En 4D el tiempo es la cuarta dimensión. Reproduce desde el inicio y observa las ramas que nacen con cada restricción. Las etiquetas numéricas en 4D cuentan las líneas que existen en la fecha elegida. Los escenarios futuros permanecen consultables en la bitácora y la comparación.");
   section("Cámara","Arrastra para girar o usa W, A, S y D. La rueda y los botones + y − controlan la distancia. Desplaza la vista con Mayús y arrastre o con dos dedos. Pellizca para acercar. F sigue el hito seleccionado, G gira automáticamente y R devuelve la cámara a su posición inicial. En el mapa ampliado, pulsa un hito para ver su pregunta y dar feedback.");
   section("Una ruta, dos formas","El hilo dorado es la historia del universo seleccionado. En la línea se lee de izquierda a derecha. En el árbol, de las raíces a la copa. Cambia la vista sin perder la fecha.");
   section("Solo se divide ante un bloqueo","Los rombos indican restricciones y los círculos, pasos sin bifurcación. Cada punta de color agrupa las rutas que tomaron la decisión opuesta. Sus números indican cuántas son. Las hebras finas son decorativas. En pantallas pequeñas se muestran menos puntas. La bitácora conserva todos los hitos.");
+  if(inquiry){
+    section("Dos tiempos","El tiempo avanza con tus preguntas hipotéticas. El caso conserva sus fechas. Abre el cuaderno para consultar el histórico, cambiar supuestos y guardar recomendaciones.");
+    section("Límites","Cada rombo plantea una pregunta que necesita observación, verificación o una acción externa. Sí y No son respuestas hipotéticas. No implican preferencias ni permisos.");
+    return;
+  }
   section("¿Y si hubiéramos aceptado?","Aceptar explora la propuesta original bajo sus supuestos. Adaptar busca otra forma de cumplir el objetivo. Ninguna opción ejecuta acciones ni sustituye permisos. Elige una punta para comparar ambas respuestas o cambia la decisión en el panel. Despliega Mejor continuación de cada rama para buscar el mejor desenlace tras esa decisión.");
   section("Reloj simulado","Los pasos del control representan hitos, no intervalos de igual duración. Las flechas recorren preguntas y decisiones. Reproducir avanza un hito cada tres segundos a 1×. En cada paso se muestra la fecha, el total transcurrido y el salto desde la fecha previa.");
   section("Universos y restricciones",state.metodo+" Hay "+num(n)+" rutas finales y "+num(state.bifurcaciones)+" divisiones en el árbol completo. "+(bulk?"Cada restricción del caso se aplica a todas las familias que llegan a su fecha.":"Cada rama genera sus propios intercambios después de la decisión.")+" Pulsa el número de universo para abrir cualquier recorrido.");

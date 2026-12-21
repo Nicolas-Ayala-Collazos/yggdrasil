@@ -26,3 +26,14 @@ runs/
 [0-9]???????-??????-??????/
 .DS_Store
 Thumbs.db
+# Local builds and generated results
+build/
+dist/
+*.egg-info/
+*.whl
+.site/
+consultas.html
+!assets/consultas.html
+respuestas.toml
+.coverage
+native/target/
