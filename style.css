@@ -120,3 +120,4 @@ footer{font-size:14px;color:var(--dim);padding-block:26px 42px;flex-wrap:wrap;bo
  .usegrid{gap:20px 4%}.usegrid strong{font-size:16px}
  .hero .buttons{align-items:flex-start;flex-direction:column}
 }
+.guidePreview{padding-top:46px}.guidePreview h2{max-width:960px;margin:.35em 0}.guidePreview>p:not(.kicker){line-height:1.6;max-width:820px;color:var(--dim)}.guidePreview .usegrid{margin:23px 0}.guidePreview .footnote{font-size:.88rem}

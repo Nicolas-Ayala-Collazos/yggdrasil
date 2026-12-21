@@ -2,7 +2,7 @@
 
 Ejemplo de San Andrés · 4 días y 3 noches · 2 adultos · vuelos excluidos · importes ilustrativos en COP.
 
-Caso didáctico. Cada día virtual avanza la conversación sobre el mismo viaje. Los precios son supuestos editables para dos personas. El margen del 10 % se suma una sola vez. Comprueba disponibilidad, condiciones del operador y requisitos profesionales antes de decidir. Este ejercicio no hace reservas ni evalúa la salud de nadie.
+Caso didáctico con sitios reales, fechas ficticias y precios de referencia. Las exclusiones de partida son hipótesis, no indican disponibilidad. Cada día virtual avanza la conversación sobre el mismo viaje. Los precios son supuestos editables para dos personas. El margen del 10 % se suma una sola vez. Comprueba disponibilidad, condiciones del operador y requisitos profesionales antes de decidir. Este ejercicio no hace reservas ni evalúa la salud de nadie.
 
 Lote de preguntas del usuario hipotético con respuestas preparadas y comparaciones calculadas. Sí y No son supuestos sobre lo que el chat no puede ver, verificar o hacer. El reloj de conversación no cambia las fechas del caso. No ejecuta acciones externas.
 
@@ -14,51 +14,51 @@ Se deja fuera de la referencia lo marcado como «no» en el caso. Los demás sup
 
 ### Ahorro · P7777 · $2.415.600
 
-- **Tres noches** — Hotel C con desayuno · $936.000. Tres noches a $312.000. Desayunos incluidos. Presupuestar traslados desde las afueras.
+- **Tres noches** — Hostal San Andrés Divers · $936.000. $312.000 por habitación × 3 noches · cama king, baño, aire acondicionado, piscina y desayuno. El traslado al hostal va aparte.
 - **Comidas y agua** — Almuerzos y cenas · $600.000. Con el desayuno del hotel se descuentan $120.000 de la bolsa regular.
 - **Transporte interno** — Desde las afueras · $320.000. Previsión de viajes más largos entre alojamiento y muelles.
 - **Día 1 · Llegada** — Instalarse y descansar · $0. Una llegada tardía deja libre el resto de la jornada.
-- **Día 2 · Actividad** — Mañana libre en tierra · $0. Sin compras adicionales. Se conserva la tarde para descansar.
+- **Día 2 · Actividad** — Mañana libre en tierra · $0. Caminata por Spratt Way o descanso en el alojamiento. Una alternativa si no hay cupo para el buceo.
 - **Día 2 · Cena** — Cena habitual · $0. Ya cubierta por la partida de comida.
-- **Día 3 · Salida** — Descanso o paseo local · $0. Reserva la jornada para disfrutar la isla sin un horario fijo.
+- **Día 3 · Salida** — Descanso o paseo local · $0. Descanso en el alojamiento o paseo por Spratt Way. Confirmen el regreso al hostal antes de salir.
 - **Día 4 · Regreso** — Desayuno y aeropuerto · $0. Reservar tiempo para el traslado y la antelación requerida por la aerolínea.
 - Dos tarjetas de turismo · $340.000
 
 Subtotal $2.196.000 · margen $219.600.
 
-Requiere comprobar Hotel con desayuno.
+Requiere comprobar Hostal San Andrés Divers.
 
 ### Equilibrio · P8090 · $2.965.600
 
-- **Tres noches** — Hotel C con desayuno · $936.000. Tres noches a $312.000. Desayunos incluidos. Presupuestar traslados desde las afueras.
+- **Tres noches** — Hostal San Andrés Divers · $936.000. $312.000 por habitación × 3 noches · cama king, baño, aire acondicionado, piscina y desayuno. El traslado al hostal va aparte.
 - **Comidas y agua** — Almuerzos y cenas · $600.000. Con el desayuno del hotel se descuentan $120.000 de la bolsa regular.
 - **Transporte interno** — Desde las afueras · $320.000. Previsión de viajes más largos entre alojamiento y muelles.
-- **Día 1 · Llegada** — Paseo por el malecón · $0. Paseo gratuito si sobra tiempo después de dejar las maletas.
-- **Día 2 · Actividad** — Bautismo juntos · $280.000. Dos plazas de iniciación a $140.000 cada una. Ambas personas deben poder participar.
+- **Día 1 · Llegada** — Paseo por Spratt Bight · $0. Spratt Way junto a la playa de Spratt Bight. Dejen primero el equipaje y acuerden el transporte de regreso.
+- **Día 2 · Actividad** — Bautismo juntos · $280.000. San Andrés Divers · $140.000 por persona. Clase, equipo, práctica en piscina y mar. Confirmar traslado y condiciones antes de pagar.
 - **Día 2 · Cena** — Cena habitual · $0. Ya cubierta por la partida de comida.
-- **Día 3 · Salida** — Tren con paradas · $220.000. Billetes por $130.000, entradas por $60.000 y bebidas por $30.000.
-- **Día 4 · Regreso** — Paseo corto · $0. Hace falta poder dejar el equipaje y volver a tiempo.
+- **Día 3 · Salida** — Tren con paradas · $220.000. Tren Turístico San Andrés. Dos pasajes de $65.000, Casa Museo $40.000, West View $20.000 y bebida de $30.000 para el Hoyo Soplador. Entradas opcionales.
+- **Día 4 · Regreso** — Paseo corto · $0. Vayan a Spratt Bight solo con la custodia de maletas y el traslado al aeropuerto resueltos. Eviten volver al sur si el tiempo es corto.
 - Dos tarjetas de turismo · $340.000
 
 Subtotal $2.696.000 · margen $269.600.
 
-Requiere comprobar Hotel con desayuno, Hora de llegada, Participación de A, Participación de B, Bautismo para dos, Tren el día 3, Equipaje.
+Requiere comprobar Hostal San Andrés Divers, Hora de llegada, Participación de A, Participación de B, Buceo en San Andrés Divers, Tren el día 3, Equipaje.
 
 ### Comodidad · P10175 · $3.317.600
 
-- **Tres noches** — Hotel C con desayuno · $936.000. Tres noches a $312.000. Desayunos incluidos. Presupuestar traslados desde las afueras.
+- **Tres noches** — Hostal San Andrés Divers · $936.000. $312.000 por habitación × 3 noches · cama king, baño, aire acondicionado, piscina y desayuno. El traslado al hostal va aparte.
 - **Comidas y agua** — Restaurantes sin desayunos · $870.000. Se descuentan los mismos seis desayunos de la bolsa de restaurantes.
 - **Transporte interno** — Más traslados desde las afueras · $460.000. Incluye retornos nocturnos adicionales.
-- **Día 1 · Llegada** — Atardecer con postre · $50.000. Dos postres o bebidas con vista al mar.
-- **Día 2 · Actividad** — Mañana libre en tierra · $0. Sin compras adicionales. Se conserva la tarde para descansar.
+- **Día 1 · Llegada** — Atardecer con postre · $50.000. Paseo al llegar y postre en Sea Watch si hay tiempo. Los $50.000 para dos son un tope de ejemplo. Revisen la carta de la tarde.
+- **Día 2 · Actividad** — Mañana libre en tierra · $0. Caminata por Spratt Way o descanso en el alojamiento. Una alternativa si no hay cupo para el buceo.
 - **Día 2 · Cena** — Cena especial para dos · $140.000. Suplemento sobre lo ya previsto para una cena habitual.
-- **Día 3 · Salida** — Tren con paradas · $220.000. Billetes por $130.000, entradas por $60.000 y bebidas por $30.000.
-- **Día 4 · Regreso** — Paseo corto · $0. Hace falta poder dejar el equipaje y volver a tiempo.
+- **Día 3 · Salida** — Tren con paradas · $220.000. Tren Turístico San Andrés. Dos pasajes de $65.000, Casa Museo $40.000, West View $20.000 y bebida de $30.000 para el Hoyo Soplador. Entradas opcionales.
+- **Día 4 · Regreso** — Paseo corto · $0. Vayan a Spratt Bight solo con la custodia de maletas y el traslado al aeropuerto resueltos. Eviten volver al sur si el tiempo es corto.
 - Dos tarjetas de turismo · $340.000
 
 Subtotal $3.016.000 · margen $301.600.
 
-Requiere comprobar Hotel con desayuno, Hora de llegada, Tren el día 3, Equipaje.
+Requiere comprobar Hostal San Andrés Divers, Hora de llegada, Tren el día 3, Equipaje.
 
 ## Cómo cambian las recomendaciones
 
@@ -84,13 +84,13 @@ El total incluye estancia, comida, movilidad, actividades y una provisión de en
 
 ¿Cuáles de estos precios están confirmados?
 
-Todos los importes de este ejemplo son ilustrativos.
+Hay precios publicados y provisiones editables. Los cupos y el precio final para las fechas ficticias no se han comprobado.
 
 - **Continuar** — Sustituye los supuestos por valores verificables antes de usar el presupuesto.
 
-### Mes 2 · Pregunta 4 · Hotel con desayuno
+### Mes 2 · Pregunta 4 · Hostal San Andrés Divers
 
-¿Hay habitación en el hotel C las tres noches?
+¿Hay habitación en el Hostal San Andrés Divers las tres noches?
 
 Su precio de referencia es $936.000 con desayuno.
 
@@ -98,12 +98,12 @@ El inventario del hotel es externo.
 
 Verificar tres noches con impuestos, desayuno y cancelación.
 
-- **Sí** — Contar con el hotel C y descontar los desayunos incluidos. Se habilitan las opciones que dependían de esta condición. Afecta a 2.592 planes de catálogo, sujetos a sus demás condiciones.
-- **No** — Comparar las otras tres opciones sin depender del hotel C. Se excluyen las opciones que requieren esta condición. Afecta a 2.592 planes de catálogo, sujetos a sus demás condiciones.
+- **Sí** — Contar con San Andrés Divers y descontar los desayunos incluidos. Se habilitan las opciones que dependían de esta condición. Afecta a 2.592 planes de catálogo, sujetos a sus demás condiciones.
+- **No** — Comparar las otras tres opciones sin depender de San Andrés Divers. Se excluyen las opciones que requieren esta condición. Afecta a 2.592 planes de catálogo, sujetos a sus demás condiciones.
 
-### Mes 3 · Pregunta 5 · Posada céntrica
+### Mes 3 · Pregunta 5 · Simmer Down · Kaya
 
-¿Hay cupo en la posada A?
+¿Hay cupo en la habitación Kaya de Simmer Down?
 
 La posada parte de $585.000 por las tres noches.
 
@@ -114,9 +114,9 @@ Consultar el total para dos personas y las tres noches.
 - **Sí** — Incluir la posada en los planes con trayectos cortos. Se habilitan las opciones que dependían de esta condición. Afecta a 3.888 planes de catálogo, sujetos a sus demás condiciones.
 - **No** — Descartar la posada y comparar el siguiente alojamiento disponible. Se excluyen las opciones que requieren esta condición. Afecta a 3.888 planes de catálogo, sujetos a sus demás condiciones.
 
-### Mes 4 · Pregunta 6 · Apartamento
+### Mes 4 · Pregunta 6 · Simmer Down · One Love
 
-¿Podemos conseguir el apartamento B?
+¿Podemos conseguir One Love de Simmer Down?
 
 El ejemplo asigna $840.000 por el apartamento.
 
@@ -127,11 +127,11 @@ Pedir disponibilidad por escrito y preguntar por la limpieza.
 - **Sí** — Comparar cocinar en el apartamento con salir a comer. Se habilitan las opciones que dependían de esta condición. Afecta a 3.888 planes de catálogo, sujetos a sus demás condiciones.
 - **No** — Evitar planes cuyo precio depende del apartamento. Se excluyen las opciones que requieren esta condición. Afecta a 3.888 planes de catálogo, sujetos a sus demás condiciones.
 
-### Mes 5 · Pregunta 7 · Pensión con comidas
+### Mes 5 · Pregunta 7 · Hostal Victoria’s
 
-¿Y si queremos alojamiento con todas las comidas?
+¿Y si pedimos la doble con comidas de Victoria’s?
 
-La pensión D cuesta $2.247.000 para los dos.
+El plan de Victoria’s cuesta $2.247.000 para los dos.
 
 No se puede verificar si hay habitación y pensión completa al mismo precio.
 
@@ -251,11 +251,11 @@ El presupuesto compara actividades sin asignar turnos reales.
 
 - **Continuar** — Confirmar horarios, trayectos de ida y regreso y condiciones de cambio.
 
-### Año 4 · Pregunta 20 · Bautismo para dos
+### Año 4 · Pregunta 20 · Buceo en San Andrés Divers
 
 ¿Hay cupo para el bautismo a $140.000 por persona?
 
-La escuela principal suma $280.000 por dos plazas antes del margen.
+San Andrés Divers suma $280.000 por dos plazas antes del margen.
 
 El chat no puede verificar cupos ni el precio definitivo de la escuela.
 
@@ -264,7 +264,7 @@ Confirmar plazas, equipo, traslado y precio final con el operador.
 - **Sí** — Comparar el curso individual con el curso para dos según quién pueda participar. Se habilitan las opciones que dependían de esta condición. Afecta a 4.860 planes de catálogo, sujetos a sus demás condiciones.
 - **No** — Revisar la otra escuela o mantener la mañana libre sin perder el resto del plan. Se excluyen las opciones que requieren esta condición. Afecta a 4.860 planes de catálogo, sujetos a sus demás condiciones.
 
-### Año 5 · Pregunta 21 · Segunda escuela
+### Año 5 · Pregunta 21 · Buceo con Tren Turístico
 
 ¿Y si hay una oferta de $120.000 por persona?
 
@@ -567,3 +567,27 @@ Todos los planes necesitan un alojamiento. Las actividades pueden cambiar más t
 
 - **Continuar** — Confirmar primero un alojamiento viable y mantener una alternativa de actividad en tierra.
 
+## Fuentes
+
+- [Hostal San Andrés Divers · Sitio oficial](https://portofinocaribe.com/producto/habitacion-doble-matrimonial-hostal/)
+- [Simmer Down · Kaya · Sitio oficial](https://simmerdown.house/accommodation/habitacion-privada-kaya/)
+- [Simmer Down · One Love · Sitio oficial](https://simmerdown.house/accommodation/apartamento-one-love/)
+- [Hostal Victoria’s · Sitio oficial](https://elhostalvictorias.com/accommodation/habitacion-doble/)
+- [San Andrés Divers · Portofino Caribe · Sitio oficial](https://portofinocaribe.com/producto/mini-curso-de-buceo-bookly/)
+- [Buceo · Tren Turístico San Andrés · Sitio oficial](https://www.trensanandres.com/actividades/ver/buceo)
+- [Tren Turístico San Andrés · Sitio oficial](https://www.trensanandres.com/actividades/ver/vuelta-a-la-isla-tren)
+- [Acuario y Johnny Cay · Tren Turístico · Sitio oficial](https://www.trensanandres.com/actividades/ver/combo-acuario-y-johnny-cay)
+- [Pontón por Acuario y Cocoplum · Sitio oficial](https://www.trensanandres.com/actividades/ver/tour-por-mar-en-ponton)
+- [Paseo peatonal Spratt Way · Guía local](https://www.sanandresislas.com.co/paseo-peatonal-spratt-way-san-andres/)
+- [Motsius · Carta de Rapitodo](https://rapitodosai.com/restaurantes/motisu/)
+- [Gourmet and Grill · Carta de Rapitodo](https://rapitodosai.com/restaurantes/gourmet-and-grill/)
+- [La Regatta · Sitio oficial](https://restaurantelaregatta.com/bookings/)
+- [La Regatta · Carta](https://restaurantelaregatta.com/wp-content/uploads/2026/03/PDF-MENU-ESPANOL-2-FEB.pdf)
+- [La Barcarola · Sitio oficial](https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-la-barcarola)
+- [La Barcarola · Carta](https://www.hotelcasablancasanandres.com/assets/uploads/carta-la-barcarola-1751968638.pdf)
+- [Mahi-Mahi · Sitio oficial](https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-mahi-mahi)
+- [Mahi-Mahi · Carta](https://www.hotelcasablancasanandres.com/assets/uploads/carta-mahi-mahi-1751835806.pdf)
+- [Sea Watch Caffé · Sitio oficial](https://www.hotelcasablancasanandres.com/es/restaurantes/sea-watch-caffe)
+- [Sea Watch Caffé · Carta](https://www.hotelcasablancasanandres.com/assets/uploads/carta-sw-coffe-tarde-1751968470.pdf)
+- [Sea Watch · desayuno](https://qrseawatch.gastropalette.com/)
+- [DAN · volar después del buceo](https://world.dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/)
