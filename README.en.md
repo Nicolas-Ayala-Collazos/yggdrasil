@@ -1,5 +1,7 @@
 # Yggdrasil
 
+[Install via Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil) · [Hugging Face Spaces](https://huggingface.co/spaces/N1c0l4s/yggdrasil)
+
 **Explore what changes when an assumption fails.** Yggdrasil is a local Python package and a Codex skill for comparing plans under uncertainty. It saves decisions, recommendations and scenarios as Zstandard-compressed Parquet tables. An optional Rust executable speeds up scenario evaluation.
 
 [**Try the demo**](https://nicolas-ayala-collazos.github.io/yggdrasil/?lang=en) · [Create a case](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?lang=en) · [18-second video in Spanish](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Latest release](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [Español](README.md)

@@ -65,7 +65,7 @@ function startCase() {
     const money = v => byId("unit").value + " " + (v / 100).toLocaleString(en ? "en-US" : "es-CO", {maximumFractionDigits: 2});
     byId("counter").textContent = rows.length + tr(" escenarios", " scenarios");
     byId("range").textContent = tr("Diferencia entre extremos · ", "Range width · ") + money(rows.at(-1).total - rows[0].total);
-    const escapeMD = s => s.replace(/[^\p{L}\p{N}\s¿¡.,:;?!-]/gu, ch => "\\" + ch);
+    const escapeMD = s => s.replace(/[^\p{L}\p{N}\s¿¡.,:;?!·→-]/gu, ch => "\\" + ch);
     const lines = ["# " + escapeMD(byId("view").textContent), "", tr("Costo fijo", "Fixed cost") + " · " + money(base), ""];
     rows.forEach((row, i) => {
       const detail = el("details"), header = el("summary");
