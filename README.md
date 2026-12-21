@@ -10,7 +10,7 @@ Requiere Git, Python 3.11 o posterior y acceso a este repositorio. La demostraci
 
 ```powershell
 $destino = Join-Path $HOME ".codex\skills\yggdrasil"
-git clone https://github.com/M3c4tr0n1c4/yggdrasil.git $destino
+git clone https://github.com/Nicolas-Ayala-Collazos/yggdrasil.git $destino
 Set-Location -LiteralPath $destino
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
