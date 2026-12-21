@@ -18,7 +18,7 @@ import consultas
 
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text("utf8"))["project"]["version"]
 EXAMPLE = ROOT / "examples" / "san-andres.toml"
-SITE = ("index.html", "style.css", "demo.js", "logo.svg")
+SITE = ("index.html", "style.css", "demo.js", "logo.svg", "caso.html", "caso.css", "caso.js")
 HTML = ("arbol.html", "consultas.html", "reporte.html")
 TABLES = ("universos", "planes", "preguntas", "recomendaciones", "grafo", "evolucion", "hitos")
 SKILL = ("SKILL.md", "LICENSE", "requirements.txt", "Abrir Yggdrasil.cmd", "agents/openai.yaml",

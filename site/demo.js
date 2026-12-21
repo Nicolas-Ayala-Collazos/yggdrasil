@@ -5,6 +5,7 @@ if (english) {
   document.documentElement.lang = "en";
   document.title = "Yggdrasil · Decision simulator";
   document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
+  $("builder").href = "caso.html?lang=en";
   $("lang").textContent = "Español";
   $("lang").lang = "es";
   $("guide").href = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/blob/main/README.en.md";

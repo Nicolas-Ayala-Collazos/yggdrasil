@@ -2,7 +2,7 @@
 
 **Simula decisiones, compara presupuestos y guarda qué harías si cambia una respuesta.** Yggdrasil es una skill de Codex y un paquete de Python que funciona en local. Guarda las tablas en Parquet y ofrece un motor opcional en Rust.
 
-[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Video con voz en español · 18 s](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
+[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Crear mi caso](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html) · [Video con voz en español · 18 s](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
 
 [![El árbol de Yggdrasil resalta la pregunta sobre disponibilidad de buceo en San Andrés.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Escribe tus preguntas y compara el costo de cada combinación de respuestas. Tus datos se quedan en el navegador.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="caso.css">
+<title>Yggdrasil · Mi decisión</title>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" id="home" href="./"><img src="logo.svg" alt="" width="38" height="38">Yggdrasil</a>
+  <nav><button id="lang" type="button" lang="en">English</button><a class="repo" href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil">GitHub ↗</a></nav>
+</header>
+<main class="wrap">
+  <p class="kicker" data-en="Your decision · Local calculation">Tu decisión · Cálculo local</p>
+  <h1 data-en="What could change your plan?">¿Qué cambiaría tu plan?</h1>
+  <p class="hint" data-en="Edit this example or start with your own decision. Add the extra cost of each answer. Each combination includes the fixed cost once.">Edita este ejemplo o empieza con tu decisión. Pon el gasto adicional de cada respuesta. Cada combinación incluye el costo fijo una sola vez.</p>
+  <div class="workspace">
+    <form id="inputs" autocomplete="off">
+      <label><span data-en="What are you planning?">¿Qué quieres organizar?</span>
+        <input id="title" required maxlength="105" spellcheck="false"></label>
+      <div class="pair">
+        <label><span data-en="Fixed cost">Costo fijo</span><input id="base" type="number" min="0" max="1000000000000" step=".01" required></label>
+        <label><span data-en="Currency">Moneda</span><select id="unit"><option>COP</option><option>USD</option><option>EUR</option><option>MXN</option><option>PEN</option><option>CLP</option><option>ARS</option><option>BRL</option></select></label>
+      </div>
+      <div id="questions"></div>
+      <div class="actions">
+        <button id="plus" type="button" class="link" data-en="+ Add question">+ Añadir pregunta</button>
+        <button type="submit" class="solid" data-en="Compare scenarios →">Comparar escenarios →</button>
+      </div>
+      <p class="small" data-en="Up to six independent questions. Values are added together. This tool does not check availability or compatibility.">Hasta seis preguntas independientes. Los valores se suman. Esta herramienta no comprueba disponibilidad ni compatibilidad.</p>
+    </form>
+    <section class="panel" id="results" aria-labelledby="view" tabindex="-1">
+      <p id="counter" class="kicker" aria-live="polite"></p>
+      <h2 id="view"></h2>
+      <div id="range"></div>
+      <div id="options"></div>
+      <button id="save" type="button" class="dark" data-en="Download comparison (.md)">Descargar comparación (.md)</button>
+      <p class="small" data-en="Your inputs stay in this tab. Download your results before closing it.">Tus datos se quedan en esta pestaña. Descarga los resultados antes de cerrarla.</p>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><a id="back" href="./" data-en="← San Andrés example">← Ejemplo de San Andrés</a><a href="https://github.com/Nicolas-Ayala-Collazos/yggdrasil/issues/new?template=example.md" data-en="Suggest an example ↗">Proponer un ejemplo ↗</a></footer>
+<script src="caso.js"></script>
+</body>
+</html>
