@@ -295,6 +295,15 @@ function links(){
   const dest=live?"/"+s.corrida:"arbol.html";
   $("map").href=dest+"#u="+id+"&h="+h+"&vista=arbol&modo=4d";
   $("map").textContent=states.includes("?")?"Árbol 4D · ? como sí":"Árbol 4D · U"+fmt(id);
+  const trip=$("viaje");
+  if(trip){
+    const sel=gates.map(g=>answer(g.clave)==="no"?"0":answer(g.clave)==="si"?"1":"x").join("");
+    const args=new URLSearchParams({h,sel});
+    if(chosen)args.set("p",chosen);
+    const back=params.get("desde")==="viaje"&&params.get("sel")===sel&&chosen===+params.get("p");
+    trip.textContent=back?"Volver a mi viaje →":"Mi viaje →";
+    trip.href=back?"viaje.html":"viaje.html#"+args;
+  }
   $("report").href=live?"/"+s.corrida+"/reporte.html":"reporte.html";
 }
 function refresh(){drawGates();rank();drawQuestion();showPlan();saveList();links()}
@@ -338,6 +347,9 @@ $("save").onclick=()=>{
   showPlan();saveList();
 };
 $("export").onclick=download;
-if(inRange(params.get("u"),s.universos))setWorld(+params.get("u"));
+const selectedGates=params.get("sel");
+if(selectedGates&&selectedGates.length===states.length&&/^[01x]+$/.test(selectedGates)){
+  [...selectedGates].forEach((v,j)=>states[j]=v==="0"?"no":v==="1"?"si":"?");
+}else if(inRange(params.get("u"),s.universos))setWorld(+params.get("u"));
 if(!plans.length){$("quick").hidden=true;$("quick").style.display="none";$("results").hidden=true;$("saved").closest("section").hidden=true;$("planes").style.display="block"}
 inputs();search();refresh();

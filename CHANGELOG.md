@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.2.0 · 21 de diciembre de 2026
+
+- La línea de tiempo ordena el viaje por días y conserva las elecciones fijas al cambiar el presupuesto, los supuestos y el criterio. Se puede deshacer el último ajuste, guardar versiones y descargar el plan.
+- La recomendación combina experiencia, precio y afinidad con los temas de la conversación. La demo incluye los embeddings públicos para funcionar sin conexión. Para textos nuevos se usa Ollama local.
+- `yggdrasil demo --abrir` abre el itinerario. `yggdrasil itinerario RUTA` permite construir uno a partir de una corrida de viaje para dos en COP.
+- El lector de Parquet reconoce cuatro tablas adicionales. Se comprueba la igualdad de las once tablas al ejecutar el catálogo con Python y con Rust.
+- La portada bilingüe añade ejemplos de eventos, compras y lanzamientos. El caso de San Andrés incluye una guía ilustrada, video narrado y subtítulos.
+
 ## 0.1.0 · 21 de diciembre de 2026
 
 Primera distribución empaquetada de Yggdrasil para Python y Codex.

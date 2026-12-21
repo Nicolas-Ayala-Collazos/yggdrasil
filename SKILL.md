@@ -1,6 +1,6 @@
 ---
 name: yggdrasil
-description: Simula cómo una persona seguiría preguntando por un mismo caso durante meses, años, décadas, siglos o milenios. Úsala para explorar universos sí/no ante límites del chat, comparar planes, guardar recomendaciones y navegar un árbol 2D, 3D o 4D. También admite diálogo local con Qwen y lotes binarios de hasta 16.777.216 combinaciones.
+description: Compara planes bajo incertidumbre, fija decisiones y construye itinerarios por precio, experiencia y afinidad con la conversación. Simula preguntas durante meses, años, décadas o milenios. Úsala para explorar universos sí/no ante límites del chat, comparar planes, guardar recomendaciones y navegar un árbol 2D, 3D o 4D. También admite diálogo local con Qwen y lotes binarios de hasta 16.777.216 combinaciones.
 ---
 
 # Yggdrasil
@@ -17,7 +17,11 @@ Prioriza **consultas** si pide explorar como si él siguiera preguntando por un 
 2. Anticipa preguntas de seguimiento sobre aspectos diferentes de la decisión. Responde sin exigir que el usuario elija un único camino. Una preferencia, el paso del tiempo o una opción del catálogo por sí solos no son bloqueos. Una restricción en este modo es algo **relevante que el chat no puede ver, verificar o hacer**. Identifica qué falta y cómo se comprobaría. Si la respuesta ya consta, úsala una vez.
 3. Abre **Sí** y **No** para cada incógnita compartida independiente, con dos recomendaciones accionables y consecuencias diferentes. El signo **?** mantiene ambas hipótesis abiertas. Un sí supuesto no otorga permisos ni ejecuta nada. Si una respuesta no afecta a un plan, ese plan conserva su validez. Excluye las combinaciones incompatibles, registra cuándo no queda alternativa y distingue universos de planes.
 4. Usa [la guía de consultas](references/consultas.md) y ejecuta `python "$s\consultas.py" RUTA_DEL_CASO.toml`. Guarda preguntas, evidencia, recomendaciones por rama y por plan en la misma corrida. En una corrección conserva el original, incorpora solo los datos reales pertinentes y recalcula en una carpeta nueva. No copies la ficción al perfil.
-5. Entrega primero `consultas.html`, después el árbol, informe y `recomendaciones.md`. Explica una bifurcación de impacto con ambos resultados. Distingue preguntas principales de comparaciones calculadas y aclara el alcance finito. No llames a una tabla de costes miles de diálogos independientes. Si se piden conversaciones generativas, usa el modo apropiado o combina el lote con diálogos locales claramente identificados.
+5. Si hay itinerario, entrega primero `viaje.html`. En los demás casos entrega primero `consultas.html`, después el árbol, informe y `recomendaciones.md`. Explica una bifurcación de impacto con ambos resultados. Distingue preguntas principales de comparaciones calculadas y aclara el alcance finito. No llames a una tabla de costes miles de diálogos independientes. Si se piden conversaciones generativas, usa el modo apropiado o combina el lote con diálogos locales claramente identificados.
+
+### Construir la línea de tiempo del viaje
+
+Para un viaje de dos personas en COP, conecta el catálogo de consultas con [la guía del itinerario](references/itinerario.md). Distingue los días reales del reloj de preguntas. Al generar una corrida con la sección `[viaje]`, ejecuta `python "$s\itinerario.py" CARPETA_DE_LA_CORRIDA`. Entrega primero `viaje.html` con las rutas por costo, experiencia y afinidad. Explica las prioridades iniciales inferidas, las comprobaciones pendientes y el efecto de cambiar una decisión. Conserva el árbol, el cuaderno y los datos privados junto al itinerario.
 
 ### Consultar los resultados en Parquet
 

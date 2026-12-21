@@ -12,7 +12,7 @@ from pathlib import Path
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     engines = {"consultas": "consultas", "lote": "escala", "dialogo": "simular", "visor": "plataforma",
-               "datos": "datos"}
+               "datos": "datos", "itinerario": "itinerario"}
     if argv and argv[0] in engines:
         command = argv.pop(0)
         engine = import_module(f".scripts.{engines[command]}", __package__)
@@ -29,6 +29,7 @@ def main(argv=None):
     subs.add_parser("lote", help="Explora decisiones binarias por lotes.")
     subs.add_parser("dialogo", help="Simula conversaciones con Ollama local.")
     subs.add_parser("datos", help="Inspecciona y filtra los archivos Parquet.")
+    subs.add_parser("itinerario", help="Convierte una corrida de viaje en una línea de tiempo local.")
     subs.add_parser("visor", help="Abre el servidor local en 127.0.0.1.")
     args = parser.parse_args(argv)
 
@@ -36,7 +37,8 @@ def main(argv=None):
     from .scripts.tiempo import ROOT
     example = Path(__file__).resolve().parent / "examples" / "san-andres.toml"
     folder = run(example, root=args.salida or ROOT, engine=args.motor)
-    url = (folder.resolve() / "consultas.html").as_uri() + "#h=20&u=49485&p=8090"
+    from .scripts.itinerario import demo as trip
+    url = trip(folder).resolve().as_uri()
     print(url)
     if args.abrir:
         webbrowser.open(url)

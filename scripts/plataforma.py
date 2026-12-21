@@ -103,7 +103,7 @@ class View(BaseHTTPRequestHandler):
         if name and "/" in name:
             run, _, page = name.partition("/")
             if (run not in runs or not runs[run].get("consultas")
-                    or page not in {"consultas.html","reporte.html"}):
+                    or page not in {"consultas.html","reporte.html","viaje.html"}):
                 return self.send_payload(404, {"error":"Página no encontrada."})
             path = srv.root / run / page
             if not path.is_file() or path.resolve().parent != (srv.root/run).resolve():

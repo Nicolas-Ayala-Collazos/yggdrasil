@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi viaje · Yggdrasil</title>
+<style>{{css}}</style></head><body>
+<header><div class="wrap bar">
+<a class="wordmark" href="viaje.html"><svg viewBox="0 0 44 44" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M22 2 40 13v18L22 42 4 31V13z" opacity=".6"/><path d="M22 7v24m-7-20 7 8 7-8M9 17l6 3 7 7 7-7 6-3M9 25l7 1 6 5 6-5 7-1m-21 9 8-4 8 4m-8-3v6M15 20v-5m14 5v-5"/></svg>Yggdrasil</a>
+<nav><a href="#timeline" class="actual">Mi viaje</a><button id="talk">Conversación</button><a id="tree" href="arbol.html">Árbol 4D ↗</a><button id="saved">Guardados</button></nav>
+<button id="export" class="ink">Descargar plan</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="cover" style="background-image:url('{{foto}}')"></div><div class="fade"></div>
+<div class="place"><div class="tiny" id="when"></div><h1 id="destination"></h1><div id="who"></div></div>
+<div class="credit" id="credit"></div>
+</section>
+<div class="tools"><div id="stats"></div><div class="scope"><button id="evidence">Según las consultas</button><button id="all">Todos los universos</button><button id="assume">Ajustar supuestos</button></div></div>
+<div id="message" role="status" hidden></div>
+<section class="layout">
+<div class="route">
+<div class="sectionTitle"><h2>Elijan su camino</h2><button class="link" id="method">Cómo se elige</button></div>
+<div id="modes"></div>
+<div id="prefs"></div>
+<div class="sectionTitle" id="timeline"><h2>Su viaje día a día</h2><button id="clearPins" class="link"></button></div>
+<div id="days"></div>
+<div class="general"><div class="sectionTitle"><h3>Durante todo el viaje</h3><span class="muted">Costos compartidos</span></div><div id="common"></div></div>
+</div>
+<aside><div class="panel" id="budget"></div><div id="advice"></div></aside>
+</section>
+<section id="empty" hidden></section>
+<section id="audit"></section>
+<footer><span id="notes"></span><div><a id="archive" href="consultas.html">Cuaderno completo ↗</a><a href="reporte.html">Informe ↗</a><button id="sources">Fuentes</button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalHead"><h2 id="modalTitle"></h2><button aria-label="Cerrar" id="close">×</button></div><div id="sheet"></div></dialog>
+<script type="application/json" id="data">{{datos}}</script><script>{{js}}</script></body></html>

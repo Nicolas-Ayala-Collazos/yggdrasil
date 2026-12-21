@@ -1,4 +1,4 @@
-name: Publish 0.1.0 to PyPI
+name: Publish 0.2.0 to PyPI
 on:
   workflow_dispatch:
 
@@ -11,23 +11,23 @@ jobs:
     timeout-minutes: 8
     environment:
       name: pypi
-      url: https://pypi.org/project/yggdrasil-codex/0.1.0/
+      url: https://pypi.org/project/yggdrasil-codex/0.2.0/
     permissions:
       id-token: write
     steps:
       - name: Download the two tested release files and verify their exact digests
         env:
-          SOURCE: https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0
+          SOURCE: https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0
         run: |
           set -eu
           mkdir dist
           cd dist
-          for file in yggdrasil_codex-0.1.0-py3-none-any.whl yggdrasil_codex-0.1.0.tar.gz; do
+          for file in yggdrasil_codex-0.2.0-py3-none-any.whl yggdrasil_codex-0.2.0.tar.gz; do
             curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 "$SOURCE/$file" -o "$file"
           done
           sha256sum --check --strict <<'CHECKSUMS'
-          d13fed802aaeb1bae7f7a0a2d8614c327d9393db9fc9c9a7516188c90d92d901  yggdrasil_codex-0.1.0-py3-none-any.whl
-          0173dc7fe08acd3831f5bedccf17e34cbf74d16fdbc9570f6c3a594e135f9b02  yggdrasil_codex-0.1.0.tar.gz
+          e02159b6a661c26182635eff74cc91cb47ae58879026bfbc51b656aa42c8fbf0  yggdrasil_codex-0.2.0-py3-none-any.whl
+          73c551e65469c77e6fe45f0fea343ccf0dff5f94bb0730f6ec2eebba0ad771d4  yggdrasil_codex-0.2.0.tar.gz
           CHECKSUMS
       - name: Publish with PyPI Trusted Publishing
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

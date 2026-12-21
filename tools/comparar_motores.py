@@ -13,6 +13,7 @@ import pyarrow.parquet as pq
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import consultas
+import itinerario
 
 
 def compare(left, right):
@@ -37,6 +38,8 @@ def benchmark(case, times, answers=None):
                     start = time.perf_counter()
                     results[name] = consultas.run(case, answers, root=Path(temp), engine=name)
                     samples[name].append(time.perf_counter() - start)
+                    if case.resolve() == (ROOT / "examples" / "san-andres.toml").resolve():
+                        itinerario.prepare(results[name], offline=True)
             tables = compare(results["python"], results["rust"])
     print(f"{tables} tablas idénticas en cada una de las {times} comparaciones.")
     for name, values in samples.items():

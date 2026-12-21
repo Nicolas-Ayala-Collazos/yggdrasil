@@ -15,9 +15,16 @@ El comando `yggdrasil datos RUTA` enumera las tablas disponibles y muestra el n�
 | `grafo.parquet` | 67 | Alternativas, efectos y datos del árbol. |
 | `hitos.parquet` | 50 | Calendario, acumulados y evolución de las preguntas. |
 | `evolucion.parquet` | 262.142 | Cada grupo de universos con las mismas respuestas hasta una bifurcación y su referencia provisional. |
+| `embeddings.parquet` | 93 | Vectores de los textos del caso de ejemplo, las preguntas, los intereses y las opciones. |
+| `afinidades.parquet` | 324 | Similitud y centipuntos por tema, grupo y opción. |
+| `puntuacion_viaje.parquet` | 11.664 | Precio, experiencia, afinidad y orden de cada plan. |
+| `rutas_viaje.parquet` | 131.072 | Ganadores de precio, afinidad y experiencia por universo. |
+
+El modo `consultas` genera las siete primeras tablas. `itinerario` añade las cuatro de viaje. `demo` genera las once sin tener que iniciar un servidor de modelos.
 
 ```bash
 yggdrasil datos RUTA --universo 49997
+yggdrasil datos RUTA --tabla rutas_viaje --donde universo=49485
 yggdrasil datos RUTA --tabla planes --donde plan=8000 --columnas plan total opciones
 yggdrasil datos RUTA --tabla recomendaciones --donde hito=20 --donde supuesto=No
 yggdrasil datos RUTA --tabla preguntas --donde hito=43 --limite 100 --exportar muestra.parquet
@@ -78,4 +85,6 @@ python tools/comparar_motores.py --repeticiones 5
 python tools/comparar_motores.py --repeticiones 1 --respuestas examples/sin-buceo.toml
 ```
 
-El script alterna el orden de ejecución, genera informes y compara todas las tablas con PyArrow. En una prueba local en Windows x64 con Python 3.11, NumPy 2.4.6, PyArrow 26.0.1 y Rust 1.100.1, las medianas de cinco ejecuciones completas fueron **2,73 s con Python** y **1,47 s con Rust**. El tiempo medido incluye la escritura de archivos y excluye la comparación posterior. Los resultados dependen del equipo y de la carga de trabajo.
+El script alterna los motores para generar las siete tablas de consultas. A continuación usa el mismo selector de itinerario en Python para ambos resultados y contrasta las once tablas completas con PyArrow. Los tiempos miden el modo de consultas con escritura e informes. La construcción de la línea de tiempo y la comparación de tablas quedan fuera del cronómetro. Los resultados dependen del equipo y de la carga de trabajo.
+
+En una prueba local de la versión 0.2.0 con Windows x64, Python 3.11 y Rust 1.100.1, la mediana de tres ejecuciones fue **1,492 s en Python y 0,781 s con el motor Rust**. Las once tablas coincidieron en las tres repeticiones y en una prueba adicional con la respuesta ficticia sin cupos.

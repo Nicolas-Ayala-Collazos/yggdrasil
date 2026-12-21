@@ -1,46 +1,66 @@
 # Yggdrasil
 
-[Instalar desde Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil) · [Hugging Face Spaces](https://huggingface.co/spaces/N1c0l4s/yggdrasil)
+**Yggdrasil convierte las preguntas de una conversación en planes que puedes comparar.** Define qué debe mantenerse, qué falta por saber y cuánto cuesta cada alternativa. Si cambia una respuesta, puedes ver qué planes siguen siendo posibles, qué cambia en el presupuesto y qué conviene verificar primero.
 
-**Simula decisiones, compara presupuestos y guarda qué harías si cambia una respuesta.** Yggdrasil es una skill de Codex y un paquete de Python que funciona en local. Guarda las tablas en Parquet y ofrece un motor opcional en Rust.
+[**Probar en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Armar el viaje a San Andrés](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html) · [Ver el video narrado](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.mp4) · [Guía ilustrada](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.pdf) · [Descargas](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md)
 
-[**Probar la demo en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Crear mi caso](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html) · [Video con voz en español · 18 s](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Descargar la versión](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md) · [Contribuir](CONTRIBUTING.md)
+## ¿En qué decisiones ayuda?
 
-[![El árbol de Yggdrasil resalta la pregunta sobre disponibilidad de buceo en San Andrés.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
+| Prueba un ejemplo | Pregunta que cambia el plan |
+| --- | --- |
+| [Viaje en pareja](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html) | ¿Cuánto ahorramos si quitamos el buceo y mantenemos la vuelta a la isla? |
+| [Organización de un taller](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?ejemplo=taller) | ¿Qué presupuesto necesitamos si toca alquilar el salón y el proyector? |
+| [Compra a un proveedor](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?ejemplo=compra) | ¿Cuánto cuesta el pedido con el envío, el montaje y los accesorios? |
+| [Lanzamiento de un piloto](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?ejemplo=piloto) | ¿Qué cambia si el equipo necesita apoyo de diseño o equipos alquilados? |
 
-## ¿Y si la escuela de buceo se queda sin cupos?
+El [editor web](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html) compara hasta seis preguntas independientes y 64 presupuestos. El simulador completo permite definir dependencias, descartar combinaciones incompatibles y conservar las razones de cada decisión. También se puede adaptar a turnos de personal, programas de capacitación o rutas de reparto definiendo las opciones y los requisitos en un [caso TOML](references/consultas.md).
 
-Dos personas planean cuatro días en San Andrés. Sus vuelos ya están cubiertos y quieren comparar qué pasa si bucean juntas, por separado o si cambian de actividad. **El viaje dura cuatro días. El reloj simula lo que podrían seguir preguntando durante dos milenios.** Los precios del ejemplo son ilustrativos.
+Yggdrasil se distribuye como **skill de Codex** y paquete de Python. Los datos se guardan en Parquet con compresión Zstandard. Puedes ejecutar los cálculos con Python o usar el motor opcional de Rust.
 
-[Abre la pregunta 20](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20), cambia **Sí** por **No** y observa qué recomienda el perfil de equilibrio. En ambos escenarios la segunda escuela está descartada. Solo cambia la disponibilidad de la principal.
+## San Andrés en cuatro días
 
-| Respuesta | Planes compatibles | Actividad elegida | Total para dos, COP |
-| --- | ---: | --- | ---: |
-| [Hay cupo · U49485](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20&p=8090) | 1.404 | Bautismo juntos · P8090 | $2.965.600 |
-| [Sin cupo · U49997](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49997&h=20&p=8000) | 432 | Mañana libre · P8000 | $2.657.600 |
+Dos personas ya tienen vuelos y quieren decidir si prueban el buceo. Una de ellas quiere conservar la vuelta a la isla del domingo. En la [línea de tiempo](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html), abre el domingo, selecciona **Vuelta a la isla con entradas** y pulsa **Fijar esta elección**. Después cambia el sábado. El resto de la ruta se recalcula respetando lo que fijaste.
 
-La diferencia es **$308.000 COP** con el 10 % de margen incluido. Si hay cupo y solo bucea una persona, [el plan P8030](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=43&p=8030) cuesta $2.811.600. El hotel, las comidas, el transporte y las demás actividades se mantienen iguales.
+[![Itinerario de San Andrés con tres criterios de elección, cuatro días y el presupuesto desglosado para dos personas.](docs/itinerario.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html)
 
-[![El visor compara las recomendaciones de la rama Sí y la rama No.](docs/ramas.png)](docs/san-andres.md)
+| Sábado | Viernes, domingo y lunes | Total para dos | Ahorro frente a bucear juntos |
+| --- | --- | ---: | ---: |
+| [Bucear juntos](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=si) | Malecón, vuelta a la isla y paseo corto | $2.965.600 | — |
+| [Bucea una persona](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=uno) | Se mantienen | $2.811.600 | $154.000 |
+| [Sin cupos](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=no) | Se mantienen | $2.657.600 | $308.000 |
 
-El [ejercicio completo](docs/san-andres.md) parte de **50 preguntas escritas** y produce **68.364 consultas calculadas**. Las 17 incógnitas binarias permiten 131.072 combinaciones de respuestas. El catálogo reúne 11.664 planes distintos. Un mismo plan puede encajar en muchos escenarios y 8.192 escenarios quedan sin plan. Todos los resultados son condicionales a los datos del [caso TOML](examples/san-andres.toml).
+Los importes ilustrativos están en pesos colombianos e incluyen 10 % de margen. Los vuelos están excluidos. La segunda escuela se supone descartada. Al faltar el cupo en la principal, los planes compatibles bajan de 1.404 a 432. Cada plaza cuesta $140.000 y añade $14.000 de margen.
+
+### Tres formas de elegir
+
+Antes de fijar actividades, **Mejor precio** devuelve $2.415.600 con paseos gratuitos. **Para ustedes** recomienda bucear y recorrer la isla por $2.965.600. **Experiencia** llega a $3.724.600 al priorizar los puntos del catálogo para comidas, transporte, salidas y otros extras.
+
+En **Conversación**, añade «Cena especial» a las prioridades iniciales. El total sube a $3.119.600 porque al suplemento de $140.000 se le agrega el margen de $14.000. La recomendación usa embeddings de 768 dimensiones para comparar cada interés con las opciones de su grupo. Suma esa afinidad a los puntos de experiencia y descuenta el costo al ordenar las rutas. **Cómo se elige** explica los pesos y las coincidencias. Las valoraciones son supuestos de la demo. Puedes quitar temas, ajustar precios y fijar un tope.
+
+### De las preguntas al itinerario
+
+[![Árbol de San Andrés en 3D con el camino elegido en dorado y las alternativas abiertas.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
+
+El reloj de la conversación recorre dos milenios virtuales, mientras el viaje permanece en cuatro días. El ejemplo combina 50 preguntas escritas y 68.364 comparaciones calculadas. Las 17 incógnitas binarias originan 131.072 universos. El catálogo tiene 11.664 planes distintos, cada uno compatible con uno o más universos. En 8.192 universos falta alojamiento.
+
+[Recorrido paso a paso](docs/san-andres.md) · [Pregunta 20](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20) · [Árbol 4D](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=4d) · [Hugging Face Spaces](https://huggingface.co/spaces/N1c0l4s/yggdrasil) · [Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil)
 
 ## Instalación
 
 ### Quiero explorar sin instalar nada
 
-La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin cuentas. Para usarla sin conexión, descarga [el ZIP de la demo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-demo-0.1.0.zip), extrae todos los archivos juntos y abre `index.html`.
+La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin cuentas. Para usarla sin conexión, descarga [el ZIP de la demo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-demo-0.2.0.zip), extrae todos los archivos juntos y abre `index.html`.
 
 ### Quiero ejecutar el ejemplo con Python
 
 Usa Python 3.11 o posterior en un entorno virtual activo. El paquete instala NumPy y PyArrow. La demo funciona sin claves de API, Ollama ni compilador de Rust.
 
 ```bash
-python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil_codex-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl
 yggdrasil demo --salida resultados --abrir
 ```
 
-Se imprime la ruta de la carpeta nueva y se abre el cuaderno. También puedes usar `python -m yggdrasil_codex demo`. Si trabajas desde un clon del repositorio, instala con `python -m pip install .`.
+Se imprime la ruta de la carpeta nueva y se abre el itinerario. Los embeddings del ejemplo vienen incluidos y funcionan sin conexión. Para procesar textos nuevos consulta [la guía de la línea de tiempo](references/itinerario.md). También puedes usar `python -m yggdrasil_codex demo`. Si trabajas desde un clon del repositorio, instala con `python -m pip install .`.
 
 ### Quiero usar la skill en Codex
 
@@ -55,11 +75,11 @@ Abre una sesión de Codex en el proyecto y escribe `$yggdrasil`. Para comprobar 
 
 ### Plugin de escritorio
 
-[Descarga el plugin experimental](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-plugin-0.1.0.zip). Contiene la misma skill en formato Agent Plugin para probar en un entorno de escritorio compatible. Requiere Python 3.11 o posterior, NumPy y PyArrow. Para construir el ZIP desde el código fuente, instala las dependencias del proyecto y ejecuta `python tools/empacar_plugin.py`. El archivo local se distribuye desde GitHub y aún no figura en el directorio oficial.
+[Descarga el plugin experimental](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-plugin-0.2.0.zip). Contiene la misma skill en formato Agent Plugin para probar en un entorno de escritorio compatible. Requiere Python 3.11 o posterior, NumPy y PyArrow. Para construir el ZIP desde el código fuente, instala las dependencias del proyecto y ejecuta `python tools/empacar_plugin.py`. El archivo local se distribuye desde GitHub y aún no figura en el directorio oficial.
 
 ### Instalación personal con ZIP
 
-Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-skill-0.1.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
+Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-skill-0.2.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
 
 ```bash
 python -m pip install -r ~/.codex/skills/yggdrasil/requirements.txt
@@ -80,11 +100,12 @@ yggdrasil consultas examples/san-andres.toml --salida resultados
 yggdrasil consultas examples/san-andres.toml --respuestas examples/sin-buceo.toml --salida resultados
 ```
 
-Usa la carpeta concreta que imprime el primer comando en lugar de `RUTA`. También puedes extraer [las siete tablas de ejemplo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-parquet-0.1.0.zip) y apuntar a esa carpeta.
+Usa la carpeta concreta que imprime el primer comando en lugar de `RUTA`. También puedes extraer [las once tablas de ejemplo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-parquet-0.2.0.zip) y apuntar a esa carpeta.
 
 ```bash
 yggdrasil datos RUTA
 yggdrasil datos RUTA --universo 49485
+yggdrasil datos RUTA --tabla rutas_viaje --donde universo=49997
 yggdrasil datos RUTA --tabla recomendaciones --donde hito=20 --columnas supuesto recomendacion
 yggdrasil datos RUTA --tabla planes --donde plan=8090 --exportar plan-8090.parquet
 ```
@@ -96,6 +117,7 @@ El lector filtra por columna y guarda selecciones con compresión Zstandard. Por
 | Comando | Uso |
 | --- | --- |
 | `yggdrasil consultas` | Formula y compara alternativas de un caso TOML, con recomendaciones para ambas respuestas y evidencia posterior. |
+| `yggdrasil itinerario RUTA` | Construye la línea de tiempo de una corrida de viaje. Para textos nuevos usa Ollama con Nomic Embed Text en local. |
 | `yggdrasil datos` | Lee tablas, filtra filas y exporta selecciones nuevas en Parquet. |
 | `yggdrasil lote` | Evalúa decisiones binarias con un calendario común y puntuaciones definidas de antemano. |
 | `yggdrasil dialogo` | Genera intercambios según la historia de cada rama con Ollama, Qwen 2.5 7B y Nomic Embed Text en local. |
@@ -121,3 +143,5 @@ python tools/comparar_motores.py --repeticiones 3
 Las pruebas de Python se pueden ejecutar sin Rust. La [guía de contribución](CONTRIBUTING.md) explica cómo probar el navegador, reproducir las capturas y crear los paquetes. Si tienes otro caso de uso, [propón un ejemplo con datos ficticios](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/issues/new/choose).
 
 [Licencia MIT](LICENSE) · [Cambios](CHANGELOG.md) · [Pruebas en GitHub](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/actions/workflows/checks.yml)
+
+[Foto de San Andrés · Mr.Jhosimar, CC BY-SA 3.0](examples/CREDITOS.md)

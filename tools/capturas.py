@@ -8,11 +8,13 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import consultas
+import itinerario
 
 
 def capture():
     with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
         folder = consultas.run(ROOT / "examples" / "san-andres.toml", root=Path(temp), engine="python")
+        itinerario.demo(folder, site=True)
         docs = ROOT / "docs"
         docs.mkdir(exist_ok=True)
         browser = pw.chromium.launch()
@@ -32,9 +34,16 @@ def capture():
         for name in ("index.html", "style.css", "demo.js", "logo.svg"):
             shutil.copyfile(ROOT / "site" / name, folder / name)
         shutil.copyfile(docs / "arbol-3d.png", folder / "arbol-3d.png")
+        page.set_viewport_size({"width": 1480, "height": 946})
+        page.goto((folder / "viaje.html").as_uri())
+        page.locator("#budget .amount").wait_for()
+        assert page.locator("#budget .amount").inner_text() == "$2.965.600"
+        page.screenshot(path=docs / "itinerario.png")
         page.set_viewport_size({"width": 1200, "height": 630})
         page.goto((folder / "index.html").as_uri())
         page.locator("#tree img").evaluate("el => el.decode()")
+        # La imagen social recoge solo la cabecera y la primera sección.
+        page.add_style_tag(content="section:not(.hero),footer{display:none} .hero{min-height:540px}")
         page.screenshot(path=docs / "portada.png")
         browser.close()
 

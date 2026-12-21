@@ -800,3 +800,107 @@ titulo = "La próxima decisión"
 pregunta = "¿Qué confirmamos primero después de tantas preguntas?"
 respuesta = "Todos los planes necesitan un alojamiento. Las actividades pueden cambiar más tarde."
 recomendacion = "Confirmar primero un alojamiento viable y mantener una alternativa de actividad en tierra."
+
+# Fechas y preferencias ficticias. El reloj de las preguntas es independiente.
+[viaje]
+destino = "San Andrés"
+inicio = "2028-04-07"
+noches = 3
+consulta = "Queremos comparar planes para dos con tiempo para recorrer la isla y probar el buceo."
+corte = "Ejemplo ficticio"
+ejemplo = true
+vuelos = "Vuelos excluidos"
+autor = "Mr.Jhosimar"
+credito = "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_de_San_Andres.JPG"
+licencia = "CC BY-SA 3.0"
+url_licencia = "https://creativecommons.org/licenses/by-sa/3.0/"
+generales = ["alojamiento", "comer", "movilidad"]
+
+[[viaje.dia]]
+titulo = "Llegada"
+grupos = ["dia_1"]
+franjas = ["Después de llegar"]
+icono = "plane"
+nota = "El primer paseo depende del horario del vuelo."
+
+[[viaje.dia]]
+titulo = "En pareja"
+grupos = ["dia_2", "cena"]
+franjas = ["Día", "Noche"]
+icono = "mask"
+nota = "Verifiquen los requisitos y los horarios del operador antes de decidir."
+
+[[viaje.dia]]
+titulo = "La isla"
+grupos = ["dia_3"]
+franjas = ["Día"]
+icono = "sun"
+nota = "Comparen una salida al mar con una alternativa por tierra."
+
+[[viaje.dia]]
+titulo = "Regreso"
+grupos = ["dia_4"]
+franjas = ["Antes del vuelo"]
+icono = "return"
+nota = "Reserven tiempo para el traslado."
+
+[[viaje.interes]]
+nombre = "Bucear juntos"
+texto = "Nos interesa hacer un bautismo de buceo en pareja, ambos el mismo día."
+grupos = ["dia_2"]
+activo = true
+hitos = [14, 15, 16, 17, 18, 19, 20, 21, 22]
+
+[[viaje.interes]]
+nombre = "Pasear en tierra"
+texto = "Recorrer la isla en tren turístico y visitar lugares en tierra."
+grupos = ["dia_2", "dia_3"]
+hitos = [24, 31, 32]
+
+[[viaje.interes]]
+nombre = "Cena especial"
+texto = "Celebrar en pareja con una cena especial para dos en un restaurante."
+grupos = ["cena"]
+hitos = [33]
+
+[[viaje.interes]]
+nombre = "Descansar"
+texto = "Tiempo libre y tranquilo sin excursiones."
+grupos = ["dia_1", "dia_2", "dia_3", "dia_4"]
+hitos = [8, 9]
+
+[[viaje.interes]]
+nombre = "Mar y cayos"
+texto = "Conocer los cayos, pasar el día en el mar y salir de excursión en lancha."
+grupos = ["dia_2", "dia_3"]
+hitos = [23, 25, 26, 27, 28, 29, 30]
+
+[[viaje.interes]]
+nombre = "Más comodidad"
+texto = "Hotel con pensión completa y comidas incluidas. Transporte en taxi y más traslados."
+grupos = ["alojamiento", "comer", "movilidad"]
+hitos = [4, 5, 6, 7, 13, 39, 40, 41]
+
+[viaje.rasgos]
+dos = "Bautismo de buceo en pareja. Dos personas participan juntas en su primera inmersión con instructor."
+uno = "Una persona hace su primera inmersión con instructor. La otra se queda en tierra."
+otra = "Una persona hace su primera inmersión con instructor. La otra se queda en tierra."
+dos_alt = "Bautismo de buceo de dos personas en una escuela diferente."
+dos_foto = "Primera inmersión en pareja con una segunda escuela, fotos y video de ambos."
+libre_s = "Mañana libre y descanso en tierra, sin excursiones ni horarios."
+libre_d = "Descansar, tiempo libre sin excursiones ni horarios."
+tren_s = "Vuelta a la isla por tierra en tren turístico con paradas y entradas."
+tren_d = "Vuelta a la isla por tierra en tren turístico sin entradas."
+tren_plus = "Recorrer la isla por tierra en tren turístico con paradas, visitar lugares y pagar las entradas."
+cayos_s = "Excursión a los cayos en lancha por mar."
+cayos_d = "Excursión a los cayos en lancha por mar."
+
+[viaje.etiquetas]
+dos = "Bautismo de buceo juntos"
+tren_plus = "Vuelta a la isla con entradas"
+habitual = "Cena habitual"
+libre_s = "Mañana libre"
+
+[viaje.alertas]
+buceo = "Antes de decidir, comprueben los cupos, la aptitud de cada persona y el intervalo antes del vuelo con el operador."
+alterno = "La segunda escuela es una hipótesis. Comprueben los requisitos y los horarios antes de tomar una decisión."

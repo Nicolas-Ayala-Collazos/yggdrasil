@@ -8,7 +8,8 @@ import pyarrow as pa
 import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
-TABLES = ("universos", "planes", "preguntas", "recomendaciones", "hitos", "evolucion", "grafo", "herencia")
+TABLES = ("universos", "planes", "preguntas", "recomendaciones", "hitos", "evolucion", "grafo", "herencia",
+          "embeddings", "afinidades", "puntuacion_viaje", "rutas_viaje")
 PROFILES = ("ahorro", "equilibrio", "comodidad")
 
 
@@ -82,6 +83,16 @@ def overview(folder, number):
             if not plan:
                 raise ValueError(f"Faltan datos para P{pid}.")
             result.append(f"{profile} · P{pid} · {plan[0]['total']}")
+    if (Path(folder) / "rutas_viaje.parquet").is_file():
+        rows = query(folder, "rutas_viaje", [f"universo={number}"], limit=1).to_pylist()
+        if rows:
+            for label in ("precio", "afinidad", "experiencia"):
+                pid = rows[0][label]
+                if pid:
+                    found = query(folder, "planes", [f"plan={pid}"], ["total"], 1).to_pylist()
+                    if not found:
+                        raise ValueError(f"Faltan datos para P{pid}.")
+                    result.append(f"viaje/{label} · P{pid} · {found[0]['total']}")
     return result
 
 

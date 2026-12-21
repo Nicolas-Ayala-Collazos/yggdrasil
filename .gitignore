@@ -8,6 +8,7 @@ venv/
 *.pem
 *.key
 *.parquet
+!examples/san-andres-embeddings.parquet
 *.npy
 *.npz
 *.pdf
@@ -34,6 +35,9 @@ dist/
 .site/
 consultas.html
 !assets/consultas.html
+viaje.html
+!assets/viaje.html
+itinerario.toml
 respuestas.toml
 .coverage
 native/target/

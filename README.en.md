@@ -1,36 +1,47 @@
 # Yggdrasil
 
-[Install via Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil) · [Hugging Face Spaces](https://huggingface.co/spaces/N1c0l4s/yggdrasil)
+**Turn a conversation about an uncertain decision into plans you can compare.** Specify what stays fixed and what you still need to check. Yggdrasil shows which options survive each change, how much they cost and what to verify next.
 
-**Explore what changes when an assumption fails.** Yggdrasil is a local Python package and a Codex skill for comparing plans under uncertainty. It saves decisions, recommendations and scenarios as Zstandard-compressed Parquet tables. An optional Rust executable speeds up scenario evaluation.
+[**Try the demo**](https://nicolas-ayala-collazos.github.io/yggdrasil/?lang=en) · [Build the itinerary in Spanish](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html) · [Narrated walkthrough](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.mp4) · [Visual guide](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.pdf) · [Latest release](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [Español](README.md)
 
-[**Try the demo**](https://nicolas-ayala-collazos.github.io/yggdrasil/?lang=en) · [Create a case](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?lang=en) · [18-second video in Spanish](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/Yggdrasil-San-Andres-voz.mp4) · [Latest release](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [Español](README.md)
+## Where to use it
 
-[![A gold path highlights an unanswered question in the San Andrés scenario tree.](docs/san-andres.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=3d)
+- [Events](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?lang=en&ejemplo=taller) · What does the workshop cost if you have to rent a room and projector?
+- [Purchasing](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?lang=en&ejemplo=compra) · Compare delivery, assembly and accessory costs.
+- [Product launches](https://nicolas-ayala-collazos.github.io/yggdrasil/caso.html?lang=en&ejemplo=piloto) · Estimate the effect of outside design work or equipment rental.
 
-## Four days away, two thousand years of questions
+These editable examples use a bilingual calculator with up to six independent questions and 64 budgets. The full simulator supports dependencies, incompatible choices, conditional recommendations and Parquet exports. It runs locally as a Python package and a Codex skill, with an optional Rust engine.
 
-Two adults are planning four days in San Andrés. What happens if the diving class is full? The trip stays fixed while the virtual clock orders follow-up questions. [Question 20](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20) lets you change just one condition.
+## A four-day trip to San Andrés
 
-| Diving class | Compatible plans | Balanced recommendation | Total for two |
-| --- | ---: | --- | ---: |
-| Available | 1,404 | P8090 · Dive together | COP 2,965,600 |
-| Full | 432 | P8000 · Free morning | COP 2,657,600 |
+Two people want to try scuba diving. They also want to keep their Sunday island tour. Open the [Spanish itinerary](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html), click the Sunday activity, choose **Fijar esta elección** and try a different Saturday. Your pinned decisions stay in place.
 
-Each place adds COP 154,000 including a 10% contingency. Flights are excluded. All prices are illustrative and the second diving school is unavailable in both scenarios. The interface and teaching case are in Spanish.
+[![Day-by-day itinerary and cost breakdown for two people in San Andrés](docs/itinerario.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html)
 
-The [fixture](examples/san-andres.toml) contains 50 authored questions, 17 binary unknowns and eight groups of options. It produces 68,364 calculated follow-ups, 131,072 possible worlds and 11,664 distinct plans. A plan may fit multiple worlds. In 8,192 worlds none of the four accommodations is available.
+| Change Saturday only | Total for two | Savings |
+| --- | ---: | ---: |
+| [Both dive](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=si) | COP 2,965,600 | — |
+| [One dives](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=uno) | COP 2,811,600 | COP 154,000 |
+| [Class is full](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ejemplo=no) | COP 2,657,600 | COP 308,000 |
+
+All prices are illustrative. Totals include a 10% contingency and exclude flights. Both scenarios assume the second school is unavailable. Switching [question 20](https://nicolas-ayala-collazos.github.io/yggdrasil/consultas.html#u=49485&h=20) from yes to no reduces compatible plans from 1,404 to 432.
+
+Before pinning Sunday, the lowest-cost route is COP 2,415,600. The personalized route is COP 2,965,600. Maximizing the example's experience score gives COP 3,724,600. Choose a topic under **Conversación** and use **Cómo se elige** to inspect how 768-dimensional embeddings, experience points and prices affect the recommendation.
+
+Two thousand virtual years order 50 written questions and 68,364 computed comparisons. The trip stays four days long. The [fixture](examples/san-andres.toml) has 17 binary unknowns, 131,072 possible worlds and 11,664 distinct plans. A single plan may fit many worlds. There is no usable accommodation in 8,192 of them.
+
+[4D tree](https://nicolas-ayala-collazos.github.io/yggdrasil/arbol.html#u=49485&h=20&vista=arbol&modo=4d) · [Hugging Face](https://huggingface.co/spaces/N1c0l4s/yggdrasil) · [Install via Skills.sh](https://skills.sh/nicolas-ayala-collazos/yggdrasil/yggdrasil)
 
 ## Run locally
 
-Use Python 3.11 or newer in an active virtual environment. The wheel brings in NumPy and PyArrow. The demo works offline after installation.
+Use Python 3.11 or newer in an active virtual environment. The wheel brings in NumPy and PyArrow. The demo includes precomputed embeddings and works offline after installation. For custom trip texts, use `yggdrasil itinerario RUN` with a local Ollama server and Nomic Embed Text.
 
 ```bash
-python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil_codex-0.1.0-py3-none-any.whl
+python -m pip install https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl
 yggdrasil demo --salida results --abrir
 ```
 
-From a clone, use `python -m pip install .`. Replace `RUN` with the directory printed by the demo, or unpack the [sample Parquet files](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-parquet-0.1.0.zip).
+From a clone, use `python -m pip install .`. Replace `RUN` with the directory printed by the demo, or unpack the [sample Parquet files](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-parquet-0.2.0.zip).
 
 ```bash
 yggdrasil datos RUN --universo 49485
@@ -45,9 +56,9 @@ npx skills add Nicolas-Ayala-Collazos/yggdrasil --skill yggdrasil -a codex --cop
 python -m pip install -r .agents/skills/yggdrasil/requirements.txt
 ```
 
-[Download the experimental desktop plugin](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-plugin-0.1.0.zip) for local testing in clients that support Agent Plugins. It requires Python 3.11+, NumPy and PyArrow. To reproduce the archive, install the project dependencies and run `python tools/empacar_plugin.py`. This is a GitHub release asset. It has not been approved for the official directory.
+[Download the experimental desktop plugin](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-plugin-0.2.0.zip) for local testing in clients that support Agent Plugins. It requires Python 3.11+, NumPy and PyArrow. To reproduce the archive, install the project dependencies and run `python tools/empacar_plugin.py`. This is a GitHub release asset. It has not been approved for the official directory.
 
-For a personal installation, extract the [skill ZIP](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.1.0/yggdrasil-skill-0.1.0.zip) into `~/.codex/skills/`. Install the included `requirements.txt` in the Python environment used by Codex. Start a new session and invoke `$yggdrasil`. You can also run a case directly with `yggdrasil consultas examples/san-andres.toml`.
+For a personal installation, extract the [skill ZIP](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-skill-0.2.0.zip) into `~/.codex/skills/`. Install the included `requirements.txt` in the Python environment used by Codex. Start a new session and invoke `$yggdrasil`. You can also run a case directly with `yggdrasil consultas examples/san-andres.toml`.
 
 ## Optional Rust backend
 
@@ -57,6 +68,8 @@ python scripts/consultas.py examples/san-andres.toml --motor rust
 python tools/comparar_motores.py --repeticiones 3
 ```
 
-For an installed wheel, set `YGGDRASIL_RUST` to the absolute path of the trusted native executable. With no setting, the default engine is Python. Rust receives only numeric fields over standard input. Python handles the case, the seven Parquet tables, and the HTML views. The comparison script checks every table before reporting timings.
+For an installed wheel, set `YGGDRASIL_RUST` to the absolute path of the trusted native executable. With no setting, the default engine is Python. Rust receives only numeric fields over standard input. Python handles the case, the eleven Parquet tables, and the HTML views. The comparison script checks every table before reporting timings.
 
 Keep private inputs and generated reports outside the repository. Simulated answers do not authorize actions. See [contribution guidelines](CONTRIBUTING.md), [security](SECURITY.md), [release notes](CHANGELOG.md) and the [MIT license](LICENSE).
+
+[San Andrés photograph · Mr.Jhosimar, CC BY-SA 3.0](examples/CREDITOS.md)

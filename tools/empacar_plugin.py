@@ -4,7 +4,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from distribuir import ROOT, SKILL, VERSION
+if __package__:
+    from .distribuir import ROOT, SKILL, VERSION
+else:
+    from distribuir import ROOT, SKILL, VERSION
 
 REPO = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil"
 SITE = "https://nicolas-ayala-collazos.github.io/yggdrasil/"
@@ -15,8 +18,9 @@ LISTING = {
     "shortDescription": "Compara planes y presupuestos",
     "longDescription": (
         "Explora decisiones con datos pendientes. Mantén fijos los límites de tu caso, "
-        "compara qué cambia con cada respuesta y guarda un árbol interactivo y tablas "
-        "Parquet en tu equipo. Incluye un ejemplo de viaje de cuatro días a San Andrés. "
+        "compara los efectos de cada respuesta y guarda el árbol interactivo y las tablas "
+        "Parquet en tu equipo. Arma cuatro días en San Andrés, fija actividades y compara "
+        "precio, experiencia y afinidad con tus prioridades mediante embeddings locales. "
         "Los precios de la demo son ilustrativos. Verifica los importes y la disponibilidad "
         "con cada proveedor. Requiere Python 3.11 o posterior, NumPy y PyArrow. "
         "El motor de Rust y el diálogo local con Ollama son opcionales."
@@ -27,7 +31,7 @@ LISTING = {
     "websiteURL": SITE,
     "supportURL": REPO + "/issues",
     "defaultPrompt": [
-        "Compara el presupuesto para dos en San Andrés con y sin cupos para bucear.",
+        "Arma la línea de tiempo de San Andrés. Fija el paseo del domingo y compara el sábado con y sin buceo.",
         "Simula diez años de preguntas sobre un taller de dos horas con un salón pendiente de confirmar.",
     ],
     "brandColor": "#145b5c",

@@ -104,7 +104,7 @@ function startCase() {
     document.querySelectorAll("[data-en]").forEach(n => n.textContent = n.dataset.en);
     byId("lang").textContent = "Español";
     byId("lang").lang = "es";
-    byId("home").href = byId("back").href = "./?lang=en";
+    byId("home").href = byId("back").href = "index.html?lang=en";
   }
   byId("lang").onclick = () => {
     const url = new URL(location.href);
@@ -112,10 +112,27 @@ function startCase() {
     if (!changed || confirm(tr("Cambiar de idioma reinicia el ejemplo. ¿Continuar?", "Changing language resets this example. Continue?"))) location.href = url.href;
   };
   let changed = false;
-  byId("title").value = tr("Taller de dos horas", "Two-hour workshop");
-  byId("base").value = 180000;
-  add(tr("¿Nos prestan el salón?", "Can we use the room for free?"), 0, 120000);
-  add(tr("¿Hay que alquilar proyector?", "Do we need to rent a projector?"), 60000, 0);
+  const example = new URLSearchParams(location.search).get("ejemplo");
+  const cases = new Map([
+    ["taller", [tr("Taller de dos horas", "Two-hour workshop"), 180000, [
+      [tr("¿Nos prestan el salón?", "Can we use the room for free?"), 0, 120000],
+      [tr("¿Hay que alquilar proyector?", "Do we need to rent a projector?"), 60000, 0]
+    ]]],
+    ["compra", [tr("Compra de mobiliario", "Office furniture order"), 850000, [
+      [tr("¿El precio incluye el envío?", "Is shipping included?"), 0, 90000],
+      [tr("¿Necesitamos contratar el montaje?", "Do we need to pay for assembly?"), 125000, 0],
+      [tr("¿Hay que comprar accesorios?", "Are additional parts required?"), 40000, 0]
+    ]]],
+    ["piloto", [tr("Lanzamiento de un piloto", "Pilot launch"), 1200000, [
+      [tr("¿El equipo puede encargarse del diseño?", "Can the team handle design in-house?"), 0, 450000],
+      [tr("¿Hay que alquilar equipos?", "Do we need to rent equipment?"), 300000, 0],
+      [tr("¿Tenemos créditos de alojamiento web?", "Do we have web hosting credits?"), 0, 180000]
+    ]]]
+  ]);
+  const [title, base, questions] = cases.get(example) || cases.get("taller");
+  byId("title").value = title;
+  byId("base").value = base;
+  for (const q of questions) add(...q);
   form.addEventListener("input", () => { changed = true; update(); });
   box.addEventListener("click", e => { if (e.target.classList.contains("remove")) changed = true; });
   byId("plus").onclick = () => { changed = true; const g = add(); update(); g?.querySelector("input").focus(); };

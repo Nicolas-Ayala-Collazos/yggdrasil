@@ -6,6 +6,8 @@ if (english) {
   document.title = "Yggdrasil · Decision simulator";
   document.querySelectorAll("[data-en]").forEach(el => { el.textContent = el.dataset.en; });
   $("builder").href = "caso.html?lang=en";
+  document.querySelectorAll(".usegrid a[href^='caso.html']").forEach(a=>a.href += "&lang=en");
+  document.querySelector(".itinerary").setAttribute("aria-label", "Itinerary");
   $("lang").textContent = "Español";
   $("lang").lang = "es";
   $("guide").href = "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/blob/main/README.en.md";
@@ -33,7 +35,9 @@ function show(key) {
   $("plan").textContent = labels[key] + " · P" + plan;
   $("value").textContent = "$" + format(total);
   $("count").textContent = format(count) + (english ? " compatible plans" : " planes compatibles") + " · U" + world;
-  $("detail").href = "consultas.html#u=" + world + "&h=20&p=" + plan;
+  $("detail").href = "viaje.html#ejemplo=" + (key === "yes" ? "si" : "no");
+  $("saturday").textContent = labels[key];
+  $("saturday").parentNode.dataset.choice = key;
   $("tree").href = $("map").href = "arbol.html#u=" + world + "&h=20&vista=arbol&modo=3d";
 }
 for (const b of document.querySelectorAll("[data-key]")) b.onclick = () => show(b.dataset.key);

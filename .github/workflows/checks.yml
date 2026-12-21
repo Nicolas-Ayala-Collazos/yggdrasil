@@ -53,4 +53,6 @@ jobs:
           cd "$RUNNER_TEMP"
           yggdrasil demo --motor python --salida demo
           yggdrasil datos demo/* --universo 49485
+          yggdrasil datos demo/* --tabla rutas_viaje --donde universo=49997
+          test -s demo/*/viaje.html
           python -m pip check

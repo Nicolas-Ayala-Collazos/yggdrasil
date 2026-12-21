@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "yggdrasil-codex"
-version = "0.1.0"
-description = "Offline scenario explorer and Codex skill for comparing plans under uncertainty"
+version = "0.2.0"
+description = "Explore decisions, compare costs and build a day-by-day itinerary from scenarios and conversation embeddings"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -43,4 +43,5 @@ include-package-data = false
 yggdrasil_codex = [
     "SKILL.md", "agents/openai.yaml", "assets/*.js", "assets/*.css", "assets/*.html",
     "references/*.md", "references/asistente.toml", "examples/san-andres.toml", "examples/sin-buceo.toml",
+    "examples/san-andres-embeddings.parquet", "examples/san-andres.jpg", "examples/CREDITOS.md",
 ]
