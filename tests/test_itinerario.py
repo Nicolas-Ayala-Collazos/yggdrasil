@@ -20,9 +20,12 @@ class Itinerario(unittest.TestCase):
     def test_demo_offline(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(engine, "urlopen") as api:
             folder = consultas.run(ROOT / "examples" / "san-andres.toml", root=Path(tmp), engine="python")
+            with (folder / "estado.toml").open("a", encoding="utf8") as stream:
+                stream.write("\n[notas_privadas]\nfecha = 2026-12-21\n")
             page = engine.demo(folder)
+            self.assertNotIn("notas_privadas", page.read_text(encoding="utf8"))
             api.assert_not_called()
-            self.assertEqual(len(list(datos.inventory(folder))), 11)
+            self.assertEqual(len(list(datos.inventory(folder))), 15)
             payload = page.read_text(encoding="utf8").split('id="data">', 1)[1].split('</script>', 1)[0]
             result = json.loads(payload)
             self.assertEqual(result["dim"], 768)
@@ -39,6 +42,38 @@ class Itinerario(unittest.TestCase):
                 np.testing.assert_array_equal(ids == 0, routes["planes"].to_numpy() == 0)
             self.assertEqual(engine.read(folder / "itinerario.toml")["referencia"], {
                 "precio": 7994, "afinidad": 8090, "experiencia": 10266, "universo": 49485})
+
+    def test_fichas_y_turnos(self):
+        case = engine.read(ROOT / "examples" / "san-andres.toml")
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            engine.guide_tables(folder, case)
+            for table, size in (("lugares", 16), ("platos", 20), ("turnos_comida", 9),
+                                ("reglas_comida", len(case["viaje"]["guia"]["regla"]))):
+                data = pq.read_metadata(folder / (table + ".parquet"))
+                self.assertEqual(data.num_rows, size)
+                self.assertEqual(data.row_group(0).column(0).compression, "ZSTD")
+
+    def test_guia_opcional(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            engine.guide_tables(Path(tmp), {"viaje": {}})
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+    def test_fichas_invalidas(self):
+        for table, key, value in (("lugar", "url", "http://example.org"),
+                                  ("lugar", "carta", "https://example.org/no-registrado"),
+                                  ("plato", "lugar", "sin_origen"),
+                                  ("plato", "importe", -1), ("plato", "importe", 1.2),
+                                  ("plato", "importe", True), ("turno", "dia", 5),
+                                  ("turno", "opciones", ["ausente"]),
+                                  ("regla", "turnos", ["sin_turno"]),
+                                  ("regla", "modo", "desconocido")):
+            with self.subTest(table=table, key=key, value=value), tempfile.TemporaryDirectory() as tmp:
+                case = engine.read(ROOT / "examples" / "san-andres.toml")
+                case["viaje"]["guia"][table][0][key] = value
+                with self.assertRaises(ValueError):
+                    engine.guide_tables(Path(tmp), case)
+                self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_texto_desconocido_offline(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(engine, "urlopen") as api:

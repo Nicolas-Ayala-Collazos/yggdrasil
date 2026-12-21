@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 from pathlib import Path
 import shutil
@@ -22,7 +23,8 @@ EXAMPLE = ROOT / "examples" / "san-andres.toml"
 SITE = ("index.html", "style.css", "demo.js", "logo.svg", "caso.html", "caso.css", "caso.js")
 HTML = ("arbol.html", "consultas.html", "reporte.html", "viaje.html")
 TABLES = ("universos", "planes", "preguntas", "recomendaciones", "grafo", "evolucion", "hitos",
-          "embeddings", "afinidades", "puntuacion_viaje", "rutas_viaje")
+          "embeddings", "afinidades", "puntuacion_viaje", "rutas_viaje",
+          "lugares", "platos", "turnos_comida", "reglas_comida")
 SKILL = ("SKILL.md", "LICENSE", "requirements.txt", "Abrir Yggdrasil.cmd", "agents/openai.yaml",
          "assets/*.html", "assets/*.css", "assets/*.js", "scripts/*.py", "references/*.md",
          "references/asistente.toml", "examples/san-andres.toml", "examples/sin-buceo.toml",
@@ -94,11 +96,14 @@ def build(out, site, windows=False, media=None):
                     shutil.copyfile(src, out / name)
                 packages.append(out / name)
             video, _, subtitles = clips
+            # Un navegador local puede bloquear pistas externas de file://.
+            # La copia incrustada funciona también si se desconecta la red.
+            encoded = base64.b64encode((site / subtitles).read_bytes()).decode("ascii")
             index = site / "index.html"
             content = index.read_text("utf8")
             content = content.replace(f"https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v{VERSION}/", "")
             player = (f'<video controls playsinline preload="metadata" aria-label="Yggdrasil · San Andrés" src="{video}">'
-                      f'<track kind="captions" srclang="es" label="Español" src="{subtitles}"></video>')
+                      f'<track kind="captions" srclang="es" label="Español" src="data:text/vtt;base64,{encoded}"></video>')
             index.write_text(content.replace("<!-- recorrido -->", player), encoding="utf8", newline="\n")
         (site / ".nojekyll").touch()
         demo = out / f"yggdrasil-demo-{VERSION}.zip"

@@ -45,9 +45,10 @@ python -m pip install build
 python -m build
 python tools/distribuir.py
 python tests/verificar_itinerario.py .site
+python tests/verificar_guia.py .site/viaje.html
 ```
 
-La distribución requiere `.site/` vacío o una ruta nueva mediante `--sitio RUTA`. Genera una demo estática en esa carpeta y añade los ZIP de la demo, la skill, el plugin, las tablas y `SHA256SUMS` a `dist/`. En Windows x64 añade `--windows` si has compilado el ejecutable en modo release. Para incluir la narración y el carrusel sin conexión, descarga los tres archivos multimedia de la versión correspondiente en una carpeta y añade `--media CARPETA`. Debe contener `Yggdrasil-0.2.0.mp4`, `Yggdrasil-0.2.0.vtt` y `Yggdrasil-0.2.0.pdf`. Sin esa opción quedan enlaces a la versión en GitHub. El script solo prepara archivos locales.
+La distribución requiere `.site/` vacío o una ruta nueva mediante `--sitio RUTA`. Genera una demo estática en esa carpeta y añade los ZIP de la demo, la skill, el plugin, las tablas y `SHA256SUMS` a `dist/`. En Windows x64 añade `--windows` si has compilado el ejecutable en modo release. Para incluir la narración y el carrusel sin conexión, descarga los tres archivos multimedia de la versión correspondiente en una carpeta y añade `--media CARPETA`. Debe contener `Yggdrasil-0.3.0.mp4`, `Yggdrasil-0.3.0.vtt` y `Yggdrasil-0.3.0.pdf`. Sin esa opción quedan enlaces a la versión en GitHub. El script solo prepara archivos locales.
 
 Para revisar el sitio en local puedes ejecutar `python -m http.server 8000 --bind 127.0.0.1 --directory .site` y abrir `http://127.0.0.1:8000/`. Detén el servidor con Ctrl+C. Revisa la licencia, los cambios y el contenido de cada archivo antes de distribuirlo.
 

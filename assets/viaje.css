@@ -141,3 +141,53 @@ input[type=number]{font-variant-numeric:tabular-nums}
 @media(max-width:760px){#audit .basic{align-items:start;flex-direction:column}#audit .actions{gap:16px}#message .pair{font-size:13px}}
 @media(max-width:380px){nav{gap:4px}nav>*{font-size:11px}.mode strong{font-size:12px}.mode .row{font-size:10px}.basic{flex-wrap:wrap}}
 @media print{header,.tools,#prefs,#audit,button.link,footer,.credit,.scope,dialog,.panel .btn,#message{display:none!important}.hero{background:white;min-height:0;color:black;margin:0}.place{padding:0 0 18px}.place *,#who,.panel *,.panel .mini,.panel .tag{color:black}.panel,body,html,.panel .btn{background:white}.layout{display:block}#days{display:grid;grid-template-columns:repeat(2,1fr)}.day{display:block}.card{min-height:0;padding:12px}.cardIcon,.fade,.cover{display:none}.wrap{width:96%}.general,.panel,.card,#advice{break-inside:avoid}.panel{border:1px solid #ccc;margin-top:15px}}
+/* Alojamiento, comidas y pasos concretos del itinerario. */
+#stay:not([hidden]),#dining:not([hidden]),#nextSteps:not([hidden]){border:1px solid var(--line);border-radius:15px;padding:17px 19px;margin:16px 0;background:white}
+#stay:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;background:linear-gradient(104deg,#e1f1eb,#f4faf6);border-color:#b9d9cd}
+#stay h3,#dining h3,#nextSteps h3{font-size:22px;line-height:1.1;margin:5px 0}
+#stay .time,#dining .time{color:#236c62}
+.staySide{display:grid;align-content:center;justify-items:end}
+.stayInfo p,.refNote,#nextSteps p,#dining p{margin:5px 0}
+.guideHead,.priceLine{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.guideLinks{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:13px}
+.guideLinks a,.guideLinks button{font-weight:650;font-size:13px;color:var(--sea);padding:5px 0;overflow-wrap:anywhere}
+.guideLinks a:hover,.guideLinks button:hover,.guideAct button:hover{text-decoration:underline}
+#stay .guideLinks{grid-column:1/-1;border-top:1px solid #beddd0;padding-top:4px}
+#nextSteps{font-size:14px}
+.guideNotice{padding-top:11px;margin-top:12px;border-top:1px solid var(--line);line-height:1.47}
+.guideNotice .link{font-size:13px}
+.moreChecks{border:0;border-radius:0;margin:14px 0;padding:0}
+.moreChecks summary{color:var(--sea);font-size:13px}
+.guideAct{border-top:1px solid #e5eeea;display:grid;gap:4px;padding:11px 0 13px;font-size:13px;line-height:1.34;min-width:0;overflow-wrap:anywhere}
+.guideAct .link{font-size:13px}
+.foodList{padding-top:9px;border-top:1px solid var(--line);margin:4px 0 9px}
+.foodRow{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;padding:8px 0 9px;text-align:left;row-gap:3px;column-gap:5px;font-size:13px;line-height:1.3;border-bottom:1px solid #edf0ec}
+.foodRow:hover b{color:var(--sea);text-decoration:underline}
+.foodRow b,.foodRow .mini,.foodRow .warn{grid-column:1/-1;overflow-wrap:anywhere}
+.foodRow b{font-weight:620}
+.foodRow .foodTag{color:var(--muted);font-size:12px;grid-column:1}
+.foodRow .foodPrice{font-size:12px;font-weight:600;color:var(--sea);grid-area:1/2;white-space:nowrap}
+.foodMeter{height:7px;background:#e1eae6;border-radius:5px;overflow:hidden;margin:12px 0}
+.foodMeter div{background:var(--sea);height:100%;border-radius:5px}
+.refNote{font-size:13px;color:#70501c;background:var(--sand);padding:10px 12px;border-radius:9px;line-height:1.46}
+.queryDraft{margin:15px 0;background:#fafbf8;padding:12px}
+.queryDraft textarea{font:14px/1.45 'Segoe UI',sans-serif;color:var(--ink);background:white;border:1px solid #a3c8be;border-radius:9px;width:100%;resize:vertical;min-height:124px;padding:11px;margin:10px 0 3px}
+.markTask{display:flex!important;align-items:center;gap:10px;margin:2px 0;font-size:16px;cursor:pointer}
+.markTask input{width:20px;height:20px;margin:0;accent-color:var(--sea)}
+.priceLine{align-items:flex-end;margin:12px 0}
+.priceLine label{flex:1;min-width:min(225px,100%);margin:0}
+.priceLine .ghost{min-height:42px}
+#sheet .basic{text-align:left;gap:14px}
+#sheet .basic b{display:block;margin:3px 0}
+#sheet .basic .mini{font-size:13px}
+#sheet .box .pair{flex-wrap:wrap}
+.guideAct+.foodList{margin-top:0}
+.providerName{display:block;margin-top:9px}
+@media(max-width:1120px) and (min-width:761px){#days:has(.foodList){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:690px){#stay:not([hidden]){grid-template-columns:1fr;gap:7px}#stay:not([hidden]),#nextSteps:not([hidden]),#dining:not([hidden]){padding:14px}.staySide{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.staySide strong{font-size:14px}.guideLinks{gap:4px 13px}#stay h3{font-size:21px}.foodRow{padding:10px 0}.foodRow b{font-size:14px}.guideAct .link{font-size:14px}}
+@media print{.guideLinks,.guideAct button.link{display:flex!important}.guideLinks button,#nextSteps button,#dining button{display:none!important}.day,#stay{break-inside:avoid}.foodRow{display:grid!important}}
+
+.stayFallback{grid-column:1/-1;background:transparent;border:0;border-top:1px solid #beddd0;border-radius:0;font-size:13px;margin:0;padding:8px 0 0}
+.stayFallback summary{font-size:13px;font-weight:600;color:var(--sea)}
+#nextSteps{scroll-margin-top:100px}
+.dinnerBackup{margin:14px 0 8px;padding:14px 15px;border-left:3px solid #11786f;border-radius:3px 10px 10px 3px;background:#fffefa;color:#163e43}.dinnerBackup p{font-size:.9rem;line-height:1.55;margin:5px 0 10px}.dinnerBackup .ghost{margin:0}

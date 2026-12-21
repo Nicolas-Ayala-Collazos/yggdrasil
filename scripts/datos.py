@@ -9,7 +9,8 @@ import pyarrow.dataset as ds
 import pyarrow.parquet as pq
 
 TABLES = ("universos", "planes", "preguntas", "recomendaciones", "hitos", "evolucion", "grafo", "herencia",
-          "embeddings", "afinidades", "puntuacion_viaje", "rutas_viaje")
+          "embeddings", "afinidades", "puntuacion_viaje", "rutas_viaje",
+          "lugares", "platos", "turnos_comida", "reglas_comida")
 PROFILES = ("ahorro", "equilibrio", "comodidad")
 
 

@@ -2,7 +2,7 @@
 
 **Yggdrasil convierte las preguntas de una conversación en planes que puedes comparar.** Define qué debe mantenerse, qué falta por saber y cuánto cuesta cada alternativa. Si cambia una respuesta, puedes ver qué planes siguen siendo posibles, qué cambia en el presupuesto y qué conviene verificar primero.
 
-[**Probar en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Armar el viaje a San Andrés](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html) · [Ver el video narrado](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.mp4) · [Guía ilustrada](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/Yggdrasil-0.2.0.pdf) · [Descargas](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md)
+[**Probar en el navegador**](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Armar el viaje a San Andrés](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html) · [Ver el video narrado](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/Yggdrasil-0.3.0.mp4) · [Guía ilustrada](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/Yggdrasil-0.3.0.pdf) · [Descargas](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/latest) · [English](README.en.md)
 
 ## ¿En qué decisiones ayuda?
 
@@ -31,6 +31,16 @@ Dos personas ya tienen vuelos y quieren decidir si prueban el buceo. Una de ella
 
 Los importes ilustrativos están en pesos colombianos e incluyen 10 % de margen. Los vuelos están excluidos. La segunda escuela se supone descartada. Al faltar el cupo en la principal, los planes compatibles bajan de 1.404 a 432. Cada plaza cuesta $140.000 y añade $14.000 de margen.
 
+### ¿Dónde dormir y dónde cenar?
+
+El [Hostal San Andrés Divers](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=hotel) aparece con nombre, zona, condiciones y la fuente de los $936.000 por tres noches. El primer turno de buceo empieza a las 8, justo cuando termina el desayuno. En [Antes de reservar](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=pendientes) tienes la pregunta para coordinar ambos horarios. Puedes copiarla y enviarla cuando quieras.
+
+[![Días del viaje con los operadores, los restaurantes y los importes para dos.](docs/restaurantes.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=comidas)
+
+Abre [las nueve comidas](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=comidas) o [la cena del sábado](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=cena). En La Regatta, dos arroces suman $145.000. Si no hay mesa, las dos pastas de La Barcarola cuestan $98.000. El saldo de la partida de comidas pasa de $5.100 a $52.100. El total del viaje se mantiene porque ambas cenas caben en los $600.000 previstos.
+
+Los cuatro alojamientos y los seis restaurantes son reales. Las fechas y los cupos son de ejemplo. Los precios son referencias sujetas a cambios. La [guía con las cartas y las condiciones](docs/san-andres.md#lugares) explica qué revisar. Los embeddings ayudan a ordenar las rutas. Reglas explícitas adaptan las comidas a los horarios, las excursiones y las preferencias que fijes.
+
 ### Tres formas de elegir
 
 Antes de fijar actividades, **Mejor precio** devuelve $2.415.600 con paseos gratuitos. **Para ustedes** recomienda bucear y recorrer la isla por $2.965.600. **Experiencia** llega a $3.724.600 al priorizar los puntos del catálogo para comidas, transporte, salidas y otros extras.
@@ -49,14 +59,14 @@ El reloj de la conversación recorre dos milenios virtuales, mientras el viaje p
 
 ### Quiero explorar sin instalar nada
 
-La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin cuentas. Para usarla sin conexión, descarga [el ZIP de la demo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-demo-0.2.0.zip), extrae todos los archivos juntos y abre `index.html`.
+La [demo web](https://nicolas-ayala-collazos.github.io/yggdrasil/) funciona sin cuentas. Para usarla sin conexión, descarga [el ZIP de la demo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil-demo-0.3.0.zip), extrae todos los archivos juntos y abre `index.html`.
 
 ### Quiero ejecutar el ejemplo con Python
 
 Usa Python 3.11 o posterior en un entorno virtual activo. El paquete instala NumPy y PyArrow. La demo funciona sin claves de API, Ollama ni compilador de Rust.
 
 ```bash
-python -m pip install "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil_codex-0.2.0-py3-none-any.whl#sha256=e02159b6a661c26182635eff74cc91cb47ae58879026bfbc51b656aa42c8fbf0"
+python -m pip install "https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil_codex-0.3.0-py3-none-any.whl#sha256=903b652a23fba00863b3fa641bb73dd64d1ed9fc6b986446741737d21b9a8eaf"
 yggdrasil demo --salida resultados --abrir
 ```
 
@@ -77,11 +87,11 @@ Abre una sesión de Codex en el proyecto y escribe `$yggdrasil`. Para comprobar 
 
 ### Plugin de escritorio
 
-[Descarga el plugin experimental](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-plugin-0.2.0.zip). Contiene la misma skill en formato Agent Plugin para probar en un entorno de escritorio compatible. Requiere Python 3.11 o posterior, NumPy y PyArrow. Para construir el ZIP desde el código fuente, instala las dependencias del proyecto y ejecuta `python tools/empacar_plugin.py`. El archivo local se distribuye desde GitHub y aún no figura en el directorio oficial.
+[Descarga el plugin experimental](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil-plugin-0.3.0.zip). Contiene la misma skill en formato Agent Plugin para probar en un entorno de escritorio compatible. Requiere Python 3.11 o posterior, NumPy y PyArrow. Para construir el ZIP desde el código fuente, instala las dependencias del proyecto y ejecuta `python tools/empacar_plugin.py`. El archivo local se distribuye desde GitHub y aún no figura en el directorio oficial.
 
 ### Instalación personal con ZIP
 
-Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-skill-0.2.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
+Descarga [la skill](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil-skill-0.3.0.zip) y extrae la carpeta `yggdrasil` en `~/.codex/skills/`. Conserva tu copia anterior si ya tenías la skill instalada. Instala sus dependencias con el Python que usará Codex.
 
 ```bash
 python -m pip install -r ~/.codex/skills/yggdrasil/requirements.txt
@@ -102,7 +112,7 @@ yggdrasil consultas examples/san-andres.toml --salida resultados
 yggdrasil consultas examples/san-andres.toml --respuestas examples/sin-buceo.toml --salida resultados
 ```
 
-Usa la carpeta concreta que imprime el primer comando en lugar de `RUTA`. También puedes extraer [las once tablas de ejemplo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-parquet-0.2.0.zip) y apuntar a esa carpeta.
+Usa la carpeta concreta que imprime el primer comando en lugar de `RUTA`. También puedes extraer [las quince tablas de ejemplo](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil-parquet-0.3.0.zip) y apuntar a esa carpeta.
 
 ```bash
 yggdrasil datos RUTA

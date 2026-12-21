@@ -14,6 +14,8 @@ const cap=x=>x[0].toUpperCase()+x.slice(1);
 const labels=['Mejor precio','Para ustedes','Experiencia'], pool=p.map(([a,m,e],i)=>({a,m,e,id:i+1}));
 const tagList=v.interes.map(x=>x.nombre);
 const initial=()=>({mode:1,gate:keys.map(k=>s.descartar.includes(k)?'0':'x'),locks:{},tags:v.interes.filter(t=>t.activo).map(t=>t.nombre),limit:0,amounts:{},margin:c.margen??0});
+/* guia */
+const guide=v.guia?createTravelGuide(v.guia):null;
 const memory='Ygg:viaje:'+s.corrida, clone=x=>JSON.parse(JSON.stringify(x));
 let state=initial(), saved=[], prev=null, historyOK=true, top=[], plan, routes=[],openCount=0,coverage=0;
 let feasible=0, universe=0,weights=[];
@@ -43,7 +45,7 @@ function fromURL(){
  if(fixed&&fixed.m>=0)state.locks=Object.fromEntries(fixed.a.map((idx,g)=>[g,idx]));
 }
 try{
- const old=JSON.parse(localStorage.getItem(memory)||'null');
+ const old=JSON.parse(localStorage.getItem(memory)||(v.guia?.anterior&&localStorage.getItem('Ygg:viaje:'+v.guia.anterior))||'null');
  if(old&&Array.isArray(old.saved)&&old.state?.gate?.length===keys.length){saved=old.saved;if(!["sel","u","p","ejemplo"].some(k=>url.has(k)))state=old.state}
 }catch{historyOK=false}
 fromURL();
@@ -71,6 +73,7 @@ function worldCounts(rows){
  return n;
 }
 function evaluate(){
+ guide?.reset();
  weights=opts.map(o=>Math.max(0,...state.tags.map(t=>w[t]?.[o.id]||0)));
  const fixed=common(),costs=opts.map((_,i)=>amount(i));
  const locks=Object.entries(state.locks);
@@ -79,6 +82,7 @@ function evaluate(){
  for(const r of pool){
   r.sub=fixed;r.b=0;
   for(const i of r.a){r.sub+=costs[i];r.b+=weights[i]}
+  if(guide){r.menu=guide.cost(r);r.sub+=r.menu.extra}
   r.total=total(r.sub);r.rating=(r.e+r.b)*c.unidad-100*r.total;
   if(r.m<0||(r.m&no)||(state.limit&&r.total>state.limit)||!locks.every(([g,i])=>r.a[g]===i))continue;
   routes.push(r);
@@ -108,7 +112,7 @@ modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundin
 function change(fn,note='',close=true){
  prev=clone(state);const old=plan?.total;
  const before=plan?plan.a.map(i=>[i,amount(i)]):[];
- const fees=plan?plan.total-plan.sub:0,base=common();
+ const fees=plan?plan.total-plan.sub:0,base=common(),over=plan?.menu?.extra||0;
  fn();if(close)modal.close();draw();store();
  if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  const a=$('message');a.replaceChildren();a.hidden=false;
@@ -121,6 +125,7 @@ function change(fn,note='',close=true){
    const [j,price]=before[g];
    if(i!==j||price!==amount(i))changes.push([groups[g].nombre+' · '+title(i),amount(i)-price]);
   });
+  if(plan.menu&&plan.menu.extra!==over)changes.push(['Exceso sobre comidas y cena',plan.menu.extra-over]);
   if(plan.total-plan.sub!==fees)changes.push(['Margen de reserva',plan.total-plan.sub-fees]);
   if(changes.length){
    const list=add(a,'details');list.open=changes.length<=3;
@@ -150,6 +155,7 @@ function showDialogForGroup(g){
   const item=add(sheet,'div','',yes?'box on':'box'),line=add(item,'div','','pair');
   add(line,'b',title(i));add(line,'strong',money(amount(i)));
   add(item,'p',o.detalle,'mini');
+  guide?.option(item,i);
   const best=pick({...state.locks,[g]:i}), blocked=(o.requiere||[]).filter(k=>gate(k)==='0');
   if(best){
    const alt=plan?best.a.map((x,j)=>x!==plan.a[j]&&j!==g?title(x):'').filter(Boolean):[];
@@ -215,7 +221,7 @@ function budgetEditor(){
  c.base.forEach((b,i)=>cost(form,b.nombre,'b'+i,b.importe));
  const controls=add(form,'div','','actions');
  add(controls,'button','Recalcular','btn').type='submit';
- btn(controls,'Usar precios iniciales',()=>change(()=>{state.amounts={};state.limit=0;state.margin=c.margen},'Precios restablecidos.'),'link');
+ btn(controls,'Usar precios iniciales',()=>change(()=>{state.amounts={};state.limit=0;state.margin=c.margen;state.foodPrices={};delete state.water},'Precios restablecidos.'),'link');
  for(const group of groups){
   const d=add(form,'details');add(d,'summary',group.nombre);
   for(const o of group.opcion)cost(d,title(options[o.id]),options[o.id],o.importe)
@@ -274,8 +280,9 @@ function drawDays(){
  if(!plan)return;
  function segment(t,k,slot){
   const g=gid(k),i=plan.a[g],x=btn(t,'',()=>showDialogForGroup(g),'act');
-  add(x,'span',slot,'time');add(x,'b',title(i));
-  add(x,'span',amount(i)?money(amount(i)):'Sin costo adicional','value');
+  const info=guide?.dinner(g,v.dia.findIndex(d=>d.grupos.includes(k)));
+  add(x,'span',slot,'time');add(x,'b',info?.label||title(i));
+  add(x,'span',info?.value||(amount(i)?money(amount(i)):'Sin costo adicional'),'value');
   if(g in state.locks)add(x,'span','✓ Elección fija','locked');
  }
  for(const [n,day] of v.dia.entries()){
@@ -284,6 +291,7 @@ function drawDays(){
   const card=add(d,'div','','card');
   icon(add(card,'div','','cardIcon'),day.icono,25);
   day.grupos.forEach((k,j)=>segment(card,k,day.franjas[j]));
+  guide?.day(card,n);
   btn(card,'Ver día y cambiar →',()=>dayDialog(n),'link change');
  }
  for(const k of v.generales){
@@ -297,7 +305,8 @@ function dayDialog(n){
  const links=new Set();
  for(const [j,k] of day.grupos.entries()){
   const g=gid(k),i=plan.a[g],o=opts[i],b=add(sheet,'div','','box');
-  add(b,'span',day.franjas[j],'tag');add(b,'h3',title(i));add(b,'b',money(amount(i))+' COP');
+  const info=guide?.dinner(g,n);
+  add(b,'span',day.franjas[j],'tag');add(b,'h3',info?.label||title(i));add(b,'b',info?.value||money(amount(i))+' COP');
   add(b,'p',o.detalle);
   const line=add(b,'div','','actions');btn(line,'Comparar opciones',()=>showDialogForGroup(g),'btn');
   btn(line,g in state.locks?'Liberar esta elección':'Fijar esta elección',()=>{
@@ -307,6 +316,7 @@ function dayDialog(n){
   const q=c.consulta.find(q=>q.revisar===k);
   if(q)btn(line,'Ver conversación',()=>conversation(hito(q)),'link')
  }
+ guide?.day(sheet,n,true);
  for(const key of links){
   const q=question(key),b=add(sheet,'div','','box');
   add(b,'b',q.pregunta);add(b,'p',q.comprobar,'mini');
@@ -322,6 +332,7 @@ function budget(){
  c.base.forEach((o,j)=>line(o.nombre,state.amounts['b'+j]??o.importe));
  for(const key of v.generales){const g=gid(key);line(groups[g].nombre,amount(plan.a[g]))}
  line('Actividades y extras',v.dia.flatMap(d=>d.grupos).reduce((a,k)=>a+amount(plan.a[gid(k)]),0));
+ if(plan.menu?.extra)line('Exceso de comidas',plan.menu.extra);
  line('Margen del '+state.margin+' %',plan.total-plan.sub);
  if(state.limit)line('Disponible del tope',state.limit-plan.total);
  const save=btn(b,saved.some(r=>r.id===plan.id&&r.total===plan.total)?'Guardar otra versión':'Guardar esta ruta',savePlan,'btn');icon(save,'save',18);
@@ -407,6 +418,7 @@ function download(){
  c.base.forEach((b,i)=>lines.push('- '+b.nombre+' · '+money(state.amounts['b'+i]??b.importe)));
  v.generales.forEach(append);
  v.dia.forEach(d=>{lines.push('','## '+d.fecha+' · '+d.titulo,'',d.nota,'');d.grupos.forEach(append)});
+ guide?.exportGuide(lines);
  lines.push('','## Comprobar antes de reservar','');
  for(const k of keys){
   if(!(plan.m&bit(k)))continue;
@@ -467,7 +479,7 @@ function draw(){
   const row=add(empty,'div','','actions');if(Object.keys(state.locks).length)btn(row,'Revisar elecciones',pinDialog,'ghost');
   btn(row,'Cambiar supuestos',()=>assumptions(),'ghost');btn(row,'Editar tope',budgetEditor,'ghost');btn(row,'Restablecer ruta',()=>change(()=>state=initial(),'Se volvió al inicio.'),'btn');
  }
- drawDays();budget();advice();
+ drawDays();budget();advice();guide?.render();
  if(keys.some(k=>s.descartar.includes(k)&&gate(k)!=='0'))add(stat,'div','Incluye opciones sin tarifa o sin cupo observado para esas fechas.','warn');
 }
 $('talk').onclick=()=>conversation();
@@ -510,6 +522,7 @@ if($('credit')&&document.querySelector('.cover').style.backgroundImage.includes(
  link($('credit'),'Foto · '+v.autor+' ',v.credito);link($('credit'),v.licencia,v.url_licencia)
 }
 draw();
+if(guide&&plan&&v.ejemplo)guide.deepLink(url.get('ver'));
 if(url.get('h')&&!url.get('p')&&hito(c.consulta[+url.get('h')-1])>0){
  const q=c.consulta[+url.get('h')-1];if(q.clave)assumptions([q.clave]);else if(q.revisar&&gid(q.revisar)>=0)showDialogForGroup(gid(q.revisar));else conversation(+url.get('h'))
 }

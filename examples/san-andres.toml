@@ -1,4 +1,4 @@
-# Cantidades en pesos colombianos. Todos los operadores y precios son ilustrativos.
+# Cantidades en pesos colombianos. Operadores identificados, fechas de muestra y presupuesto ilustrativo. No hay reservas.
 meta = "San Andrés · ¿Bucear juntos, por separado o en otra ocasión?"
 caso_fijo = "Ejemplo de San Andrés · 4 días y 3 noches · 2 adultos · vuelos excluidos · importes ilustrativos en COP."
 inicio = "2000-01-01"
@@ -7,7 +7,7 @@ personas = 2
 margen = 10
 unidad = 10000
 descartar = ["posada_ok", "apto_ok", "alterno", "cayos_2", "cayos_3", "ponton_ok"]
-contexto = "Caso didáctico. Cada día virtual avanza la conversación sobre el mismo viaje. Los precios son supuestos editables para dos personas. El margen del 10 % se suma una sola vez. Comprueba disponibilidad, condiciones del operador y requisitos profesionales antes de decidir. Este ejercicio no hace reservas ni evalúa la salud de nadie."
+contexto = "Caso didáctico con sitios reales, fechas ficticias y precios de referencia. Las exclusiones de partida son hipótesis, no indican disponibilidad. Cada día virtual avanza la conversación sobre el mismo viaje. Los precios son supuestos editables para dos personas. El margen del 10 % se suma una sola vez. Comprueba disponibilidad, condiciones del operador y requisitos profesionales antes de decidir. Este ejercicio no hace reservas ni evalúa la salud de nadie."
 criterio = "Ahorro minimiza el coste total. Equilibrio pondera comidas, actividades y descanso. Comodidad da más peso a servicios y traslados. Los puntos son supuestos editables."
 
 [[base]]
@@ -21,40 +21,40 @@ nombre = "Tres noches"
 
 [[grupo.opcion]]
 id = "posada"
-nombre = "Posada A"
+nombre = "Simmer Down · Kaya"
 importe = 585000
 equilibrio = 10
 comodidad = 8
 requiere = ["posada_ok"]
-detalle = "Una habitación doble a $195.000 por noche. Tres noches para dos."
+detalle = "$195.000 por habitación × 3 noches · tarifa alta de referencia. Cama doble, aire y baño privado."
 
 [[grupo.opcion]]
 id = "apto"
-nombre = "Apartamento B"
+nombre = "Simmer Down · One Love"
 importe = 840000
 equilibrio = 18
 comodidad = 48
 requiere = ["apto_ok"]
-detalle = "Balcón y cocina por $280.000 la noche. Considera el ahorro posible al cocinar."
+detalle = "$280.000 por apartamento × 3 noches · tarifa alta de referencia. Balcón y hamaca. Consultar equipamiento."
 
 [[grupo.opcion]]
 id = "hotel"
-nombre = "Hotel C con desayuno"
+nombre = "Hostal San Andrés Divers"
 importe = 936000
 equilibrio = 20
 comodidad = 55
 requiere = ["hotel_ok"]
-detalle = "Tres noches a $312.000. Desayunos incluidos. Presupuestar traslados desde las afueras."
+detalle = "$312.000 por habitación × 3 noches · cama king, baño, aire acondicionado, piscina y desayuno. El traslado al hostal va aparte."
 excluye = ["ahorrador", "normal", "amplio", "pie", "taxi"]
 
 [[grupo.opcion]]
 id = "pension"
-nombre = "Pensión D con comidas"
+nombre = "Hostal Victoria’s · pensión completa"
 importe = 2247000
 equilibrio = 23
 comodidad = 80
 requiere = ["pension_ok"]
-detalle = "Tres comidas y alojamiento por $374.500 por persona y noche. Evitar duplicar las comidas ya cubiertas."
+detalle = "$374.500 por persona × 2 × 3 noches · habitación doble, desayuno, almuerzo y cena. Traslados por separado."
 excluye = ["ahorrador", "normal", "amplio", "pie", "taxi", "sin_desayuno", "sin_desayuno_plus"]
 
 [[grupo]]
@@ -162,12 +162,12 @@ detalle = "Una llegada tardía deja libre el resto de la jornada."
 
 [[grupo.opcion]]
 id = "malecon"
-nombre = "Paseo por el malecón"
+nombre = "Paseo por Spratt Bight"
 importe = 0
 equilibrio = 3
 comodidad = 2
 requiere = ["llegada"]
-detalle = "Paseo gratuito si sobra tiempo después de dejar las maletas."
+detalle = "Spratt Way junto a la playa de Spratt Bight. Dejen primero el equipaje y acuerden el transporte de regreso."
 
 [[grupo.opcion]]
 id = "primera"
@@ -176,7 +176,7 @@ importe = 50000
 equilibrio = 5
 comodidad = 10
 requiere = ["llegada"]
-detalle = "Dos postres o bebidas con vista al mar."
+detalle = "Paseo al llegar y postre en Sea Watch si hay tiempo. Los $50.000 para dos son un tope de ejemplo. Revisen la carta de la tarde."
 
 [[grupo]]
 id = "dia_2"
@@ -187,7 +187,7 @@ id = "libre_s"
 nombre = "Mañana libre en tierra"
 importe = 0
 comodidad = 8
-detalle = "Sin compras adicionales. Se conserva la tarde para descansar."
+detalle = "Caminata por Spratt Way o descanso en el alojamiento. Una alternativa si no hay cupo para el buceo."
 
 [[grupo.opcion]]
 id = "uno"
@@ -196,7 +196,7 @@ importe = 140000
 equilibrio = 14
 comodidad = 5
 requiere = ["buceo", "apto_a"]
-detalle = "Una plaza de iniciación. La persona B tiene una mañana libre."
+detalle = "Una inmersión de iniciación en San Andrés Divers a $140.000. La otra persona puede descansar en tierra. Confirmen punto de encuentro y recogida."
 
 [[grupo.opcion]]
 id = "otra"
@@ -205,7 +205,7 @@ importe = 140000
 equilibrio = 14
 comodidad = 5
 requiere = ["buceo", "apto_b"]
-detalle = "Una plaza de iniciación. La persona A tiene una mañana libre."
+detalle = "Bautismo para la segunda persona en San Andrés Divers a $140.000. Acordar un reencuentro al terminar."
 
 [[grupo.opcion]]
 id = "dos"
@@ -214,7 +214,7 @@ importe = 280000
 equilibrio = 35
 comodidad = 34
 requiere = ["buceo", "apto_a", "apto_b"]
-detalle = "Dos plazas de iniciación a $140.000 cada una. Ambas personas deben poder participar."
+detalle = "San Andrés Divers · $140.000 por persona. Clase, equipo, práctica en piscina y mar. Confirmar traslado y condiciones antes de pagar."
 
 [[grupo.opcion]]
 id = "dos_alt"
@@ -223,7 +223,7 @@ importe = 240000
 equilibrio = 30
 comodidad = 24
 requiere = ["alterno", "apto_a", "apto_b"]
-detalle = "Dos plazas de iniciación a $120.000 por persona con una segunda escuela."
+detalle = "Tren Turístico San Andrés · dos plazas a $120.000 en la tarifa general. Confirmar turno y requisitos antes de decidir."
 
 [[grupo.opcion]]
 id = "dos_foto"
@@ -232,7 +232,7 @@ importe = 370000
 equilibrio = 40
 comodidad = 55
 requiere = ["alterno", "apto_a", "apto_b", "fotos"]
-detalle = "La segunda escuela cobra $240.000 por la actividad y $130.000 por las fotos del grupo."
+detalle = "Tren Turístico San Andrés · $240.000 de iniciación y $130.000 por las fotos y el video para dos. Verifiquen entrega y precio."
 
 [[grupo.opcion]]
 id = "tren_s"
@@ -241,17 +241,17 @@ importe = 220000
 equilibrio = 27
 comodidad = 25
 requiere = ["tren_2"]
-detalle = "Incluye dos billetes, entradas y bebidas. Evita repetir el recorrido al día siguiente."
+detalle = "Tren Turístico San Andrés. Dos pasajes de $65.000, Casa Museo $40.000, West View $20.000 y bebida de $30.000 para el Hoyo Soplador. Entradas opcionales."
 excluye = ["tren_d", "tren_plus"]
 
 [[grupo.opcion]]
 id = "cayos_s"
-nombre = "Excursión a los cayos"
+nombre = "Acuario y Johnny Cay"
 importe = 200000
 equilibrio = 28
 comodidad = 27
 requiere = ["cayos_2"]
-detalle = "Dos plazas de excursión. No se repite la misma zona en el día 3."
+detalle = "Tren Turístico San Andrés · $100.000 por persona como referencia. El paquete anuncia muelle y Coralina. Comida y equipo aparte."
 excluye = ["cayos_d", "ponton"]
 
 [[grupo]]
@@ -291,7 +291,7 @@ id = "libre_d"
 nombre = "Descanso o paseo local"
 importe = 0
 comodidad = 8
-detalle = "Reserva la jornada para disfrutar la isla sin un horario fijo."
+detalle = "Descanso en el alojamiento o paseo por Spratt Way. Confirmen el regreso al hostal antes de salir."
 
 [[grupo.opcion]]
 id = "tren_d"
@@ -300,7 +300,7 @@ importe = 130000
 equilibrio = 17
 comodidad = 21
 requiere = ["tren_3"]
-detalle = "Recorrido por tierra para dos. No incluye visitas de pago."
+detalle = "Tren Turístico San Andrés · dos pasajes de $65.000. Las entradas privadas son opcionales. Acordar el punto de encuentro junto a la mezquita."
 
 [[grupo.opcion]]
 id = "tren_plus"
@@ -309,25 +309,25 @@ importe = 220000
 equilibrio = 28
 comodidad = 35
 requiere = ["tren_3"]
-detalle = "Billetes por $130.000, entradas por $60.000 y bebidas por $30.000."
+detalle = "Tren Turístico San Andrés. Dos pasajes de $65.000, Casa Museo $40.000, West View $20.000 y bebida de $30.000 para el Hoyo Soplador. Entradas opcionales."
 
 [[grupo.opcion]]
 id = "cayos_d"
-nombre = "Excursión a dos cayos"
+nombre = "Acuario y Johnny Cay"
 importe = 200000
 equilibrio = 31
 comodidad = 31
 requiere = ["navegar", "cayos_3"]
-detalle = "Dos plazas. El almuerzo se toma de la partida de comida."
+detalle = "Tren Turístico San Andrés · $100.000 por persona como referencia. El paquete anuncia muelle y Coralina. Confirmar operación y comida aparte."
 
 [[grupo.opcion]]
 id = "ponton"
-nombre = "Paseo en pontón"
+nombre = "Pontón por Acuario y Cocoplum"
 importe = 200000
 equilibrio = 27
 comodidad = 34
 requiere = ["navegar", "ponton_ok"]
-detalle = "Provisión de $100.000 por persona en una embarcación compartida."
+detalle = "Tren Turístico San Andrés · $100.000 por persona con impuesto de muelle. Alimentos y bebidas aparte."
 
 [[grupo]]
 id = "dia_4"
@@ -346,7 +346,7 @@ importe = 0
 equilibrio = 2
 comodidad = 1
 requiere = ["salida"]
-detalle = "Hace falta poder dejar el equipaje y volver a tiempo."
+detalle = "Vayan a Spratt Bight solo con la custodia de maletas y el traslado al aeropuerto resueltos. Eviten volver al sur si el tiempo es corto."
 
 [[grupo.opcion]]
 id = "recuerdo"
@@ -355,7 +355,7 @@ importe = 90000
 equilibrio = 4
 comodidad = 7
 requiere = ["salida"]
-detalle = "Presupuesto para pequeños regalos. Revisar el espacio de equipaje."
+detalle = "Tiendas de la peatonal Spratt Way. Límite de gasto de ejemplo, sujeto al equipaje y a la hora del vuelo."
 
 [[consulta]]
 periodo = "Inicio"
@@ -375,25 +375,25 @@ recomendacion = "Empieza con los costes comunes y deja las actividades como opci
 periodo = "Mes 1"
 titulo = "Evidencia"
 pregunta = "¿Cuáles de estos precios están confirmados?"
-respuesta = "Todos los importes de este ejemplo son ilustrativos."
+respuesta = "Hay precios publicados y provisiones editables. Los cupos y el precio final para las fechas ficticias no se han comprobado."
 recomendacion = "Sustituye los supuestos por valores verificables antes de usar el presupuesto."
 
 [[consulta]]
 periodo = "Mes 2"
-titulo = "Hotel con desayuno"
-pregunta = "¿Hay habitación en el hotel C las tres noches?"
+titulo = "Hostal San Andrés Divers"
+pregunta = "¿Hay habitación en el Hostal San Andrés Divers las tres noches?"
 respuesta = "Su precio de referencia es $936.000 con desayuno."
 limite = "El inventario del hotel es externo."
 comprobar = "Verificar tres noches con impuestos, desayuno y cancelación."
-si = "Contar con el hotel C y descontar los desayunos incluidos."
-no = "Comparar las otras tres opciones sin depender del hotel C."
+si = "Contar con San Andrés Divers y descontar los desayunos incluidos."
+no = "Comparar las otras tres opciones sin depender de San Andrés Divers."
 clave = "hotel_ok"
 tipo = "verificar"
 
 [[consulta]]
 periodo = "Mes 3"
-titulo = "Posada céntrica"
-pregunta = "¿Hay cupo en la posada A?"
+titulo = "Simmer Down · Kaya"
+pregunta = "¿Hay cupo en la habitación Kaya de Simmer Down?"
 respuesta = "La posada parte de $585.000 por las tres noches."
 limite = "El chat no ve el inventario privado de la posada."
 comprobar = "Consultar el total para dos personas y las tres noches."
@@ -404,8 +404,8 @@ tipo = "ver"
 
 [[consulta]]
 periodo = "Mes 4"
-titulo = "Apartamento"
-pregunta = "¿Podemos conseguir el apartamento B?"
+titulo = "Simmer Down · One Love"
+pregunta = "¿Podemos conseguir One Love de Simmer Down?"
 respuesta = "El ejemplo asigna $840.000 por el apartamento."
 limite = "El calendario privado del apartamento no está disponible."
 comprobar = "Pedir disponibilidad por escrito y preguntar por la limpieza."
@@ -416,9 +416,9 @@ tipo = "ver"
 
 [[consulta]]
 periodo = "Mes 5"
-titulo = "Pensión con comidas"
-pregunta = "¿Y si queremos alojamiento con todas las comidas?"
-respuesta = "La pensión D cuesta $2.247.000 para los dos."
+titulo = "Hostal Victoria’s"
+pregunta = "¿Y si pedimos la doble con comidas de Victoria’s?"
+respuesta = "El plan de Victoria’s cuesta $2.247.000 para los dos."
 limite = "No se puede verificar si hay habitación y pensión completa al mismo precio."
 comprobar = "Pedir el precio final del paquete, horarios y servicios incluidos."
 si = "Sumar solo los consumos fuera del plan."
@@ -527,9 +527,9 @@ recomendacion = "Confirmar horarios, trayectos de ida y regreso y condiciones de
 
 [[consulta]]
 periodo = "Año 4"
-titulo = "Bautismo para dos"
+titulo = "Buceo en San Andrés Divers"
 pregunta = "¿Hay cupo para el bautismo a $140.000 por persona?"
-respuesta = "La escuela principal suma $280.000 por dos plazas antes del margen."
+respuesta = "San Andrés Divers suma $280.000 por dos plazas antes del margen."
 limite = "El chat no puede verificar cupos ni el precio definitivo de la escuela."
 comprobar = "Confirmar plazas, equipo, traslado y precio final con el operador."
 si = "Comparar el curso individual con el curso para dos según quién pueda participar."
@@ -539,7 +539,7 @@ tipo = "verificar"
 
 [[consulta]]
 periodo = "Año 5"
-titulo = "Segunda escuela"
+titulo = "Buceo con Tren Turístico"
 pregunta = "¿Y si hay una oferta de $120.000 por persona?"
 respuesta = "La alternativa reduce en $40.000 el precio de dos plazas antes del margen."
 limite = "No consta una oferta vigente para ambos participantes."
@@ -802,12 +802,100 @@ respuesta = "Todos los planes necesitan un alojamiento. Las actividades pueden c
 recomendacion = "Confirmar primero un alojamiento viable y mantener una alternativa de actividad en tierra."
 
 # Fechas y preferencias ficticias. El reloj de las preguntas es independiente.
+[[fuente]]
+nombre = "Hostal San Andrés Divers · Sitio oficial"
+url = "https://portofinocaribe.com/producto/habitacion-doble-matrimonial-hostal/"
+
+[[fuente]]
+nombre = "Simmer Down · Kaya · Sitio oficial"
+url = "https://simmerdown.house/accommodation/habitacion-privada-kaya/"
+
+[[fuente]]
+nombre = "Simmer Down · One Love · Sitio oficial"
+url = "https://simmerdown.house/accommodation/apartamento-one-love/"
+
+[[fuente]]
+nombre = "Hostal Victoria’s · Sitio oficial"
+url = "https://elhostalvictorias.com/accommodation/habitacion-doble/"
+
+[[fuente]]
+nombre = "San Andrés Divers · Portofino Caribe · Sitio oficial"
+url = "https://portofinocaribe.com/producto/mini-curso-de-buceo-bookly/"
+
+[[fuente]]
+nombre = "Buceo · Tren Turístico San Andrés · Sitio oficial"
+url = "https://www.trensanandres.com/actividades/ver/buceo"
+
+[[fuente]]
+nombre = "Tren Turístico San Andrés · Sitio oficial"
+url = "https://www.trensanandres.com/actividades/ver/vuelta-a-la-isla-tren"
+
+[[fuente]]
+nombre = "Acuario y Johnny Cay · Tren Turístico · Sitio oficial"
+url = "https://www.trensanandres.com/actividades/ver/combo-acuario-y-johnny-cay"
+
+[[fuente]]
+nombre = "Pontón por Acuario y Cocoplum · Sitio oficial"
+url = "https://www.trensanandres.com/actividades/ver/tour-por-mar-en-ponton"
+
+[[fuente]]
+nombre = "Paseo peatonal Spratt Way · Guía local"
+url = "https://www.sanandresislas.com.co/paseo-peatonal-spratt-way-san-andres/"
+
+[[fuente]]
+nombre = "Motsius · Carta de Rapitodo"
+url = "https://rapitodosai.com/restaurantes/motisu/"
+
+[[fuente]]
+nombre = "Gourmet and Grill · Carta de Rapitodo"
+url = "https://rapitodosai.com/restaurantes/gourmet-and-grill/"
+
+[[fuente]]
+nombre = "La Regatta · Sitio oficial"
+url = "https://restaurantelaregatta.com/bookings/"
+
+[[fuente]]
+nombre = "La Regatta · Carta"
+url = "https://restaurantelaregatta.com/wp-content/uploads/2026/03/PDF-MENU-ESPANOL-2-FEB.pdf"
+
+[[fuente]]
+nombre = "La Barcarola · Sitio oficial"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-la-barcarola"
+
+[[fuente]]
+nombre = "La Barcarola · Carta"
+url = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-la-barcarola-1751968638.pdf"
+
+[[fuente]]
+nombre = "Mahi-Mahi · Sitio oficial"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-mahi-mahi"
+
+[[fuente]]
+nombre = "Mahi-Mahi · Carta"
+url = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-mahi-mahi-1751835806.pdf"
+
+[[fuente]]
+nombre = "Sea Watch Caffé · Sitio oficial"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/sea-watch-caffe"
+
+[[fuente]]
+nombre = "Sea Watch Caffé · Carta"
+url = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-sw-coffe-tarde-1751968470.pdf"
+
+[[fuente]]
+nombre = "Sea Watch · desayuno"
+url = "https://qrseawatch.gastropalette.com/"
+
+[[fuente]]
+nombre = "DAN · volar después del buceo"
+url = "https://world.dan.org/health-medicine/health-resources/diseases-conditions/flying-after-diving/"
+
 [viaje]
 destino = "San Andrés"
 inicio = "2028-04-07"
 noches = 3
 consulta = "Queremos comparar planes para dos con tiempo para recorrer la isla y probar el buceo."
-corte = "Ejemplo ficticio"
+corte = "Fechas ficticias · referencias del 21 dic 2026"
 ejemplo = true
 vuelos = "Vuelos excluidos"
 autor = "Mr.Jhosimar"
@@ -903,4 +991,585 @@ libre_s = "Mañana libre"
 
 [viaje.alertas]
 buceo = "Antes de decidir, comprueben los cupos, la aptitud de cada persona y el intervalo antes del vuelo con el operador."
-alterno = "La segunda escuela es una hipótesis. Comprueben los requisitos y los horarios antes de tomar una decisión."
+alterno = "El turno alternativo de Tren Turístico es una hipótesis. Comprueben los requisitos y los horarios antes de tomar una decisión."
+
+
+# Fichas y recomendaciones. Sin reservas ni confirmaciones automáticas.
+[viaje.guia]
+corte = "21 dic 2026"
+comidas = "comer"
+cena = "cena"
+alojamiento = "alojamiento"
+agua = 50000
+plantilla = "san_andres"
+anterior = "20261221-023830-289829"
+[viaje.guia.registro]
+llegada = "llegada"
+regreso = "salida"
+buceo = "buceo"
+[viaje.guia.vinculos]
+hotel = "sad"
+pension = "victoria"
+posada = "kaya"
+apto = "love"
+malecon = "spratt"
+primera = "sea"
+libre_s = "spratt"
+uno = "bautismo"
+otra = "bautismo"
+dos = "bautismo"
+dos_alt = "alterno"
+dos_foto = "alterno"
+tren_s = "tren"
+cayos_s = "cayos"
+libre_d = "spratt"
+tren_d = "tren"
+tren_plus = "tren"
+cayos_d = "cayos"
+ponton = "ponton"
+ultima = "spratt"
+recuerdo = "spratt"
+[viaje.guia.estados]
+kaya = "Tarifa alta ilustrativa. La llegada se descarta como supuesto inicial."
+love = "Tarifa alta ilustrativa. La llegada se descarta como supuesto inicial."
+sad = "Referencia de la ficha pública. Fechas ficticias, sin disponibilidad comprobada."
+victoria = "Precio general para dos. Consulten cobertura del primer y último día."
+
+[[viaje.guia.lugar]]
+id = "sad"
+nombre = "Hostal San Andrés Divers"
+tipo = "Alojamiento"
+zona = "Carretera Circunvalar, km 8,5"
+horario = "Entrada 15:00 · salida 13:00 · desayuno 07:00–08:00"
+url = "https://portofinocaribe.com/producto/habitacion-doble-matrimonial-hostal/"
+carta = ""
+buscar = "San Andrés Divers km 8.5 San Andrés Islas Colombia"
+comprobar = "¿Hay doble matrimonial para dos las tres noches? ¿Cuál es el total con impuestos y qué condiciones de cancelación aplican? ¿Guardan equipaje y sirven desayuno temprano si buceamos?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "kaya"
+nombre = "Simmer Down · Kaya"
+tipo = "Alojamiento"
+zona = "Sarie Bay, norte de la isla"
+horario = "Solicitar hora de entrada y salida"
+url = "https://simmerdown.house/accommodation/habitacion-privada-kaya/"
+carta = ""
+buscar = "Simmer Down Guest House Sarie Bay San Andrés Colombia"
+comprobar = "¿Pueden confirmar la habitación Kaya para dos las tres noches, el precio final, el baño privado y la custodia de equipaje?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "love"
+nombre = "Simmer Down · One Love"
+tipo = "Alojamiento"
+zona = "Sarie Bay, norte de la isla"
+horario = "Confirmar entrega de llaves y equipaje"
+url = "https://simmerdown.house/accommodation/apartamento-one-love/"
+carta = ""
+buscar = "Simmer Down Guest House Sarie Bay San Andrés Colombia"
+comprobar = "¿Está disponible One Love las tres noches para dos? ¿Qué equipamiento de cocina incluye y cuánto cuesta en total con todos los cargos?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "victoria"
+nombre = "Hostal Victoria’s"
+tipo = "Alojamiento"
+zona = "San Luis, San Andrés"
+horario = "Consultar comidas del primer y último día"
+url = "https://elhostalvictorias.com/accommodation/habitacion-doble/"
+carta = ""
+buscar = "Hostal Victorias San Luis San Andrés Isla Colombia"
+comprobar = "¿Cuánto cuesta la doble para dos con las tres comidas? ¿Pueden preparar almuerzo para llevar en los días de excursión? ¿Qué incluye el traslado?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "bautismo"
+nombre = "San Andrés Divers · Portofino Caribe"
+tipo = "Actividad"
+zona = "Carretera Circunvalar, km 8,5"
+horario = "Sábado 08:00–11:30 o 14:00–17:30 aprox."
+url = "https://portofinocaribe.com/producto/mini-curso-de-buceo-bookly/"
+carta = ""
+buscar = "San Andrés Divers km 8.5 San Andrés Isla Colombia"
+comprobar = "¿Hay plazas a las 08:00? ¿A qué hora debemos estar listos, qué incluye el traslado y qué requisitos individuales y condiciones de reprogramación aplican?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "alterno"
+nombre = "Buceo · Tren Turístico San Andrés"
+tipo = "Actividad"
+zona = "El Cove · confirmar recogida"
+horario = "Turnos de tres horas desde las 08:30, 09:00 o 14:00"
+url = "https://www.trensanandres.com/actividades/ver/buceo"
+carta = ""
+buscar = "El Cove San Andrés Isla Colombia"
+comprobar = "¿Pueden confirmar el turno, la recogida, el responsable de inmersión, las condiciones personales y el valor de las fotos?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "tren"
+nombre = "Tren Turístico San Andrés"
+tipo = "Actividad"
+zona = "Salida cerca de la mezquita · pedir punto exacto"
+horario = "09:00–13:00 o 14:30–18:30 · llegar 15 min antes"
+url = "https://www.trensanandres.com/actividades/ver/vuelta-a-la-isla-tren"
+carta = ""
+buscar = "Mezquita San Andrés Isla Colombia"
+comprobar = "¿Hay dos lugares para las 09:00? ¿Nos envían el punto de encuentro, las paradas que operan y los valores de las entradas?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "cayos"
+nombre = "Acuario y Johnny Cay · Tren Turístico"
+tipo = "Actividad"
+zona = "Muelle por confirmar con el operador"
+horario = "Presentación 08:45 · salida desde las 09:00 · reservar hasta las 16:30"
+url = "https://www.trensanandres.com/actividades/ver/combo-acuario-y-johnny-cay"
+carta = ""
+buscar = "Johnny Cay San Andrés Colombia"
+comprobar = "¿Cuál es el muelle exacto, qué tasas están incluidas, dónde se almuerza y cómo se gestiona un cierre de navegación?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "ponton"
+nombre = "Pontón por Acuario y Cocoplum"
+tipo = "Actividad"
+zona = "Muelle de salida por confirmar"
+horario = "09:30–15:00 · confirmar llegada 20 min antes"
+url = "https://www.trensanandres.com/actividades/ver/tour-por-mar-en-ponton"
+carta = ""
+buscar = "Playa Cocoplum San Andrés Colombia"
+comprobar = "¿Cuánto cuesta para dos con muelle, dónde se aborda y qué opciones de comida y reembolso hay?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "spratt"
+nombre = "Paseo peatonal Spratt Way"
+tipo = "Paseo"
+zona = "Playa Spratt Bight, zona norte"
+horario = "Sin turno contratado · ajustar al vuelo y al clima"
+url = "https://www.sanandresislas.com.co/paseo-peatonal-spratt-way-san-andres/"
+carta = ""
+buscar = "Paseo Peatonal Spratt Way San Andrés Colombia"
+comprobar = "¿Cuánto cuesta el regreso al alojamiento y dónde encontramos transporte de vuelta?"
+origen = "Guía local"
+
+[[viaje.guia.lugar]]
+id = "motsius"
+nombre = "Motsius"
+tipo = "Restaurante"
+zona = "Centro, antes de la curva del Tiuna"
+horario = "Canal de pedidos 08:00–20:40 · confirmar atención en mesa"
+url = "https://rapitodosai.com/restaurantes/motisu/"
+carta = ""
+buscar = "Motsius San Andrés Isla Colombia"
+comprobar = "¿Atienden en el local o solo con entrega? ¿Hay disponibilidad y cuál es el valor con domicilio hasta nuestra zona?"
+origen = "Carta de Rapitodo"
+
+[[viaje.guia.lugar]]
+id = "gourmet"
+nombre = "Gourmet and Grill"
+tipo = "Restaurante"
+zona = "Centro, contenedores frente al antiguo Minirey"
+horario = "Pedir confirmación para almorzar antes de las 16:00"
+url = "https://rapitodosai.com/restaurantes/gourmet-and-grill/"
+carta = ""
+buscar = "Gourmet and Grill San Andrés Isla Colombia"
+comprobar = "¿Tienen los platos del día, se pueden recoger allí y cuánto cuesta el envío hasta el alojamiento?"
+origen = "Carta de Rapitodo"
+
+[[viaje.guia.lugar]]
+id = "regatta"
+nombre = "La Regatta"
+tipo = "Restaurante"
+zona = "Av. Newball, junto al Club Náutico"
+horario = "Almuerzo 12:00–16:00 según la web · cena con reserva"
+url = "https://restaurantelaregatta.com/bookings/"
+carta = "https://restaurantelaregatta.com/wp-content/uploads/2026/03/PDF-MENU-ESPANOL-2-FEB.pdf"
+buscar = "Restaurante La Regatta San Andrés Isla Colombia"
+comprobar = "¿Hay mesa para dos el sábado hacia las 19:30? ¿Exigen garantía o anticipo y qué condiciones aplican si cancelamos?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "barcarola"
+nombre = "La Barcarola"
+tipo = "Restaurante"
+zona = "Hotel Casablanca, Avenida de la Playa"
+horario = "12:00–15:00 y 19:00–23:00"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-la-barcarola"
+carta = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-la-barcarola-1751968638.pdf"
+buscar = "Restaurante La Barcarola Hotel Casablanca San Andrés Colombia"
+comprobar = "¿Hay mesa para dos? ¿Es posible reservar antes de las 17:00 y cuál es la carta actual?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "mahi"
+nombre = "Mahi-Mahi"
+tipo = "Restaurante"
+zona = "Hotel Casablanca, Avenida de la Playa"
+horario = "12:00–15:00 y 19:00–23:00"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/restaurante-mahi-mahi"
+carta = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-mahi-mahi-1751835806.pdf"
+buscar = "Restaurante Mahi Mahi Hotel Casablanca San Andrés Colombia"
+comprobar = "¿Reciben a dos personas al regreso del tren hacia las 13:30? ¿Hasta qué hora se toman pedidos?"
+origen = "Sitio oficial"
+
+[[viaje.guia.lugar]]
+id = "sea"
+nombre = "Sea Watch Caffé"
+tipo = "Restaurante"
+zona = "Peatonal de Spratt Bight, Hotel Casablanca"
+horario = "Desde las 07:00 · verificar la carta según la hora"
+url = "https://www.hotelcasablancasanandres.com/es/restaurantes/sea-watch-caffe"
+carta = "https://www.hotelcasablancasanandres.com/assets/uploads/carta-sw-coffe-tarde-1751968470.pdf"
+buscar = "Sea Watch Caffe San Andrés Isla Colombia"
+comprobar = "¿A qué hora termina el desayuno y desde qué hora sirven pastas? ¿Hay cambios en la carta?"
+origen = "Sitio oficial"
+
+[[viaje.guia.plato]]
+id = "sandwich"
+lugar = "motsius"
+plato = "Dos sándwiches de atún"
+importe = 40000
+detalle = "2 × $20.000. Una parada rápida si aterrizan a tiempo. Consulten el costo de entrega."
+base = "Precio en Rapitodo"
+url = ""
+
+[[viaje.guia.plato]]
+id = "desayuno"
+lugar = "motsius"
+plato = "Dos desayunos con arepa y queso costeño"
+importe = 50000
+detalle = "2 × $25.000. Opción 5 de la carta. Solo después de abrir y con tiempo suficiente."
+base = "Precio en Rapitodo"
+url = ""
+
+[[viaje.guia.plato]]
+id = "temprano"
+lugar = "motsius"
+plato = "Dos sándwiches de pollo para llevar"
+importe = 50000
+detalle = "2 × $25.000. Consulten la compra previa y la refrigeración al llegar. No cuenten con una entrega antes de las 08:00."
+base = "Precio en Rapitodo"
+url = ""
+
+[[viaje.guia.plato]]
+id = "rapido"
+lugar = "gourmet"
+plato = "Pollo al chimichurri y camarones al ajillo"
+importe = 77900
+detalle = "$35.000 + $42.900. Comprueben servicio, recogida o domicilio antes de desplazarse."
+base = "Precio en Rapitodo"
+url = ""
+
+[[viaje.guia.plato]]
+id = "costilla"
+lugar = "gourmet"
+plato = "Dos porciones de costillas BBQ"
+importe = 66000
+detalle = "2 × $33.000. Pregunten si es posible recoger y confirmen el horario del día."
+base = "Precio en Rapitodo"
+url = ""
+
+[[viaje.guia.plato]]
+id = "mar"
+lugar = "regatta"
+plato = "Arroz del Mar y arroz de camarones Paradise"
+importe = 145000
+detalle = "$81.000 + $64.000. Reserven antes de organizar el viaje de ida y de vuelta. Sin bebidas ni propina."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "pareja"
+lugar = "regatta"
+plato = "Dos arroces, tiradito de pescado y pie de coco"
+importe = 226000
+detalle = "Arroces de $81.000 y $64.000, una entrada de $59.000 y un postre de $22.000. Compartan la entrada y el postre."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "veggie"
+lugar = "regatta"
+plato = "Dos arroces caldosos de champiñones"
+importe = 98000
+detalle = "2 × $49.000. Consulten los ingredientes si tienen restricciones alimentarias."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "italiano"
+lugar = "barcarola"
+plato = "Linguine con gorgonzola y spaghetti carbonara"
+importe = 98000
+detalle = "$44.000 + $54.000. Ideal después del paseo por la peatonal. Carta publicada en 2025, confirmar valor."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "risotto"
+lugar = "barcarola"
+plato = "Risotto de mar para dos"
+importe = 170000
+detalle = "2 × $85.000. El menú pide mínimo dos personas y prevé 30 minutos de preparación. Confirmar precio."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "curry"
+lugar = "mahi"
+plato = "Arroz nasi goreng y pollo al curry verde"
+importe = 104000
+detalle = "$49.000 + $55.000. Conviene tras el tren de la mañana si llegan antes del cierre de cocina. Carta de 2025."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "pescado"
+lugar = "mahi"
+plato = "Dos pescados al curry rojo"
+importe = 120000
+detalle = "2 × $60.000. Confirmar la disponibilidad de pescado y el precio de hoy. Carta de 2025."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "pasta"
+lugar = "sea"
+plato = "Dos pastas de pollo"
+importe = 80000
+detalle = "2 × $40.000 de la carta de tarde. Reconfirmen antes de pedir. Carta de 2025."
+base = "Carta"
+url = ""
+
+[[viaje.guia.plato]]
+id = "sea_am"
+lugar = "sea"
+plato = "Dos desayunos Sea Watch"
+importe = 80000
+detalle = "2 × $40.000. Panes, bebida caliente y jugo de naranja. Eviten esta parada si deben estar temprano en el aeropuerto."
+base = "Menú digital"
+url = "https://qrseawatch.gastropalette.com/"
+
+[[viaje.guia.plato]]
+id = "sadin"
+lugar = "sad"
+plato = "Desayuno de la doble matrimonial"
+importe = 0
+detalle = "Incluido en la habitación de 07:00 a 08:00. Si no alcanzan, elijan otra opción y comprueben el transporte."
+base = "Incluido"
+url = ""
+
+[[viaje.guia.plato]]
+id = "pension"
+lugar = "victoria"
+plato = "Comida del plan del hostal"
+importe = 0
+detalle = "Ya incluida si coincide con el horario y las condiciones de entrada o salida. Pregunten por una opción para llevar."
+base = "Incluido"
+url = ""
+
+[[viaje.guia.plato]]
+id = "lancha"
+lugar = "cayos"
+plato = "Almuerzo a elegir al desembarcar"
+importe = 100000
+detalle = "Provisión para dos. La parada depende del orden de la lancha. Pidan carta y confirmen el total antes de ordenar."
+base = "Estimación"
+url = ""
+
+[[viaje.guia.plato]]
+id = "abordo"
+lugar = "ponton"
+plato = "Almuerzo por cuenta propia en la parada"
+importe = 100000
+detalle = "Provisión para dos. Acordar con el operador dónde y cuándo se puede comer. Confirmar el total al pedir."
+base = "Estimación"
+url = ""
+
+[[viaje.guia.plato]]
+id = "provision"
+lugar = ""
+plato = "Fruta, pan y bebida del mercado para dos"
+importe = 25000
+detalle = "Estimación de compra previa para una mañana sin desayuno incluido. Confirmen almacenamiento y agua potable."
+base = "Estimación"
+url = ""
+
+[[viaje.guia.plato]]
+id = "sin"
+lugar = ""
+plato = "Sin gasto en esta franja"
+importe = 0
+detalle = "Usen esta opción si el vuelo cambia el horario o la comida ya está cubierta."
+base = "Ajuste personal"
+url = ""
+
+[[viaje.guia.turno]]
+id = "vie_a"
+dia = 1
+nombre = "Almuerzo"
+hora = "13:00 si ya llegaron"
+opciones = ["sandwich", "rapido", "costilla", "curry", "italiano", "sin"]
+
+[[viaje.guia.turno]]
+id = "vie_c"
+dia = 1
+nombre = "Cena"
+hora = "19:30"
+opciones = ["italiano", "pasta", "sandwich", "curry", "risotto", "sin"]
+
+[[viaje.guia.turno]]
+id = "sab_d"
+dia = 2
+nombre = "Desayuno"
+hora = "07:00"
+opciones = ["temprano", "sea_am", "desayuno", "sin"]
+
+[[viaje.guia.turno]]
+id = "sab_a"
+dia = 2
+nombre = "Almuerzo"
+hora = "13:00"
+opciones = ["rapido", "costilla", "sandwich", "curry", "italiano", "sin"]
+
+[[viaje.guia.turno]]
+id = "sab_c"
+dia = 2
+nombre = "Cena"
+hora = "19:30"
+opciones = ["mar", "pareja", "italiano", "curry", "pasta", "veggie", "risotto", "sin"]
+
+[[viaje.guia.turno]]
+id = "dom_d"
+dia = 3
+nombre = "Desayuno"
+hora = "07:00"
+opciones = ["temprano", "sea_am", "desayuno", "sin"]
+
+[[viaje.guia.turno]]
+id = "dom_a"
+dia = 3
+nombre = "Almuerzo"
+hora = "13:30"
+opciones = ["curry", "pescado", "rapido", "italiano", "sandwich", "costilla", "sin"]
+
+[[viaje.guia.turno]]
+id = "dom_c"
+dia = 3
+nombre = "Cena"
+hora = "19:00"
+opciones = ["pasta", "italiano", "pescado", "curry", "risotto", "sandwich", "sin"]
+
+[[viaje.guia.turno]]
+id = "lun_d"
+dia = 4
+nombre = "Desayuno"
+hora = "Según el vuelo"
+opciones = ["desayuno", "sea_am", "temprano", "sin"]
+
+[[viaje.guia.regla]]
+turnos = ["vie_c"]
+alguna = ["normal"]
+opciones = ["pasta"]
+modo = "priorizar"
+nota = ""
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["sab_a"]
+alguna = ["normal"]
+opciones = ["costilla"]
+modo = "priorizar"
+nota = ""
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["vie_c", "sab_c", "dom_c"]
+alguna = ["ahorrador"]
+opciones = ["sandwich"]
+modo = "priorizar"
+nota = "Menú de ahorro. Comprueben el horario de pedidos."
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["sab_d", "dom_d", "lun_d"]
+alguna = ["ahorrador"]
+opciones = ["provision"]
+modo = "priorizar"
+nota = ""
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["vie_c"]
+alguna = ["cayos_s"]
+opciones = ["sandwich"]
+modo = "priorizar"
+nota = "Dejen margen para almorzar fuera durante la excursión."
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["sab_a"]
+alguna = ["ahorrador"]
+opciones = ["costilla"]
+modo = "priorizar"
+nota = ""
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["dom_a"]
+alguna = ["ahorrador"]
+opciones = ["sandwich"]
+modo = "priorizar"
+nota = ""
+hora = ""
+
+[[viaje.guia.regla]]
+turnos = ["sab_d", "dom_d", "lun_d"]
+alguna = ["hotel"]
+opciones = ["sadin"]
+modo = "priorizar"
+nota = "Desayuno incluido en el hostal."
+hora = "07:00"
+
+[[viaje.guia.regla]]
+turnos = ["vie_a", "vie_c", "sab_d", "sab_a", "sab_c", "dom_d", "dom_a", "dom_c", "lun_d"]
+alguna = ["pension"]
+opciones = ["pension"]
+modo = "priorizar"
+nota = "Confirmen qué comidas cubre el hostal los días de llegada y salida."
+hora = "Horario del hostal"
+
+[[viaje.guia.regla]]
+turnos = ["sab_c"]
+alguna = ["especial", "especial_pension"]
+opciones = ["pareja"]
+modo = "priorizar"
+nota = "La provisión para la cena especial ya está sumada al presupuesto."
+hora = "19:30"
+
+[[viaje.guia.regla]]
+turnos = ["sab_a"]
+alguna = ["cayos_s"]
+opciones = ["lancha", "sin"]
+modo = "solo"
+nota = "Ajusten el almuerzo al orden de los cayos."
+hora = "En la excursión"
+
+[[viaje.guia.regla]]
+turnos = ["dom_a"]
+alguna = ["cayos_d"]
+opciones = ["lancha", "sin"]
+modo = "solo"
+nota = "Ajusten el almuerzo al orden de los cayos."
+hora = "En la excursión"
+
+[[viaje.guia.regla]]
+turnos = ["dom_a"]
+alguna = ["ponton"]
+opciones = ["abordo", "sin"]
+modo = "solo"
+nota = "El operador no incluye el almuerzo."
+hora = "Durante la salida"

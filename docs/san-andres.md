@@ -1,6 +1,6 @@
 # San Andrés · De las preguntas a una ruta de cuatro días
 
-[Probar la demo](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Ver el caso completo](../examples/san-andres.toml) · [Descargar los datos](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.2.0/yggdrasil-parquet-0.2.0.zip)
+[Probar la demo](https://nicolas-ayala-collazos.github.io/yggdrasil/) · [Ver el caso completo](../examples/san-andres.toml) · [Descargar los datos](https://github.com/Nicolas-Ayala-Collazos/yggdrasil/releases/download/v0.3.0/yggdrasil-parquet-0.3.0.zip)
 
 ## 1. Decide qué conservar
 
@@ -13,6 +13,29 @@ La pregunta inicial fue «¿Qué hacemos si solo una persona quiere bucear o si 
 5. Usa **Guardar esta ruta** para volver a ella desde el mismo navegador o **Descargar plan** para llevarte un archivo Markdown.
 
 [![Presupuesto para dos y los cuatro días del viaje de ejemplo](itinerario.png)](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html)
+
+<a id="lugares"></a>
+
+### De la ruta a cada lugar
+
+[Compara alojamientos](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=hotel). Para el plan con buceo se propone el [Hostal San Andrés Divers](https://portofinocaribe.com/producto/habitacion-doble-matrimonial-hostal/) por la cercanía al curso. En la doble se estiman $312.000 por noche, $936.000 las tres. La entrada es a las 15:00 y la salida a las 13:00. Si no hay habitación, la rama de referencia prueba [Hostal Victoria’s](https://elhostalvictorias.com/accommodation/habitacion-doble/) en San Luis y ajusta los gastos de comida. El total con margen pasa a $3.989.700. También se pueden habilitar [Kaya](https://simmerdown.house/accommodation/habitacion-privada-kaya/) y [One Love](https://simmerdown.house/accommodation/apartamento-one-love/) en Sarie Bay al revisar los supuestos.
+
+El viernes y el lunes se puede pasear por [Spratt Way](https://www.sanandresislas.com.co/paseo-peatonal-spratt-way-san-andres/) si lo permiten los vuelos. Para el [bautismo de buceo](https://portofinocaribe.com/producto/mini-curso-de-buceo-bookly/) del sábado, el primer turno empieza a las 8. Pregunta si puedes desayunar a las 7, a qué hora debes presentarte y qué requisitos e intervalo antes del vuelo exige el centro. El domingo se propone el [Tren Turístico San Andrés](https://www.trensanandres.com/actividades/ver/vuelta-a-la-isla-tren) de 9 a 13. Comprueba el punto de encuentro a las 8:45 y las entradas opcionales.
+
+[Abre las nueve comidas](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=comidas). La ruta P8090 cuenta los tres desayunos en la habitación. Para las otras seis paradas se proponen estos horarios y platos. Los importes son para dos en COP.
+
+| Día y hora | Lugar y fuente | Pedido sugerido | Importe |
+| --- | --- | --- | ---: |
+| Viernes 13:00 si ya llegaron | [Motsius](https://rapitodosai.com/restaurantes/motisu/) | Dos sándwiches de atún | $40.000 |
+| Viernes 19:30 | [La Barcarola](https://www.hotelcasablancasanandres.com/assets/uploads/carta-la-barcarola-1751968638.pdf) | Linguine con gorgonzola y spaghetti carbonara | $98.000 |
+| Sábado 13:00 | [Gourmet and Grill](https://rapitodosai.com/restaurantes/gourmet-and-grill/) | Pollo al chimichurri y camarones al ajillo | $77.900 |
+| Sábado 19:30 | [La Regatta](https://restaurantelaregatta.com/wp-content/uploads/2026/03/PDF-MENU-ESPANOL-2-FEB.pdf) | Arroz del Mar y arroz de camarones Paradise | $145.000 |
+| Domingo 13:30 | [Mahi-Mahi](https://www.hotelcasablancasanandres.com/assets/uploads/carta-mahi-mahi-1751835806.pdf) | Nasi goreng y pollo al curry verde | $104.000 |
+| Domingo 19:00 | [Sea Watch Caffé](https://www.hotelcasablancasanandres.com/assets/uploads/carta-sw-coffe-tarde-1751968470.pdf) | Dos pastas de pollo | $80.000 |
+
+Las cartas y los listados de Rapitodo se consultaron el 21 de diciembre de 2026. Algunos menús son anteriores. Confirma mesa, desplazamientos, servicios, domicilio y cargos adicionales. El simulador usa fechas y disponibilidades de muestra. Las fichas enlazan al establecimiento o a su listado y preparan la pregunta para copiar. Cada usuario decide si la envía.
+
+Los platos suman $544.900. Al prever $50.000 para agua y refrigerios quedan $5.100 de los $600.000. Prueba [cambiar la cena](https://nicolas-ayala-collazos.github.io/yggdrasil/viaje.html#ver=cena) por las pastas de La Barcarola. El saldo sube a $52.100. Si el precio final de la cena fuese $160.000, el exceso sería $9.900 y el total con el margen del 10 % subiría a $2.976.490. En las salidas a los cayos se pausa un restaurante incompatible hasta volver a una ruta en tierra.
 
 ## 2. Lee los dos relojes
 
@@ -33,7 +56,7 @@ En la rama **Sí** el perfil de equilibrio propone el curso para dos. En **No**,
 | Partida | Total para dos en COP |
 | --- | ---: |
 | Entrada a la isla, provisión | $340.000 |
-| Alojamiento con desayuno | $936.000 |
+| Hostal San Andrés Divers con desayuno | $936.000 |
 | Comidas y agua | $600.000 |
 | Transporte | $320.000 |
 | Tren con paradas | $220.000 |

@@ -5,6 +5,8 @@ import argparse
 import base64
 from datetime import date, timedelta
 import json
+import re
+from urllib.parse import urlsplit
 from pathlib import Path
 import time
 import tomllib
@@ -27,6 +29,66 @@ def read(path):
 def save(folder, name, rows):
     table = rows if isinstance(rows, pa.Table) else pa.Table.from_pylist(rows)
     pq.write_table(table, folder / (name + ".parquet"), compression="zstd")
+
+
+def guide_tables(folder, case):
+    """Valida las fichas opcionales y documenta las reglas sin hacer peticiones externas."""
+    guide = case["viaje"].get("guia")
+    if not guide:
+        return
+    groups = {g["id"] for g in case["grupo"]}
+    options = {o["id"] for g in case["grupo"] for o in g["opcion"]}
+    if not all(guide.get(k) in groups for k in ("alojamiento", "comidas", "cena")):
+        raise ValueError("Revisa los grupos de alojamiento, comidas y cena de la guía.")
+    if type(guide.get("agua")) is not int or guide["agua"] < 0:
+        raise ValueError("La provisión para agua debe ser un entero no negativo.")
+    def unique_ids(rows, kind):
+        ids = [row["id"] for row in rows]
+        if not ids or len(set(ids)) != len(ids) or any(not re.fullmatch("[a-z][a-z0-9_]*", i)
+                                                       or i in ("constructor", "prototype") for i in ids):
+            raise ValueError(f"Identificadores de {kind} repetidos o no válidos.")
+        return set(ids)
+    places = unique_ids(guide["lugar"], "lugares")
+    dishes = unique_ids(guide["plato"], "platos")
+    slots = unique_ids(guide["turno"], "turnos")
+    links = guide["vinculos"]
+    if set(links) - options or set(links.values()) - places:
+        raise ValueError("Una decisión de la guía apunta a un lugar o una opción inexistente.")
+    sources = {row["url"] for row in case.get("fuente", [])}
+    for place in guide["lugar"]:
+        if not place.get("url") or not place.get("nombre"):
+            raise ValueError("Falta el nombre o la fuente de un lugar.")
+    for row in guide["lugar"] + guide["plato"]:
+        for key in ("url", "carta"):
+            value = row.get(key)
+            if not value:
+                continue
+            url = urlsplit(value)
+            if (url.scheme != "https" or not url.hostname or url.username is not None
+                    or re.search(r"\s|[<>\\]", value) or value not in sources):
+                raise ValueError("Cada enlace de una ficha requiere una fuente HTTPS registrada.")
+    for dish in guide["plato"]:
+        if (dish.get("lugar") and dish["lugar"] not in places) or not dish.get("plato"):
+            raise ValueError("Un plato carece de nombre o de lugar válido.")
+        if type(dish.get("importe")) is not int or not 0 <= dish["importe"] <= 10**12:
+            raise ValueError("Importe de comida no válido.")
+    for row in guide["turno"]:
+        if not 1 <= row["dia"] <= len(case["viaje"]["dia"]):
+            raise ValueError("Día de comida fuera del itinerario.")
+        if not row["opciones"] or set(row["opciones"]) - dishes:
+            raise ValueError("Una franja contiene platos inexistentes.")
+    for rule in guide["regla"]:
+        if (not rule["turnos"] or set(rule["turnos"]) - slots or not rule["alguna"]
+                or set(rule["alguna"]) - options or not rule["opciones"]
+                or set(rule["opciones"]) - dishes or rule["modo"] not in ("solo", "priorizar")):
+            raise ValueError("Regla de comidas incompatible con el catálogo.")
+    places_out = [{**loc, "corte": guide["corte"], "estado": guide.get("estados", {}).get(loc["id"], ""),
+                   "opciones": [k for k, place in links.items() if loc["id"] == place]}
+                  for loc in guide["lugar"]]
+    save(folder, "lugares", places_out)
+    save(folder, "platos", guide["plato"])
+    save(folder, "turnos_comida", guide["turno"])
+    save(folder, "reglas_comida", [dict(orden=n, **x) for n, x in enumerate(guide["regla"], 1)])
 
 
 def embed(folder, documents, *, offline=False):
@@ -155,6 +217,7 @@ def prepare(folder, *, offline=False):
             raise ValueError("Cada actividad necesita su franja del día.")
         day["fecha"] = (start + timedelta(days=i)).isoformat()
     facts = read(folder / "respuestas.toml") if (folder / "respuestas.toml").is_file() else {}
+    guide_tables(folder, case)
     weights, dim = affinities(folder, case, offline=offline)
     active = [t["nombre"] for t in trip["interes"] if t.get("activo")]
     plans = pq.read_table(folder / "planes.parquet").to_pylist()
@@ -192,7 +255,10 @@ def prepare(folder, *, offline=False):
         experiencia_centipuntos=quality,afinidad_centipuntos=bonus,orden=rank)))
     print("Vectores",dim,"· Rutas",len(world),"· Referencia",
           [int(routed[k][state["referencia"]-1]) for k in PROFILES])
-    payload = dict(c=case, s=state, f=facts, p=packed, w=weights, model=MODEL, dim=dim,
+    # Un estado puede contener notas y fechas privadas ajenas al visor.
+    public_state = {k: state[k] for k in ("caso_fijo", "claves", "corrida", "descartar", "eventos",
+                                           "universos", "referencia") if k in state}
+    payload = dict(c=case, s=public_state, f=facts, p=packed, w=weights, model=MODEL, dim=dim,
                    evidencia=(folder/"comprobaciones.html").is_file())
     stamp=f'modelo = "{MODEL}"\ndimension = {dim}\nsegundos = {time.perf_counter()-t0:.3f}\n'
     stamp += "intereses = " + json.dumps(active, ensure_ascii=False) + "\n"
@@ -210,8 +276,8 @@ def render(folder, data, image=None):
     if data.get("c", {}).get("viaje", {}).get("portada"):
         text = text.replace("<title>Mi viaje · Yggdrasil</title>", """<title>San Andrés · Yggdrasil</title>
 <meta name="description" content="Arma un itinerario de cuatro días para dos. Fija actividades y compara precio, experiencia y afinidad.">
-<meta property="og:title" content="¿Quién bucea el sábado? · San Andrés con Yggdrasil">
-<meta property="og:description" content="Prueba un plan para dos, cambia el sábado y conserva la salida del domingo.">
+<meta property="og:title" content="¿Dónde dormir y dónde comer? · San Andrés con Yggdrasil">
+<meta property="og:description" content="Compara cuatro alojamientos, consulta las cartas y elige la cena del sábado sin perder de vista el total para dos.">
 <meta property="og:image" content="https://nicolas-ayala-collazos.github.io/yggdrasil/itinerario.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg" type="image/svg+xml">""")
@@ -221,7 +287,10 @@ def render(folder, data, image=None):
             raise ValueError("La portada debe ser un JPEG de hasta 12 MB.")
         image = "data:image/jpeg;base64,"+base64.b64encode(binary).decode()
     text = text.replace("{{foto}}",image or "").replace("{{css}}",(ASSETS/"viaje.css").read_text("utf8"))
-    text = text.replace("{{js}}",(ASSETS/"viaje.js").read_text("utf8"))
+    script = (ASSETS/"viaje.js").read_text("utf8")
+    if data.get("c", {}).get("viaje", {}).get("guia"):
+        script = script.replace("/* guia */", (ASSETS/"guia.js").read_text("utf8"))
+    text = text.replace("{{js}}", script)
     text = text.replace("{{datos}}", json.dumps(data,ensure_ascii=False,separators=(",",":"),allow_nan=False).replace("<","\\u003c"))
     (folder/"viaje.html").write_text(text,encoding="utf8")
     page = folder/"consultas.html"

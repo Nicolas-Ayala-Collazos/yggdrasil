@@ -85,6 +85,6 @@ python tools/comparar_motores.py --repeticiones 5
 python tools/comparar_motores.py --repeticiones 1 --respuestas examples/sin-buceo.toml
 ```
 
-El script alterna los motores para generar las siete tablas de consultas. A continuación usa el mismo selector de itinerario en Python para ambos resultados y contrasta las once tablas completas con PyArrow. Los tiempos miden el modo de consultas con escritura e informes. La construcción de la línea de tiempo y la comparación de tablas quedan fuera del cronómetro. Los resultados dependen del equipo y de la carga de trabajo.
+El script alterna los motores para generar las siete tablas de consultas. A continuación usa el mismo selector de itinerario en Python para ambos resultados y contrasta las quince tablas completas con PyArrow. Los tiempos miden el modo de consultas con escritura e informes. La construcción de la línea de tiempo y la comparación de tablas quedan fuera del cronómetro. Los resultados dependen del equipo y de la carga de trabajo.
 
-En una prueba local de la versión 0.2.0 con Windows x64, Python 3.11 y Rust 1.100.1, la mediana de tres ejecuciones fue **1,492 s en Python y 0,781 s con el motor Rust**. Las once tablas coincidieron en las tres repeticiones y en una prueba adicional con la respuesta ficticia sin cupos.
+En una prueba local de la versión 0.3.0 con Windows x64, Python 3.11 y Rust 1.100.1, la mediana de tres ejecuciones fue **1,390 s en Python y 0,775 s con el motor Rust**. Las quince tablas coincidieron en las tres repeticiones y en una prueba adicional con la respuesta ficticia sin cupos.

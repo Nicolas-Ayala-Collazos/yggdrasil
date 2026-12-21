@@ -34,11 +34,13 @@ def capture():
         for name in ("index.html", "style.css", "demo.js", "logo.svg"):
             shutil.copyfile(ROOT / "site" / name, folder / name)
         shutil.copyfile(docs / "arbol-3d.png", folder / "arbol-3d.png")
-        page.set_viewport_size({"width": 1480, "height": 946})
+        page.set_viewport_size({"width": 1480, "height": 1180})
         page.goto((folder / "viaje.html").as_uri())
         page.locator("#budget .amount").wait_for()
         assert page.locator("#budget .amount").inner_text() == "$2.965.600"
         page.screenshot(path=docs / "itinerario.png")
+        page.locator("#days .foodRow").first.wait_for()
+        page.locator("#days").screenshot(path=docs / "restaurantes.png")
         page.set_viewport_size({"width": 1200, "height": 630})
         page.goto((folder / "index.html").as_uri())
         page.locator("#tree img").evaluate("el => el.decode()")

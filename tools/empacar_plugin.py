@@ -21,7 +21,7 @@ LISTING = {
         "compara los efectos de cada respuesta y guarda el árbol interactivo y las tablas "
         "Parquet en tu equipo. Arma cuatro días en San Andrés, fija actividades y compara "
         "precio, experiencia y afinidad con tus prioridades mediante embeddings locales. "
-        "Los precios de la demo son ilustrativos. Verifica los importes y la disponibilidad "
+        "La guía incluye alojamientos, cartas y alternativas para cada comida. Los precios de la demo son ilustrativos. Verifica los importes y la disponibilidad "
         "con cada proveedor. Requiere Python 3.11 o posterior, NumPy y PyArrow. "
         "El motor de Rust y el diálogo local con Ollama son opcionales."
     ),
@@ -31,7 +31,7 @@ LISTING = {
     "websiteURL": SITE,
     "supportURL": REPO + "/issues",
     "defaultPrompt": [
-        "Arma la línea de tiempo de San Andrés. Fija el paseo del domingo y compara el sábado con y sin buceo.",
+        "Arma la línea de tiempo de San Andrés. Compara alojamientos y cambia la cena del sábado si La Regatta está llena.",
         "Simula diez años de preguntas sobre un taller de dos horas con un salón pendiente de confirmar.",
     ],
     "brandColor": "#145b5c",

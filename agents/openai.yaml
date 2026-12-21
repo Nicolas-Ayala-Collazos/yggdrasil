@@ -1,4 +1,4 @@
 interface:
   display_name: "Yggdrasil"
   short_description: "Compara rutas por precio, experiencia y afinidad"
-  default_prompt: "Usa $yggdrasil para simular mis preguntas a lo largo del tiempo sobre un caso fijo. Compara qué pasa si cambia un supuesto. En viajes crea una línea de tiempo con precio, experiencia y afinidad. Guarda el mapa, el informe y las recomendaciones."
+  default_prompt: "Usa $yggdrasil para simular mis preguntas a lo largo del tiempo sobre un caso fijo. Compara qué pasa si cambia un supuesto. En viajes crea una línea de tiempo con precio, experiencia y afinidad. Propón lugares concretos con fuentes, horarios, alternativas y preguntas pendientes. Guarda el mapa, el informe y las recomendaciones."
